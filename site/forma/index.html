@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ФОРМА — дизайн интерьеров</title>
+<meta name="description" content="ФОРМА — бюро дизайна интерьеров: квартиры, дома, общественные пространства. Концепция, визуализация, авторский надзор. Демо-сайт VELTRIX STUDIO.">
+<meta name="theme-color" content="#EFE7DA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23EFE7DA'/%3E%3Cpath d='M20 16h26v7H28v8h15v7H28v10h-8z' fill='%23B4643C'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--bg:#EFE7DA;--bg2:#E4D9C8;--ink:#2B2520;--mut:#594e44;--acc:#87411f;--olive:#505337;--card:#F7F1E7;--line:rgba(43,37,32,.16);--ff-s:'Prata',Georgia,serif;--ff-b:'Manrope',system-ui,sans-serif;--ease:cubic-bezier(.22,.61,.36,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.65 var(--ff-b);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}h1,h2,h3,h4,p,figure{margin:0}
+.wrap{width:min(1280px,100% - 48px);margin-inline:auto}
+@media(max-width:640px){.wrap{width:calc(100% - 32px)}}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--ink);color:var(--bg);padding:10px 16px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.ey{display:inline-flex;align-items:center;gap:10px;font:600 11px/1 var(--ff-b);letter-spacing:.24em;text-transform:uppercase;color:var(--acc)}
+.ey::before{content:"";width:24px;height:1px;background:var(--acc)}
+h1,h2,h3{font-family:var(--ff-s);font-weight:400;line-height:1.06;letter-spacing:-.01em}
+h2{font-size:clamp(36px,4.8vw,68px)}
+em{font-style:italic;color:var(--acc);font-family:var(--ff-s)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 26px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:600 13.5px/1 var(--ff-b);letter-spacing:.03em;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .3s var(--ease),background .25s,color .25s,border-color .25s}
+.btn:hover{background:var(--acc);border-color:var(--acc);color:#fff;transform:translateY(-2px)}
+.btn--gh{background:transparent;color:var(--ink)}.btn--gh:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn--sm{min-height:42px;padding:0 18px;font-size:13px}
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:60;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+.hd.is-stuck{background:rgba(239,231,218,.9);backdrop-filter:blur(14px);border-color:var(--line)}
+.hd__in{display:flex;align-items:center;gap:24px;height:80px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;flex:none}
+.logo__mk{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#F7F1E7;font:400 21px/1 var(--ff-s);overflow:hidden;flex:none}
+.logo__mk img{width:100%;height:100%;object-fit:cover}
+.logo b{font:400 24px/1 var(--ff-s);letter-spacing:.16em;display:block}
+.logo small{display:block;font:600 8px/1 var(--ff-b);letter-spacing:.28em;text-transform:uppercase;color:var(--mut);margin-top:4px}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{padding:9px 13px;font:600 13px/1 var(--ff-b);text-decoration:none;color:var(--mut);border-radius:999px;transition:color .2s,background .2s}
+.nav a:hover{color:var(--ink);background:rgba(43,37,32,.06)}
+@media(max-width:920px){.nav{display:none}.hd .btn{display:none}.hd__in{height:68px}}
+/* hero */
+.hero{padding:122px 0 0}
+.hero__top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,70px);align-items:end}
+.hero h1{font-size:clamp(46px,6.8vw,104px);line-height:.98;margin-top:16px}
+.hero__lead{max-width:36ch;margin-left:auto;color:var(--mut);font-size:15.5px;line-height:1.8}
+.hero__cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero__fig{position:relative;margin:clamp(26px,3.6vw,46px) 0 0}
+.hero__fig img{width:100%;aspect-ratio:16/8.4;object-fit:cover;border-radius:6px;background:var(--bg2)}
+.hero__badge{position:absolute;left:22px;bottom:22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:13px 18px;border-radius:999px;background:rgba(247,241,231,.9);backdrop-filter:blur(8px);font:600 12.5px/1.3 var(--ff-b)}
+.hero__badge i{width:6px;height:6px;border-radius:50%;background:var(--acc);font-style:normal}
+@media(max-width:820px){.hero{padding-top:100px}.hero__top{grid-template-columns:1fr}.hero__lead{margin-left:0}.hero h1{font-size:clamp(34px,10.6vw,64px)}.hero__fig img{aspect-ratio:4/3.4}.hero__badge{left:12px;bottom:12px;right:12px;font-size:11.5px;padding:10px 14px}}
+/* sections */
+.sec{padding:clamp(64px,8vw,120px) 0}
+.sec__hd{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-bottom:clamp(26px,3.4vw,46px)}
+.sec__hd h2{margin-top:12px;max-width:14ch}
+.sec__hd p{max-width:36ch;color:var(--mut);font-size:14.5px;line-height:1.8}
+/* categories */
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.cat{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:none;font:600 13px/1 var(--ff-b);cursor:pointer;transition:.25s;color:var(--mut)}
+.cat:hover{border-color:var(--ink);color:var(--ink)}
+.cat.is-on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+/* projects grid */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2.4vw,32px) clamp(14px,2vw,24px)}
+.proj{grid-column:span 6;position:relative;text-decoration:none;display:block;color:inherit;transition:opacity .3s}
+.proj:nth-child(4n+1),.proj:nth-child(4n+2){grid-column:span 6}
+.proj:nth-child(4n+3){grid-column:span 7}.proj:nth-child(4n+4){grid-column:span 5}
+.proj.is-out{display:none}
+.proj__im{position:relative;margin:0;overflow:hidden;border-radius:6px;background:var(--bg2);aspect-ratio:4/3}
+.proj:nth-child(4n+1) .proj__im,.proj:nth-child(4n+2) .proj__im{aspect-ratio:4/3.1}
+.proj:nth-child(4n+3) .proj__im{aspect-ratio:16/10.5}
+.proj:nth-child(4n+4) .proj__im{aspect-ratio:4/4.8}
+.proj img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease),filter .5s}
+.proj:hover img{transform:scale(1.045)}
+.proj__tag{position:absolute;left:14px;top:14px;padding:7px 12px;border-radius:999px;background:rgba(247,241,231,.92);font:600 11px/1 var(--ff-b);letter-spacing:.1em;text-transform:uppercase}
+.proj__go{position:absolute;right:14px;bottom:14px;width:50px;height:50px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:19px;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .35s var(--ease)}
+.proj:hover .proj__go,.proj:focus-visible .proj__go{opacity:1;transform:none}
+.proj__meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:14px 2px 0}
+.proj__meta h3{font-size:clamp(22px,2.2vw,31px);line-height:1.15}
+.proj__meta span{font:600 12px/1.4 var(--ff-b);color:var(--mut);letter-spacing:.04em;text-transform:uppercase}
+.proj__facts{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font:500 12.5px/1.4 var(--ff-b);color:var(--mut)}
+.proj__facts i{font-style:normal;color:var(--acc);margin-right:5px}
+@media(max-width:760px){.proj,.proj:nth-child(n){grid-column:span 12}.proj .proj__im{aspect-ratio:4/3.2!important}.proj__go{opacity:1;transform:none}}
+/* concepts strip */
+.concepts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.concept{padding:24px 22px 26px;border-radius:6px;background:var(--card);border:1px solid var(--line)}
+.concept b{display:block;font:600 10.5px/1 var(--ff-b);letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+.concept h3{font-size:25px;margin-top:14px}
+.concept p{margin-top:10px;font-size:13.8px;line-height:1.75;color:var(--mut)}
+.concept__sw{display:flex;gap:6px;margin-top:16px}
+.concept__sw i{width:26px;height:26px;border-radius:50%;background:var(--c);border:1px solid rgba(43,37,32,.14)}
+@media(max-width:860px){.concepts{grid-template-columns:1fr}}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,70px);align-items:center}
+.about__fig{margin:0;border-radius:6px;overflow:hidden;background:var(--bg2)}
+.about__fig img{width:100%;aspect-ratio:4/4.5;object-fit:cover}
+.about p{margin-top:16px;font-size:15px;line-height:1.85;color:#4E443B;max-width:52ch}
+.steps{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.steps li{padding:14px 16px;border-radius:6px;border:1px solid var(--line);background:rgba(247,241,231,.5)}
+.steps b{display:block;font:600 10px/1 var(--ff-b);letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.steps span{display:block;margin-top:6px;font:500 13.5px/1.55 var(--ff-b)}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+/* consult */
+.consult{background:var(--ink);color:var(--bg);border-radius:10px;padding:clamp(22px,3.6vw,52px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,60px)}
+.consult .ey{color:#E0A57F}.consult .ey::before{background:#E0A57F}
+.consult h2{color:#F7F1E7;margin-top:12px}.consult h2 em{color:#E0A57F}
+.consult p{margin-top:16px;color:rgba(247,241,231,.72);font-size:14.5px;line-height:1.8}
+.consult__list{margin:20px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;font-size:13.5px;color:rgba(247,241,231,.8)}
+.consult__list li{padding-left:18px;position:relative}.consult__list li::before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:50%;background:#E0A57F}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}.f--full{grid-column:1/-1}
+.f label{font:600 10px/1 var(--ff-b);letter-spacing:.16em;text-transform:uppercase;color:rgba(247,241,231,.6)}
+.f input,.f select,.f textarea{width:100%;min-height:48px;padding:11px 14px;border-radius:6px;border:1px solid rgba(247,241,231,.22);background:rgba(247,241,231,.06);color:#F7F1E7;font:500 14.5px/1.4 var(--ff-b);transition:border-color .2s,box-shadow .2s}
+.f textarea{min-height:88px;resize:vertical}.f select option{background:#2B2520;color:#F7F1E7}
+.f input::placeholder,.f textarea::placeholder{color:rgba(247,241,231,.42)}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:#E0A57F;box-shadow:0 0 0 3px rgba(224,165,127,.22)}
+.f .err{display:none;font:500 11.5px/1.3 var(--ff-b);color:#F2A58A}.f.is-bad input,.f.is-bad select,.f.is-bad textarea{border-color:#F2A58A}.f.is-bad .err{display:block}
+.form .note{grid-column:1/-1;font-size:12px;line-height:1.6;color:rgba(247,241,231,.55)}
+.form .btn{grid-column:1/-1;justify-self:start;background:#E0A57F;border-color:#E0A57F;color:#2B2520;min-width:250px}
+.form .btn:hover{background:#F7F1E7;border-color:#F7F1E7;color:#2B2520}
+@media(max-width:880px){.consult{grid-template-columns:1fr}.form{grid-template-columns:1fr}}
+/* footer */
+.ft{padding:46px 0 26px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+.ft__in{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap}
+.ft a{text-decoration:none}.ft a:hover{color:var(--acc)}
+.ft__c{display:flex;flex-direction:column;gap:6px}.ft__c b{font:600 10px/1 var(--ff-b);letter-spacing:.18em;text-transform:uppercase;color:var(--ink);margin-bottom:2px}
+.ft__b{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12px;color:#594e44}
+.fab{position:fixed;right:18px;bottom:18px;z-index:50;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#06341a;box-shadow:0 14px 34px rgba(37,211,102,.36);transition:transform .3s var(--ease)}
+.fab:hover{transform:scale(1.08)}.fab svg{width:28px;height:28px}
+/* modal */
+.ov{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(30,25,21,.72);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .22s}
+.ov.is-on{opacity:1;pointer-events:auto}.ov[hidden]{display:none}
+.ok-box{position:relative;width:min(500px,100%);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px}
+.ok-box h3{font-size:32px;margin-top:8px}.ok-box p{font-size:14px;line-height:1.7;color:var(--mut);margin-top:10px}
+.ok-box pre{white-space:pre-wrap;font:500 12.5px/1.65 var(--ff-b);background:var(--bg);padding:12px 14px;border-radius:6px;margin:14px 0 0;color:var(--ink)}
+.x{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:15px}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(max-width:640px){.svc__a{padding:12px 0!important;min-height:40px;display:inline-flex;align-items:center}.ft a,footer a{padding-top:6px;padding-bottom:6px}}/*s10*/
+.hero__fig img{height:auto}
+.about__fig img{height:auto}
+
+/*s10-logo*/ .brand__mk:has(img),.logo__mk:has(img){width:auto!important;max-width:136px;min-width:40px;border-radius:0!important;background:transparent!important;border-color:transparent!important;overflow:visible!important;clip-path:none!important;box-shadow:none!important}
+.brand__mk img,.logo__mk img{width:auto!important;height:100%;max-width:136px;max-height:44px;object-fit:contain!important;object-position:left center;display:block}
+</style>
+<style>html{scroll-padding-top:84px}:focus-visible{outline-offset:4px} @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}</style></head>
+<body>
+<a class="skip" href="#projects">К проектам</a>
+<header class="hd" id="hd"><div class="wrap hd__in">
+  <a class="logo" href="index.html"><span class="logo__mk" data-vx-monogram>Ф</span><span><b data-vx-brand>ФОРМА</b><small data-vx-tagline>бюро дизайна интерьеров</small></span></a>
+  <nav class="nav" aria-label="Основная навигация"><a href="#projects">Проекты</a><a href="#concepts">Концепции</a><a href="#about">О бюро</a><a href="#consult">Консультация</a></nav>
+  <a class="btn btn--sm" href="#consult">Обсудить проект</a>
+</div></header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero__top">
+        <div><div class="ey">Алматы · бюро интерьера</div><h1>Интерьеры <em>для жизни</em></h1></div>
+        <div><p class="hero__lead" data-vx-desc>Проектируем квартиры, дома и общественные пространства: от первой планировки до расстановки света и авторского надзора.</p><div class="hero__cta"><a class="btn" href="#projects">Смотреть проекты</a><a class="btn btn--gh" href="#consult">Консультация</a></div></div>
+      </div>
+      <figure class="hero__fig rv"><img src="img/hero.webp" width="1600" height="840" alt="Гостиная: изогнутый диван, бетонная стена и мягкий свет" fetchpriority="high">
+<figcaption class="hero__badge"><span>Тёплая штукатурка</span><i></i><span>Натуральное дерево</span><i></i><span>Сценарный свет</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec" id="projects">
+    <div class="wrap">
+      <div class="sec__hd rv"><div><div class="ey">Портфолио</div><h2 style="margin-top:12px">Проекты <em>бюро</em></h2></div><p>У каждого проекта — отдельная страница с концепцией, галереей и деталями. Выберите категорию, чтобы отфильтровать.</p></div>
+      <div class="cats rv" id="cats" role="tablist" aria-label="Категории проектов"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="concepts" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec__hd rv"><div><div class="ey">Концепции</div><h2 style="margin-top:12px">Три подхода к <em>теплу</em></h2></div><p>Мы не копируем тренды: у каждого проекта своя палитра, тактильность материалов и сценарий жизни.</p></div>
+      <div class="concepts rv">
+        <div class="concept"><b>01 / Для квартиры</b><h3>Тихий минимализм</h3><p>Много воздуха, скрытые системы хранения, тёплое дерево и мягкий текстиль. Пространство, в котором легко поддерживать порядок.</p><div class="concept__sw"><i style="--c:#EFE7DA"></i><i style="--c:#D8C6AF"></i><i style="--c:#6F7259"></i><i style="--c:#B4643C"></i></div></div>
+        <div class="concept"><b>02 / Для дома</b><h3>Природный дом</h3><p>Камень, лён, керамика и свет, который меняется в течение дня. Дом продолжает ландшафт, а не спорит с ним.</p><div class="concept__sw"><i style="--c:#E4D9C8"></i><i style="--c:#9D8467"></i><i style="--c:#40493C"></i><i style="--c:#C9B79C"></i></div></div>
+        <div class="concept"><b>03 / Для общественных пространств</b><h3>Сцена для людей</h3><p>Чёткие маршруты, выразительный ресепшн, световые акценты и износостойкие материалы, которые красиво стареют.</p><div class="concept__sw"><i style="--c:#2B2520"></i><i style="--c:#B4643C"></i><i style="--c:#C9A46B"></i><i style="--c:#EFE7DA"></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="about" style="background:var(--bg2);border-block:1px solid var(--line)">
+    <div class="wrap about">
+      <figure class="about__fig rv"><img src="img/about.webp" loading="lazy" alt="Интерьер гостиной бюро ФОРМА"></figure>
+      <div class="rv"><div class="ey">О бюро</div><h2 style="margin-top:12px">Слушаем, <em>рисуем</em>, доводим до жизни</h2><p><span data-vx-brand>ФОРМА</span> — небольшая команда дизайнеров и архитекторов. Работаем без длинных цепочек подрядчиков: вы общаетесь напрямую с авторами проекта.</p><p>Начинаем с образа жизни: как вы готовите, принимаете гостей, работаете и отдыхаете. Затем — планировка, концепция, визуализации и рабочие чертежи.</p>
+        <ul class="steps"><li><b>Шаг 1</b><span>Интервью и обмер помещения</span></li><li><b>Шаг 2</b><span>Планировка и зонирование</span></li><li><b>Шаг 3</b><span>Концепция, материалы, свет</span></li><li><b>Шаг 4</b><span>Чертежи и авторский надзор</span></li></ul>
+        <p style="margin-top:18px;font-size:13px;color:var(--mut)">Сроки и состав работ зависят от площади и задачи; обсуждаются индивидуально на консультации.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="consult">
+    <div class="wrap">
+      <div class="consult rv">
+        <div><div class="ey">Консультация</div><h2 style="margin-top:12px">Расскажите о <em>своём пространстве</em></h2><p>Оставьте контакты и пару слов о задаче. Ответим в WhatsApp, зададим уточняющие вопросы и предложим удобное время для встречи.</p>
+          <ul class="consult__list"><li>Квартиры, дома, лобби и шоурумы</li><li>Работаем с новостройками и вторичкой</li><li>Онлайн-обсуждения и встречи в студии</li></ul>
+          <p style="margin-top:20px;font-size:13px;color:rgba(247,241,231,.55)">Демо-форма: данные не отправляются на сервер. После проверки полей откроется WhatsApp с готовым сообщением.</p></div>
+        <form class="form" id="consultForm" novalidate>
+          <div class="f"><label for="fName">Имя</label><input id="fName" autocomplete="name" placeholder="Как к вам обращаться"><span class="err">Введите имя (минимум 2 буквы)</span></div>
+          <div class="f"><label for="fPhone">Телефон</label><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 700 000 00 00"><span class="err">Введите номер телефона</span></div>
+          <div class="f"><label for="fType">Тип объекта</label><select id="fType"><option>Квартира</option><option>Дом</option><option>Лобби / общественное пространство</option><option>Другое</option></select></div>
+          <div class="f"><label for="fArea">Площадь, м²</label><input id="fArea" inputmode="numeric" placeholder="Например, 78"></div>
+          <div class="f f--full"><label for="fMsg">Задача</label><textarea id="fMsg" placeholder="Что хочется изменить и в какие сроки?"></textarea><span class="err">Опишите задачу хотя бы в паре слов</span></div>
+          <p class="note">Нажимая кнопку, вы сформируете сообщение в WhatsApp — его можно изменить перед отправкой.</p>
+          <button class="btn" type="submit">Обсудить в WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft"><div class="wrap">
+  <div class="ft__in">
+    <div><a class="logo" href="index.html"><span class="logo__mk" data-vx-monogram>Ф</span><span><b data-vx-brand style="color:var(--ink)">ФОРМА</b><small>бюро дизайна интерьеров</small></span></a><p style="max-width:32ch;margin-top:12px">Квартиры, дома и общественные пространства с тёплым характером.</p></div>
+    <div class="ft__c"><b>Разделы</b><a href="#projects">Проекты</a><a href="#concepts">Концепции</a><a href="#about">О бюро</a><a href="#consult">Консультация</a></div>
+    <div class="ft__c"><b>Связь</b><a href="https://wa.me/77471551501" data-vx-wa target="_blank" rel="noopener">WhatsApp</a><a href="tel:+77471551501" data-vx-phone>+7 747 155 15 01</a><span>Алматы (демо-студия)</span></div>
+    <div class="ft__c"><b>Демо</b><a href="../index.html#works">Все работы VELTRIX</a><a href="../admin-demo/index.html">Админ-панель (демо)</a></div>
+  </div>
+  <div class="ft__b"><span>© 2026 <span data-vx-brand>ФОРМА</span>. Демо-проект VELTRIX STUDIO: сайт создан для показа дизайна и возможностей.</span><span>Проекты, сроки и факты — демонстрационные.</span></div>
+</div></footer>
+<aside><a class="fab" href="https://wa.me/77471551501?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%A4%D0%9E%D0%A0%D0%9C%D0%90" data-vx-wa target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.5-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.3.3c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.2 1.2Z"/></svg></a></aside>
+<div class="ov" id="okm" hidden role="dialog" aria-modal="true" aria-label="Сообщение сформировано"><div class="ok-box"><button class="x" type="button" data-close aria-label="Закрыть" style="right:12px;top:12px">✕</button><div class="ey" style="color:var(--acc)">Почти готово</div><h3>Сообщение готово</h3><p>Мы открыли WhatsApp с вашим запросом. Если окно не появилось — нажмите кнопку ниже или скопируйте текст.</p><pre id="okText"></pre><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><a class="btn btn--sm" id="okWa" target="_blank" rel="noopener">Открыть WhatsApp</a><button class="btn btn--gh btn--sm" type="button" data-close>Закрыть</button></div></div></div>
+<script>
+(function(){
+'use strict';
+var WA='https://wa.me/77471551501?text=';
+var $=function(s,r){return (r||document).querySelector(s);},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+var esc=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
+var P=[
+ {id:'flat',cat:'Квартиры',catL:'Квартиры',img:'img/p1.webp',t:'Квартира 78 м² в ЖК «Тёплый»',facts:['78 м²','2 спальни','2026'],href:'project-flat.html',tag:'Квартира'},
+ {id:'house',cat:'Дома',catL:'Дома',img:'img/p2.webp',t:'Дом у гор, 180 м²',facts:['180 м²','2 этажа','2025'],href:'project-house.html',tag:'Дом'},
+ {id:'lobby',cat:'Общественные',catL:'Общественные',img:'img/p3.webp',t:'Лобби бутик-отеля',facts:['140 м²','Ресепшн и лаунж','2026'],href:'project-lobby.html',tag:'Лобби'},
+ {id:'flat2',cat:'Квартиры',catL:'Квартиры',img:'img/p4.webp',t:'Светлая квартира для семьи',facts:['64 м²','1 спальня','2025'],href:'project-family.html',tag:'Квартира'}
+];
+var CATS=['Все','Квартиры','Дома','Общественные'],cur='Все';
+function render(){$$('#cats .cat').forEach(function(b){var on=b.getAttribute('data-c')===cur;b.classList.toggle('is-on',on);b.setAttribute('aria-selected',String(on));});
+ var list=cur==='Все'?P:P.filter(function(p){return p.cat===cur;});
+ $('#grid').innerHTML=list.map(function(p,i){return '<a class="proj" href="'+p.href+'" data-id="'+p.id+'" style="animation:projIn .6s '+i*70+'ms cubic-bezier(.22,.61,.36,1) both"><figure class="proj__im"><img src="'+p.img+'" loading="lazy" width="1000" height="750" alt="'+esc(p.t)+'"><span class="proj__tag">'+esc(p.tag)+'</span><span class="proj__go" aria-hidden="true">↗</span></figure><div class="proj__meta"><h3>'+esc(p.t)+'</h3><span>Смотреть проект →</span></div><div class="proj__facts">'+p.facts.map(function(f){return '<span><i>●</i>'+esc(f)+'</span>';}).join('')+'</div></a>';}).join('');
+ if(!$('#projStyle')){var st=document.createElement('style');st.id='projStyle';st.textContent='@keyframes projIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}';document.head.appendChild(st);}
+}
+$('#cats').innerHTML=CATS.map(function(c){return '<button class="cat" type="button" role="tab" data-c="'+esc(c)+'">'+esc(c)+'</button>';}).join('');
+$('#cats').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;cur=b.getAttribute('data-c');render();});
+render();
+
+function pad(n){return n<10?'0'+n:''+n;}
+$('#consultForm').addEventListener('submit',function(e){
+ e.preventDefault();var ok=true;
+ var name=$('#fName').value.trim(),phone=$('#fPhone').value.trim(),type=$('#fType').value,area=$('#fArea').value.trim(),msg=$('#fMsg').value.trim();
+ function mark(el,bad){el.closest('.f').classList.toggle('is-bad',bad);}
+ mark($('#fName'),name.length<2);if(name.length<2)ok=false;
+ mark($('#fPhone'),phone.replace(/\D/g,'').length<10);if(phone.replace(/\D/g,'').length<10)ok=false;
+ mark($('#fMsg'),msg.length<5);if(msg.length<5)ok=false;
+ if(!ok){var f=$('.f.is-bad input,.f.is-bad textarea');if(f)f.focus();return;}
+ var text=document.documentElement.lang==='kk'?'Сәлеметсіз бе! Дизайн жобасын талқылағым келеді.\nАтым: '+name+'\nТелефон: '+phone+'\nНысан: '+type+'\nАуданы: '+area+'\nМіндет: '+msg:'Здравствуйте! Хочу обсудить дизайн-проект.\n\n• Имя: '+name+'\n• Телефон: '+phone+'\n• Объект: '+type+(area?'\n• Площадь: '+area+' м²':'')+'\n• Задача: '+msg;
+ var url=WA+encodeURIComponent(text);$('#okText').textContent=text;$('#okWa').href=url;$('#okm').hidden=false;requestAnimationFrame(function(){$('#okm').classList.add('is-on');});window.open(url,'_blank','noopener');
+});
+$('#consultForm').addEventListener('input',function(e){var f=e.target.closest('.f');if(f)f.classList.remove('is-bad');});
+$('#consultForm').addEventListener('change',function(e){var f=e.target.closest('.f');if(f)f.classList.remove('is-bad');});
+document.addEventListener('click',function(e){if(e.target.classList&&e.target.classList.contains('ov')){e.target.classList.remove('is-on');setTimeout(function(){e.target.hidden=true;},240);}if(e.target.closest&&e.target.closest('[data-close]')){var o=e.target.closest('.ov');o.classList.remove('is-on');setTimeout(function(){o.hidden=true;},240);}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){$$('.ov').forEach(function(o){if(!o.hidden){o.classList.remove('is-on');setTimeout(function(){o.hidden=true;},240);}});}});
+var hd=$('#hd');window.addEventListener('scroll',function(){hd.classList.toggle('is-stuck',window.scrollY>10);},{passive:true});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.08,rootMargin:'0px 0px -5% 0px'});$$('.rv').forEach(function(el,i){setTimeout(function(){io.observe(el);},i*50);});}else{$$('.rv').forEach(function(el){el.classList.add('in');});}
+/* personalization */
+(function(){
+ var root=document.documentElement,q1=function(s){return document.querySelector(s);},orig=(function(){var bn=q1('[data-vx-brand]'),mn=q1('[data-vx-monogram]'),ds=q1('[data-vx-desc]'),ph=q1('[data-vx-phone]');var wa=[];Array.prototype.forEach.call(document.querySelectorAll('[data-vx-wa]'),function(a){wa.push(a.getAttribute('href'));});return {name:bn?bn.textContent.trim():'',mono:mn?mn.textContent.trim().slice(0,3):'',accent:(getComputedStyle(root).getPropertyValue('--acc')||'').trim(),desc:ds?ds.textContent.trim():'',phone:ph?ph.textContent.trim():'',logo:null,wa:wa};})();var curName=orig.name;function swapAttrs(from,to){if(!from||from===to)return;Array.prototype.forEach.call(document.querySelectorAll('[alt],[aria-label],[data-cap],[title]'),function(el){['alt','aria-label','data-cap','title'].forEach(function(a){var v=el.getAttribute(a);if(v&&v.indexOf(from)>=0)el.setAttribute(a,v.split(from).join(to));});});}
+ function apply(b){
+  if(!b){if(orig){apply(orig);if(orig.wa){var wl=document.querySelectorAll('[data-vx-wa]');for(var wi=0;wi<wl.length&&wi<orig.wa.length;wi++){if(orig.wa[wi])wl[wi].setAttribute('href',orig.wa[wi]);}}}return;}
+  if(!orig)orig={name:b.name||'',mono:b.monogram||'',accent:b.accent||'',desc:b.desc||'',phone:b.phone||''};
+  var name=(b.name||orig.name||'ФОРМА').trim().slice(0,40);if(name!==curName){swapAttrs(curName,name);curName=name;}window.__vxBrandName=name;
+  if(b.name){$$('[data-vx-brand]').forEach(function(el){el.textContent=name;});$$('.proj__meta span').forEach(function(el){el.textContent='Смотреть проект →';});document.title=name+' — дизайн интерьеров';}
+  var mono=(b.monogram||name.slice(0,1)||'Ф').trim().slice(0,3);
+  $$('[data-vx-monogram]').forEach(function(el){if(b.logo){el.textContent='';var im=document.createElement('img');im.src=b.logo;im.alt=name;el.appendChild(im);}else{el.textContent=mono;}});
+  var acc=b.accent||orig.accent||'#B4643C';root.style.setProperty('--acc',acc);
+  if(b.desc){$$('[data-vx-desc]').forEach(function(el){el.textContent=b.desc;});}
+  if(b.phone){$$('[data-vx-phone]').forEach(function(el){el.textContent=b.phone;});}
+  var dg=(b.phone||'').replace(/\D/g,'');if(dg.length>=10&&dg.length<=15){var wa='https://wa.me/'+dg+'?text='+encodeURIComponent('Здравствуйте! Пишу с сайта '+name+'.');$$('[data-vx-wa]').forEach(function(a){a.href=wa;});}
+ }
+ try{var saved=sessionStorage.getItem('vx_brand_forma');if(saved)apply(JSON.parse(saved));}catch(e){}
+ window.addEventListener('message',function(e){if(e.origin!==location.origin)return;var d=e.data;if(!d||d.type!=='vx:personalize')return;if(!d.preview)try{sessionStorage.setItem('vx_brand_forma',JSON.stringify(d.brand||null));}catch(_e){}apply(d.brand||null);});
+})();
+})();
+</script>
+<script src="/contrast.js"></script>
+<script src="../vx-demo-ext.js" data-second="--olive" defer></script>
+</body>
+<script src="kk.js"></script><script src="locale.js"></script></html>

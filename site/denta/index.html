@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ДЕНТА — стоматологическая клиника</title>
+<meta name="description" content="ДЕНТА — стоматологическая клиника: терапия, гигиена, имплантация и ортодонтия. Демо-сайт VELTRIX STUDIO.">
+<meta name="theme-color" content="#14324A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231FA6A0'/%3E%3Cpath d='M22 18c-5 0-8 4-8 9 0 6 3 9 4 15 1 4 2 6 4 6s2-3 3-7 1-6 3-6 1 2 2 6 1 7 3 7 3-2 4-6c1-6 4-9 4-15 0-5-3-9-8-9-3 0-4 2-5 2s-2-2-6-2z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--bg:#F5F8F9;--bg2:#E9F1F2;--ink:#122B3D;--mut:#5C7282;--acc:#1FA6A0;--acc2:#14324A;--card:#fff;--line:rgba(18,43,61,.12);--ff-h:'Onest',system-ui,sans-serif;--ff-b:'Inter',system-ui,sans-serif;--ease:cubic-bezier(.22,.61,.36,1)}
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--ff-b);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}h1,h2,h3,h4,p,figure{margin:0}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}@media(max-width:640px){.wrap{width:calc(100% - 32px)}}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--acc2);color:#fff;padding:10px 16px;border-radius:10px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.ey{display:inline-flex;align-items:center;gap:9px;font:600 11.5px/1 var(--ff-h);letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+.ey::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--acc)}
+h1,h2,h3{font-family:var(--ff-h);font-weight:700;letter-spacing:-.035em;line-height:1.06}
+h2{font-size:clamp(32px,4.4vw,60px)}h2 em,h1 em{font-style:normal;color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 26px;border-radius:16px;border:1px solid transparent;background:var(--acc);color:#fff;font:600 14.5px/1 var(--ff-h);letter-spacing:.01em;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .25s var(--ease),background .25s,box-shadow .25s;box-shadow:0 12px 26px rgba(31,166,160,.25)}
+.btn:hover{background:#178E89;transform:translateY(-2px)}
+.btn--gh{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:none}.btn--gh:hover{background:#fff;border-color:var(--acc);color:var(--acc)}
+.btn--dark{background:var(--acc2);box-shadow:0 12px 26px rgba(20,50,74,.22)}.btn--dark:hover{background:#0E2436}
+.btn--sm{min-height:44px;padding:0 18px;font-size:13.5px;border-radius:13px}
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:60;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+.hd.is-stuck{background:rgba(245,248,249,.9);backdrop-filter:blur(14px);border-color:var(--line)}
+.hd__in{display:flex;align-items:center;gap:22px;height:78px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo__mk{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--acc);color:#fff;font:700 21px/1 var(--ff-h);overflow:hidden;flex:none}
+.logo__mk img{width:100%;height:100%;object-fit:cover}
+.logo b{font:700 21px/1 var(--ff-h);letter-spacing:.03em;display:block}
+.logo small{display:block;font:500 8.5px/1 var(--ff-b);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-top:4px}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{padding:9px 13px;font:500 13.5px/1 var(--ff-h);text-decoration:none;color:#375168;border-radius:10px;transition:.2s}
+.nav a:hover{color:var(--acc);background:rgba(31,166,160,.08)}
+.burger{display:none;width:44px;height:44px;border-radius:13px;border:1px solid var(--line);background:#fff;position:relative;cursor:pointer;flex:none}
+.burger i{position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:var(--ink);transition:.3s}.burger i:first-child{top:16px}.burger i:last-child{top:26px}
+.burger[aria-expanded="true"] i:first-child{top:21px;transform:rotate(45deg)}.burger[aria-expanded="true"] i:last-child{top:21px;transform:rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:55;background:var(--bg);padding:104px 24px 30px;display:flex;flex-direction:column;gap:2px;opacity:0;pointer-events:none;transition:opacity .25s}
+.mnav.is-on{opacity:1;pointer-events:auto}.mnav a{font:700 32px/1.2 var(--ff-h);letter-spacing:-.03em;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
+@media(max-width:980px){.nav,.hd .btn{display:none}.burger{display:block;margin-left:auto}}
+/* hero */
+.hero{position:relative;padding:122px 0 40px;overflow:hidden;background:radial-gradient(55% 60% at 80% 35%,rgba(31,166,160,.16),transparent 64%),radial-gradient(45% 50% at 8% 90%,rgba(20,50,74,.09),transparent 70%),var(--bg)}
+.hero__in{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(20px,3.4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,5.8vw,88px);line-height:.99;margin-top:18px}
+.hero__lead{margin-top:22px;max-width:44ch;font-size:clamp(15px,1.2vw,17.5px);line-height:1.75;color:#3C566A}
+.hero__cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.hero__chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.hero__chips span{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:12px;background:#fff;border:1px solid var(--line);font:500 12.5px/1.2 var(--ff-h);color:#38546A}
+.hero__chips i{width:7px;height:7px;border-radius:50%;background:var(--acc);font-style:normal}
+.tooth{position:relative;margin:0;border-radius:32px;background:linear-gradient(160deg,#fff,#E4F2F2);border:1px solid rgba(31,166,160,.18);box-shadow:0 40px 80px -34px rgba(20,50,74,.3);padding:18px;overflow:hidden}
+.tooth__stage{position:relative;aspect-ratio:1/1.02;border-radius:22px;background:radial-gradient(60% 60% at 50% 45%,#fff,transparent 72%),linear-gradient(150deg,#DDF1F1,#C3E6E5);overflow:hidden}
+.tooth__stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(.97);transition:opacity .55s var(--ease),transform .8s var(--ease);padding:0;border-radius:inherit}
+.tooth__stage img.is-on{transform:scale(1.015)}
+@media(prefers-reduced-motion:reduce){.tooth__stage img{transition:opacity .2s linear;transform:none}}
+.tooth__stage img.is-on{opacity:1;transform:none}
+.tooth__tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
+.tooth__tabs button{padding:10px 6px;border-radius:13px;border:1px solid var(--line);background:#fff;font:600 12.5px/1.2 var(--ff-h);color:#456176;cursor:pointer;transition:.2s;text-align:center}
+.tooth__tabs button:hover{border-color:var(--acc)}
+.tooth__tabs button.is-on{background:var(--acc2);color:#fff;border-color:var(--acc2)}
+.tooth__cap{padding:12px 4px 2px;font:500 12.8px/1.55 var(--ff-b);color:var(--mut);min-height:42px}
+.tooth__badge{position:absolute;right:26px;top:26px;z-index:2;padding:7px 11px;border-radius:10px;background:rgba(255,255,255,.86);backdrop-filter:blur(6px);font:600 10.5px/1 var(--ff-h);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+@media(max-width:920px){.hero{padding-top:102px}.hero__in{grid-template-columns:1fr}.tooth{max-width:520px;margin:0 auto;width:100%}}
+/* strip */
+.num{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(30px,4vw,54px)}
+.num div{padding:18px 20px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.num b{display:block;font:700 clamp(26px,2.6vw,38px)/1 var(--ff-h);letter-spacing:-.03em;color:var(--acc)}
+.num span{display:block;margin-top:6px;font:500 12.5px/1.4 var(--ff-b);color:var(--mut)}
+@media(max-width:760px){.num{grid-template-columns:1fr 1fr}}
+/* sections */
+.sec{padding:clamp(60px,8vw,112px) 0;position:relative}
+.sec__hd{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-bottom:clamp(26px,3.4vw,46px)}
+.sec__hd h2{margin-top:10px;max-width:17ch}.sec__hd p{max-width:38ch;font-size:14.5px;line-height:1.75;color:var(--mut)}
+/* services */
+.svcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.svc{padding:24px 22px;border-radius:22px;background:#fff;border:1px solid var(--line);transition:transform .35s var(--ease),box-shadow .35s,border-color .3s;display:flex;flex-direction:column}
+.svc:hover{transform:translateY(-5px);box-shadow:0 24px 48px -26px rgba(20,50,74,.32);border-color:rgba(31,166,160,.4)}
+.svc__ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:rgba(31,166,160,.11);color:var(--acc)}
+.svc__ic svg{width:24px;height:24px}
+.svc h3{font-size:22px;line-height:1.15;margin-top:18px;letter-spacing:-.025em}
+.svc p{margin-top:9px;font-size:13.8px;line-height:1.65;color:var(--mut);flex:1}
+.svc__ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.svc__pr{font:600 13.5px/1.3 var(--ff-h);color:var(--ink)}.svc__pr small{display:block;font:500 11px/1.3 var(--ff-b);color:var(--mut)}
+.svc__a{font:600 12.5px/1 var(--ff-h);color:var(--acc);text-decoration:none;white-space:nowrap;background:none;border:0;padding:6px 0;cursor:pointer}.svc__a:hover{text-decoration:underline}
+@media(max-width:960px){.svcs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.svcs{grid-template-columns:1fr}}
+/* specialists */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.doc{border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
+.doc__im{position:relative;aspect-ratio:4/3.1;background:linear-gradient(150deg,#CFE9E8,#9ACFD2);display:grid;place-items:center}
+.doc__im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.doc__ph{width:112px;height:112px;border-radius:50%;background:linear-gradient(160deg,#fff,#D7EFEE);display:grid;place-items:center;font:700 38px/1 var(--ff-h);color:var(--acc2);position:relative;z-index:1;box-shadow:0 12px 26px rgba(20,50,74,.16);overflow:hidden}
+.doc__ph img{width:100%;height:100%;object-fit:cover}
+.doc__b{padding:18px 20px 20px}
+.doc__b b{display:block;font:700 20px/1.2 var(--ff-h);letter-spacing:-.02em}
+.doc__b span{display:block;margin-top:4px;font:600 12px/1.4 var(--ff-h);letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.doc__b p{margin-top:10px;font-size:13.5px;line-height:1.65;color:var(--mut)}
+.doc__b small{display:block;margin-top:10px;font:500 11px/1.4 var(--ff-b);color:#8CA0AE}
+@media(max-width:860px){.team{grid-template-columns:1fr;max-width:440px;margin-inline:auto}.doc{flex-direction:row}.doc__im{width:38%;aspect-ratio:auto;min-height:170px;flex:none}}@media(max-width:460px){.doc{flex-direction:column}.doc__im{width:100%;aspect-ratio:4/3}}
+/* about + clinic */
+.about{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center}
+.about__fig{margin:0;border-radius:26px;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
+.about__fig img{width:100%;aspect-ratio:4/3.4;object-fit:cover}
+.about p{margin-top:16px;font-size:15px;line-height:1.8;color:#3C566A;max-width:52ch}
+.checks{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:9px 16px}
+.checks li{display:flex;gap:9px;align-items:flex-start;font:500 13.8px/1.45 var(--ff-h);color:#2B475D}
+.checks i{flex:none;width:20px;height:20px;border-radius:50%;background:rgba(31,166,160,.14);color:var(--acc);display:grid;place-items:center;font:700 11px/1 var(--ff-h);font-style:normal;margin-top:1px}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+/* faq */
+.faq{display:flex;flex-direction:column;gap:10px;max-width:860px;margin-inline:auto}
+.qa{border-radius:18px;background:#fff;border:1px solid var(--line);overflow:hidden;transition:border-color .25s}
+.qa.is-on{border-color:rgba(31,166,160,.5)}
+.qa__q{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:18px 20px;background:none;border:0;text-align:left;font:600 16px/1.35 var(--ff-h);letter-spacing:-.01em;cursor:pointer;color:var(--ink)}
+.qa__q i{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(31,166,160,.12);color:var(--acc);display:grid;place-items:center;font:600 17px/1 var(--ff-h);font-style:normal;transition:transform .3s var(--ease),background .25s}
+.qa.is-on .qa__q i{transform:rotate(45deg);background:var(--acc);color:#fff}
+.qa__a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease)}
+.qa.is-on .qa__a{grid-template-rows:1fr}
+.qa__a>div{overflow:hidden}
+.qa__a p{padding:0 20px 20px;font-size:14px;line-height:1.72;color:var(--mut);max-width:68ch}
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(22px,3.6vw,54px);padding:clamp(20px,3.4vw,48px);border-radius:30px;background:var(--acc2);color:#fff;position:relative;overflow:hidden}
+.book::before{content:"";position:absolute;right:-140px;top:-140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(31,166,160,.5),transparent 70%);pointer-events:none}
+.book__side{position:relative}
+.book .ey{color:#6FE0D9}.book .ey::before{background:#6FE0D9}
+.book h2{margin-top:12px;color:#fff;font-size:clamp(30px,3.6vw,48px)}.book h2 em{color:#6FE0D9}
+.book__side p{margin-top:16px;color:rgba(255,255,255,.72);font-size:14.5px;line-height:1.75;max-width:38ch}
+.book__side ul{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-direction:column;gap:9px;font:500 13.5px/1.5 var(--ff-h);color:rgba(255,255,255,.86)}
+.book__side li{display:flex;gap:9px;align-items:flex-start}.book__side li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#6FE0D9;margin-top:6px}
+.form{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#fff;color:var(--ink);border-radius:22px;padding:clamp(16px,2.2vw,26px)}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}.f--full{grid-column:1/-1}
+.f label{font:600 10.5px/1 var(--ff-h);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.f input,.f select,.f textarea{width:100%;min-height:48px;padding:11px 13px;border-radius:13px;border:1px solid var(--line);background:#F8FBFB;color:var(--ink);font:500 14.5px/1.4 var(--ff-h);transition:.2s}
+.f textarea{min-height:82px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(31,166,160,.18);background:#fff}
+.f .err{display:none;font:500 11.5px/1.3 var(--ff-b);color:#D9534F}.f.is-bad input,.f.is-bad select{border-color:#D9534F}.f.is-bad .err{display:block}
+.form .note{grid-column:1/-1;font-size:11.8px;line-height:1.6;color:var(--mut)}
+.form .btn{grid-column:1/-1;justify-self:start;min-width:240px}
+@media(max-width:860px){.book{grid-template-columns:1fr}.form{grid-template-columns:1fr}}
+/* footer */
+.ft{padding:44px 0 26px;background:#0E2333;color:rgba(255,255,255,.66);font-size:13px}
+.ft__in{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap}
+.ft a{text-decoration:none}.ft a:hover{color:#6FE0D9}
+.ft__c{display:flex;flex-direction:column;gap:6px}.ft__c b{font:600 10px/1 var(--ff-h);letter-spacing:.18em;text-transform:uppercase;color:#fff;margin-bottom:2px}
+.ft__b{margin-top:28px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12px;color:rgba(255,255,255,.45)}
+.fab{position:fixed;right:18px;bottom:18px;z-index:50;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#06341a;box-shadow:0 14px 34px rgba(37,211,102,.36);transition:transform .3s var(--ease)}
+.fab:hover{transform:scale(1.08)}.fab svg{width:28px;height:28px}
+.ov{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(14,35,51,.62);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .22s}
+.ov.is-on{opacity:1;pointer-events:auto}.ov[hidden]{display:none}
+.ok-box{position:relative;width:min(500px,100%);background:#fff;border-radius:22px;padding:28px;color:var(--ink)}
+.ok-box h3{font-size:30px;margin-top:8px}.ok-box p{font-size:14px;line-height:1.7;color:var(--mut);margin-top:10px}
+.ok-box pre{white-space:pre-wrap;font:500 12.5px/1.65 var(--ff-b);background:#F1F6F6;padding:12px 14px;border-radius:12px;margin:14px 0 0;color:#2B475D}
+.x{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px}
+.rv{opacity:0;transform:translateY(27px);transition:opacity .85s var(--ease),transform .85s var(--ease)}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(max-width:640px){.svc__a{padding:12px 0!important;min-height:40px;display:inline-flex;align-items:center}.ft a,footer a{padding-top:6px;padding-bottom:6px}}
+/*s10-logo*/ .brand__mk:has(img),.logo__mk:has(img){width:auto!important;max-width:136px;min-width:40px;border-radius:0!important;background:transparent!important;border-color:transparent!important;overflow:visible!important;clip-path:none!important;box-shadow:none!important}
+.brand__mk img,.logo__mk img{width:auto!important;height:100%;max-width:136px;max-height:44px;object-fit:contain!important;object-position:left center;display:block}
+</style>
+<style id="vx-s5-touch">@media(max-width:640px){.nav a{padding-top:12px;padding-bottom:12px}.ft__c a{padding:5px 0}}</style>
+<style>html{scroll-padding-top:84px}:focus-visible{outline-offset:4px} @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}</style></head>
+<body>
+<a class="skip" href="#services">К услугам</a>
+<header class="hd" id="hd"><div class="wrap hd__in">
+  <a class="logo" href="#top"><span class="logo__mk" data-vx-monogram>Д</span><span><b data-vx-brand>ДЕНТА</b><small data-vx-tagline>стоматологическая клиника</small></span></a>
+  <nav class="nav" aria-label="Основная навигация"><a href="#services">Услуги</a><a href="#tooth">Как устроен зуб</a><a href="#team">Специалисты</a><a href="#about">О клинике</a><a href="#faq">Вопросы</a><a href="#booking">Запись</a></nav>
+  <a class="btn btn--sm" href="#booking">Записаться на приём</a>
+  <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false"><i></i><i></i></button>
+</div></header>
+<div class="mnav" id="mnav" aria-hidden="true"><a href="#services">Услуги</a><a href="#tooth">Как устроен зуб</a><a href="#team">Специалисты</a><a href="#about">О клинике</a><a href="#faq">Вопросы</a><a href="#booking">Запись</a></div>
+
+<main id="top">
+  <section class="hero" id="tooth"><div class="wrap">
+    <div class="hero__in">
+      <div>
+        <div class="ey rv">Алматы · клиника для всей семьи</div>
+        <h1 class="rv">Стоматология <em>для всей семьи</em></h1><script>if(new URLSearchParams(location.search).get('lang')==='kz'){document.querySelector('h1').innerHTML='Отбасылық <em>стоматология</em>';document.addEventListener('DOMContentLoaded',()=>document.querySelector('[data-vx-desc]').textContent='Ересектер мен балаларды қабылдаймыз. Емнің әр қадамын түсіндіреміз.')}</script>
+        <p class="hero__lead rv" data-vx-desc>Спокойная стоматология для взрослых и детей: объясняем каждый шаг, лечим аккуратно и без лишних процедур.</p>
+        <div class="hero__cta rv"><a class="btn" href="#booking">Записаться на приём</a><a class="btn btn--gh" href="#services">Услуги и цены</a></div>
+        <div class="hero__chips rv"><span><i></i>Приём по записи</span><span><i></i>Семейные визиты</span><span><i></i>Честный план лечения</span></div>
+      </div>
+      <figure class="tooth rv">
+        <span class="tooth__badge">На приёме</span>
+        <div class="tooth__stage" id="toothStage">
+          <img class="is-on" src="img/patient.webp" alt="Пациентка в кресле стоматолога" fetchpriority="high" data-t="0">
+          <img src="img/shade.webp" loading="lazy" alt="Врач подбирает оттенок и проводит лечение" data-t="1">
+          <img src="img/dentist.webp" loading="lazy" alt="Врач клиники" data-t="2">
+        </div>
+        <div class="tooth__tabs" role="tablist" aria-label="Что происходит на приёме">
+          <button type="button" class="is-on" data-l="0" role="tab" aria-selected="true">Приём</button>
+          <button type="button" data-l="1" role="tab" aria-selected="false">Лечение</button>
+          <button type="button" data-l="2" role="tab" aria-selected="false">Команда</button>
+        </div>
+        <figcaption class="tooth__cap" id="toothCap">На приёме: врач объясняет каждый шаг, а лечение проходит спокойно и по плану. Фотографии — стоковые, для демо-сайта.</figcaption>
+      </figure>
+    </div>
+    <div class="num rv"><div><b>12</b><span>специалистов разного профиля (демо)</span></div><div><b>4</b><span>направления: терапия, гигиена, хирургия, ортодонтия</span></div><div><b>7 дней</b><span>работаем по записи, включая выходные</span></div><div><b>от 12 000 ₸</b><span>ориентир по стоимости приёма</span></div></div>
+  </div></section>
+
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="sec__hd rv"><div><div class="ey">Услуги</div><h2 style="margin-top:10px">Всё, что нужно для <em>спокойной улыбки</em></h2></div><p>Цены — демонстрационные ориентиры. Точную стоимость врач называет после осмотра и согласовывает план лечения с вами.</p></div>
+      <div class="svcs" id="svcs"></div>
+      <p style="margin-top:16px;font-size:12px;color:#8CA0AE">Имеются противопоказания. Необходима консультация специалиста. Информация на странице носит демонстрационный характер.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="team" style="background:var(--bg2);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec__hd rv"><div><div class="ey">Специалисты</div><h2 style="margin-top:10px">Команда, которой <em>доверяют</em></h2></div><p>Карточки ниже — демонстрационные: имена, направления и описания придуманы для показа вёрстки. Реальные специалисты клиента подставляются при запуске.</p></div>
+      <div class="team rv" id="team"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="about">
+    <div class="wrap about">
+      <figure class="about__fig rv"><img src="img/about.webp" loading="lazy" alt="Врач стоматологии"></figure>
+      <div class="rv"><div class="ey">О клинике</div><h2 style="margin-top:10px">Стоматология, где <em>не страшно</em></h2><p><span data-vx-brand>ДЕНТА</span> — небольшая семейная клиника. Мы лечим в первый визит только то, что требует срочного внимания: остальное — по согласованному плану, без навязывания.</p><p>Перед лечением врач объясняет каждый этап простыми словами, показывает снимки на экране и отвечает на вопросы. Для тревожных пациентов — приём по договорённости, без спешки.</p>
+        <ul class="checks"><li><i>✓</i>План лечения до начала работ</li><li><i>✓</i>Стерильные инструменты</li><li><i>✓</i>Детский приём и профилактика</li><li><i>✓</i>Напоминание о визите</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec__hd rv" style="justify-content:center;text-align:center"><div><div class="ey">Вопросы и ответы</div><h2 style="margin-top:10px;margin-inline:auto">Часто <em>спрашивают</em></h2></div></div>
+      <div class="faq" id="faqList"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="booking" style="padding-top:24px">
+    <div class="wrap">
+      <div class="book rv">
+        <div class="book__side"><div class="ey">Запись на приём</div><h2>Сделайте первый шаг — <em>остальное мы возьмём на себя</em></h2><p>Оставьте имя и телефон, выберите удобную дату и направление. Форма проверит поля и сформирует сообщение для WhatsApp.</p>
+          <ul><li>Перезвоним и подтвердим время</li><li>Подскажем, какие снимки взять с собой</li><li>Напомним о визите заранее</li></ul>
+          <p style="margin-top:18px;font-size:12px;color:rgba(255,255,255,.5)">Демо-форма: данные не уходят на сервер. После проверки откроется WhatsApp с готовым текстом заявки.</p></div>
+        <form class="form" id="bookForm" novalidate>
+          <div class="f"><label for="fName">Имя и фамилия</label><input id="fName" autocomplete="name" placeholder="Как к вам обращаться"><span class="err">Введите имя (минимум 2 буквы)</span></div>
+          <div class="f"><label for="fPhone">Телефон</label><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 700 000 00 00"><span class="err">Введите номер телефона</span></div>
+          <div class="f"><label for="fSvc">Направление</label><select id="fSvc"><option>Консультация и осмотр</option><option>Лечение кариеса</option><option>Профессиональная гигиена</option><option>Имплантация и хирургия</option><option>Ортодонтия и брекеты</option><option>Детский приём</option></select></div>
+          <div class="f"><label for="fDate">Удобная дата</label><input id="fDate" type="date"><span class="err">Выберите дату не раньше сегодняшней</span></div>
+          <div class="f"><label for="fTime">Время</label><select id="fTime"><option>Утро (9:00–12:00)</option><option>День (12:00–17:00)</option><option>Вечер (17:00–21:00)</option></select></div>
+          <div class="f"><label for="fWho">Кто пойдёт на приём</label><select id="fWho"><option>Взрослый</option><option>Ребёнок</option></select></div>
+          <div class="f f--full"><label for="fNote">Комментарий</label><textarea id="fNote" placeholder="Что беспокоит или что важно учесть"></textarea></div>
+          <p class="note">Нажимая кнопку, вы формируете сообщение в WhatsApp — его можно изменить перед отправкой.</p>
+          <button class="btn btn--dark" type="submit">Записаться в WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft"><div class="wrap">
+  <div class="ft__in">
+    <div><a class="logo" href="#top"><span class="logo__mk" data-vx-monogram>Д</span><span><b data-vx-brand style="color:#fff">ДЕНТА</b><small style="color:rgba(255,255,255,.5)">стоматологическая клиника</small></span></a><p style="max-width:32ch;margin-top:12px">Спокойное лечение для взрослых и детей.</p></div>
+    <div class="ft__c"><b>Разделы</b><a href="#services">Услуги</a><a href="#tooth">Фотографии приёма</a><a href="#team">Специалисты</a><a href="#faq">Вопросы</a></div>
+    <div class="ft__c"><b>Связь</b><a href="https://wa.me/77471551501" data-vx-wa target="_blank" rel="noopener">WhatsApp</a><a href="tel:+77471551501" data-vx-phone>+7 747 155 15 01</a><span>Алматы (демо-адрес клиники)</span></div>
+    <div class="ft__c"><b>Демо</b><a href="../index.html#works">Все работы VELTRIX</a><a href="../admin-demo/index.html">Админ-панель (демо)</a></div>
+  </div>
+  <div class="ft__b"><span>© 2026 <span data-vx-brand>ДЕНТА</span>. Демо-проект VELTRIX STUDIO: сайт создан для показа дизайна и возможностей.</span><span>Имеются противопоказания. Необходима консультация специалиста.</span></div>
+</div></footer>
+<a class="fab" href="https://wa.me/77471551501?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%94%D0%95%D0%9D%D0%A2%D0%90" data-vx-wa target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.5-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.3.3c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.2 1.2Z"/></svg></a>
+<div class="ov" id="okm" hidden role="dialog" aria-modal="true" aria-label="Заявка сформирована"><div class="ok-box"><button class="x" type="button" data-close aria-label="Закрыть" style="right:12px;top:12px">✕</button><div class="ey">Заявка готова</div><h3>Осталось отправить</h3><p>Мы открыли WhatsApp с текстом заявки. Если окно не появилось — нажмите кнопку ниже или скопируйте текст.</p><pre id="okText"></pre><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><a class="btn btn--sm" id="okWa" target="_blank" rel="noopener">Открыть WhatsApp</a><button class="btn btn--gh btn--sm" type="button" data-close>Закрыть</button></div></div></div>
+
+<script>
+(function(){
+'use strict';
+var WA='https://wa.me/77471551501?text=';
+var $=function(s,r){return (r||document).querySelector(s);},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+var esc=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
+var fmt=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');};
+var IC={tooth:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5C4.6 3.5 3 5.6 3 8c0 2.6 1.3 3.8 1.7 6.4.4 2.4.8 5.6 2.4 5.6 1.3 0 1.3-2.4 1.7-4.4.3-1.4.8-2.1 2.2-2.1s1.9.7 2.2 2.1c.4 2 .4 4.4 1.7 4.4 1.6 0 2-3.2 2.4-5.6.4-2.6 1.7-3.8 1.7-6.4 0-2.4-1.6-4.5-4-4.5-1.9 0-2.6 1.2-4 1.2S8.9 3.5 7 3.5Z"/></svg>',shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.4 2.9 7.9 7 9.5 4.1-1.6 7-5.1 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.3 10"/></svg>',spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>',implant:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8l-1 5H9L8 4ZM10 9h4l-.6 9.5L12 21l-1.4-2.5L10 9Z"/><path d="M9.5 12.5h5M9.8 15.5h4.4"/></svg>',braces:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9c3 0 3 6 6 6s3-6 6-6 3 6 6 6"/><rect x="6.5" y="13" width="3" height="3" rx=".6"/><rect x="14.5" y="8" width="3" height="3" rx=".6"/></svg>',kid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6.5 8-6.5s7.2 2.3 8 6.5"/></svg>'};
+var SRV=[
+ {ic:'tooth',t:'Лечение кариеса',d:'Пломбы из современных материалов, лечение под микроскопом и контроль снимком после работы.',pr:25000,sub:'за один зуб'},
+ {ic:'shield',t:'Профессиональная гигиена',d:'Ультразвуковая чистка, Air Flow и полировка. Подбираем домашний уход под ваши зубы.',pr:18000,sub:'за комплекс'},
+ {ic:'spark',t:'Эстетика и отбеливание',d:'Реставрация сколов, виниры и бережное отбеливание с предварительной проверкой чувствительности.',pr:45000,sub:'от, за процедуру'},
+ {ic:'implant',t:'Имплантация и хирургия',d:'Удаление зубов, имплантация и синус-лифтинг. План — после КТ и консультации хирурга.',pr:180000,sub:'от, за имплант'},
+ {ic:'braces',t:'Ортодонтия',d:'Брекеты и элайнеры для взрослых и подростков. Сначала — диагностика и цифровой план перемещения зубов.',pr:260000,sub:'от, за курс'},
+ {ic:'kid',t:'Детский приём',d:'Знакомство в игровой форме, герметизация фиссур и профилактика. Родители рядом с ребёнком.',pr:12000,sub:'от, за приём'}
+];
+$('#svcs').innerHTML=SRV.map(function(s){return '<article class="svc"><span class="svc__ic">'+IC[s.ic]+'</span><h3>'+esc(s.t)+'</h3><p>'+esc(s.d)+'</p><div class="svc__ft"><span class="svc__pr">от '+fmt(s.pr)+' ₸<small>'+esc(s.sub)+'</small></span><button class="svc__a" type="button" data-book="'+esc(s.t)+'">Записаться →</button></div></article>';}).join('');
+$('#svcs').addEventListener('click',function(e){var b=e.target.closest('[data-book]');if(!b)return;var v=b.getAttribute('data-book');var sel=$('#fSvc');var map={'Лечение кариеса':'Лечение кариеса','Профессиональная гигиена':'Профессиональная гигиена','Эстетика и отбеливание':'Консультация и осмотр','Имплантация и хирургия':'Имплантация и хирургия','Ортодонтия':'Ортодонтия и брекеты','Детский приём':'Детский приём'};sel.value=map[v]||'Консультация и осмотр';$('#booking').scrollIntoView({behavior:'smooth'});setTimeout(function(){$('#fName').focus({preventScroll:true});},650);});
+
+/* tooth layers */
+var TEXTS=[
+ 'На приёме: врач осматривает полость рта, объясняет план и отвечает на вопросы. Фотографии — стоковые, для демо-сайта.',
+ 'Лечение проходит по согласованному плану: врач предупреждает об ощущениях и делает паузу, если нужно время.',
+ 'После лечения врач даёт рекомендации по уходу и назначает контрольный осмотр. Спокойный темп и понятные шаги — основа приёма.'
+];
+function setTooth(n){$$('#toothStage img').forEach(function(im){im.classList.toggle('is-on',+im.getAttribute('data-t')===n);});$$('.tooth__tabs button').forEach(function(b){var on=+b.getAttribute('data-l')===n;b.classList.toggle('is-on',on);b.setAttribute('aria-selected',String(on));});$('#toothCap').textContent=TEXTS[n];}
+$$('.tooth__tabs button').forEach(function(b){b.addEventListener('click',function(){setTooth(+b.getAttribute('data-l'));});});
+setInterval(function(){var cur=+$('.tooth__tabs button.is-on').getAttribute('data-l');var next=(cur+1)%3;if(!document.hidden)setTooth(next);},6500);
+
+/* team */
+var TEAM=[
+ {n:'Айгерим С.',r:'Врач-терапевт',d:'Лечение кариеса и каналов, эстетические реставрации. Ведёт приём взрослых и подростков.',ph:'А'},
+ {n:'Данияр К.',r:'Хирург-имплантолог',d:'Удаление зубов, имплантация и костная пластика. Планирует лечение по данным КТ.',ph:'Д'},
+ {n:'Мадина Т.',r:'Гигиенист',d:'Профессиональная чистка, подбор домашнего ухода и профилактика у детей.',ph:'М'}
+];
+$('#team').innerHTML=TEAM.map(function(p){return '<article class="doc"><div class="doc__im"><span class="doc__ph" aria-hidden="true">'+esc(p.ph)+'</span></div><div class="doc__b"><b>'+esc(p.n)+'</b><span>'+esc(p.r)+'</span><p>'+esc(p.d)+'</p><small>Демо-карточка специалиста</small></div></article>';}).join('');
+
+/* FAQ */
+var FAQ=[
+ ['С чего начинается первый визит?','Врач осматривает полость рта, при необходимости делает снимок и объясняет, что происходит. По итогам составляет план; вы решаете, с чего начать.'],
+ ['Больно ли лечить зубы?','Современная анестезия делает большинство процедур безболезненными. Врач предупредит об ощущениях заранее и сделает паузу, если вам нужно время.'],
+ ['Можно ли записаться с ребёнком?','Да. Детский приём проходит в спокойном темпе: сначала знакомство и осмотр, затем — профилактика или лечение по показаниям.'],
+ ['Сколько стоит лечение?','Стоимость зависит от состояния зубов и объёма работ. На демо-сайте указаны ориентировочные цены; точную смету врач называет после осмотра до начала лечения.'],
+ ['Работаете ли вы по записи?','Да, приём только по предварительной записи — так мы не создаём очередей и уделяем каждому пациенту достаточно времени.']
+];
+$('#faqList').innerHTML=FAQ.map(function(q,i){return '<div class="qa'+(i===0?' is-on':'')+'"><button class="qa__q" type="button" aria-expanded="'+(i===0?'true':'false')+'"><span>'+esc(q[0])+'</span><i>+</i></button><div class="qa__a"><div><p>'+esc(q[1])+'</p></div></div></div>';}).join('');
+$('#faqList').addEventListener('click',function(e){var b=e.target.closest('.qa__q');if(!b)return;var qa=b.parentElement;var open=!qa.classList.contains('is-on');$$('#faqList .qa').forEach(function(x){x.classList.remove('is-on');x.querySelector('.qa__q').setAttribute('aria-expanded','false');});if(open){qa.classList.add('is-on');b.setAttribute('aria-expanded','true');}});
+
+/* booking */
+function pad(n){return n<10?'0'+n:''+n;}function today(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+$('#fDate').min=today();
+$('#bookForm').addEventListener('submit',function(e){
+ e.preventDefault();var ok=true;
+ var name=$('#fName').value.trim(),phone=$('#fPhone').value.trim(),svc=$('#fSvc').value,date=$('#fDate').value,time=$('#fTime').value,who=$('#fWho').value,note=$('#fNote').value.trim();
+ function mark(el,bad){el.closest('.f').classList.toggle('is-bad',bad);}
+ mark($('#fName'),name.length<2);if(name.length<2)ok=false;
+ mark($('#fPhone'),phone.replace(/\D/g,'').length<10);if(phone.replace(/\D/g,'').length<10)ok=false;
+ var badDate=!date||date<today();mark($('#fDate'),badDate);if(badDate)ok=false;
+ if(!ok){var f=$('.f.is-bad input');if(f)f.focus();return;}
+ var msg='Здравствуйте! Хочу записаться на приём в клинику.\n\n• Имя: '+name+'\n• Телефон: '+phone+'\n• Направление: '+svc+'\n• Дата: '+date+'\n• Время: '+time+'\n• Пациент: '+who+(note?'\n• Комментарий: '+note:'');
+ var url=WA+encodeURIComponent(msg);$('#okText').textContent=msg;$('#okWa').href=url;$('#okm').hidden=false;requestAnimationFrame(function(){$('#okm').classList.add('is-on');});window.open(url,'_blank','noopener');
+});
+$('#bookForm').addEventListener('input',function(e){var f=e.target.closest('.f');if(f)f.classList.remove('is-bad');});
+$('#bookForm').addEventListener('change',function(e){var f=e.target.closest('.f');if(f)f.classList.remove('is-bad');});
+document.addEventListener('click',function(e){if(e.target.classList&&e.target.classList.contains('ov')){var o=e.target;o.classList.remove('is-on');setTimeout(function(){o.hidden=true;},240);}if(e.target.closest&&e.target.closest('[data-close]')){var o2=e.target.closest('.ov');o2.classList.remove('is-on');setTimeout(function(){o2.hidden=true;},240);}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){$$('.ov').forEach(function(o){if(!o.hidden){o.classList.remove('is-on');setTimeout(function(){o.hidden=true;},240);}});}});
+
+/* nav, header, reveal */
+var burger=$('#burger'),mnav=$('#mnav');
+burger.addEventListener('click',function(){var on=!mnav.classList.contains('is-on');mnav.classList.toggle('is-on',on);mnav.setAttribute('aria-hidden',String(!on));burger.setAttribute('aria-expanded',String(on));document.body.style.overflow=on?'hidden':'';});
+mnav.addEventListener('click',function(e){if(e.target.tagName==='A'){mnav.classList.remove('is-on');mnav.setAttribute('aria-hidden','true');burger.setAttribute('aria-expanded','false');document.body.style.overflow='';}});
+var hd=$('#hd');window.addEventListener('scroll',function(){hd.classList.toggle('is-stuck',window.scrollY>10);},{passive:true});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.08,rootMargin:'0px 0px -5% 0px'});$$('.rv').forEach(function(el,i){setTimeout(function(){io.observe(el);},i*40);});}else{$$('.rv').forEach(function(el){el.classList.add('in');});}
+
+/* personalization */
+(function(){
+ var root=document.documentElement,q1=function(s){return document.querySelector(s);},orig=(function(){var bn=q1('[data-vx-brand]'),mn=q1('[data-vx-monogram]'),ds=q1('[data-vx-desc]'),ph=q1('[data-vx-phone]');var wa=[];Array.prototype.forEach.call(document.querySelectorAll('[data-vx-wa]'),function(a){wa.push(a.getAttribute('href'));});return {name:bn?bn.textContent.trim():'',mono:mn?mn.textContent.trim().slice(0,3):'',accent:(getComputedStyle(root).getPropertyValue('--acc')||'').trim(),desc:ds?ds.textContent.trim():'',phone:ph?ph.textContent.trim():'',logo:null,wa:wa};})();var curName=orig.name;function swapAttrs(from,to){if(!from||from===to)return;Array.prototype.forEach.call(document.querySelectorAll('[alt],[aria-label],[data-cap],[title]'),function(el){['alt','aria-label','data-cap','title'].forEach(function(a){var v=el.getAttribute(a);if(v&&v.indexOf(from)>=0)el.setAttribute(a,v.split(from).join(to));});});}
+ function apply(b){
+  if(!b){if(orig){apply(orig);if(orig.wa){var wl=document.querySelectorAll('[data-vx-wa]');for(var wi=0;wi<wl.length&&wi<orig.wa.length;wi++){if(orig.wa[wi])wl[wi].setAttribute('href',orig.wa[wi]);}}}return;}
+  if(!orig)orig={name:b.name||'',mono:b.monogram||'',accent:b.accent||'',desc:b.desc||'',phone:b.phone||''};
+  var name=(b.name||orig.name||'ДЕНТА').trim().slice(0,40);if(name!==curName){swapAttrs(curName,name);curName=name;}window.__vxBrandName=name;
+  if(b.name){$$('[data-vx-brand]').forEach(function(el){el.textContent=name;});document.title=name+' — стоматологическая клиника';}
+  var mono=(b.monogram||name.slice(0,1)||'Д').trim().slice(0,3);
+  $$('[data-vx-monogram]').forEach(function(el){if(b.logo){el.textContent='';var im=document.createElement('img');im.src=b.logo;im.alt=name;el.appendChild(im);}else{el.textContent=mono;}});
+  var acc=b.accent||orig.accent||'#1FA6A0';root.style.setProperty('--acc',acc);
+  if(b.desc){$$('[data-vx-desc]').forEach(function(el){el.textContent=b.desc;});}
+  if(b.phone){$$('[data-vx-phone]').forEach(function(el){el.textContent=b.phone;});}
+  var dg=(b.phone||'').replace(/\D/g,'');if(dg.length>=10&&dg.length<=15){var wa='https://wa.me/'+dg+'?text='+encodeURIComponent('Здравствуйте! Пишу с сайта '+name+'.');$$('[data-vx-wa]').forEach(function(a){a.href=wa;});}
+ }
+ window.addEventListener('message',function(e){if(e.origin!==location.origin)return;var d=e.data;if(!d||d.type!=='vx:personalize')return;apply(d.brand||null);});
+})();
+})();
+</script>
+<script src="/demo-kk.js"></script><script src="/contrast.js"></script>
+<script src="../vx-demo-ext.js" data-second="--acc2" defer></script>
+</body>
+</html>

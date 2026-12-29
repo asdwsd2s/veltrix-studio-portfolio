@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вечер — студия макияжа в Алматы | Свет к лицу</title>
+<meta name="description" content="Студия макияжа «Вечер» в Алматы: свадебный и вечерний макияж, укладка и образ под свет и повод. Шесть готовых образов, три мастера, запись ежедневно с 10:00 до 22:00.">
+<meta name="theme-color" content="#1A1012">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Вечер — студия макияжа в Алматы | Свет к лицу">
+<meta property="og:description" content="Свадебный и вечерний макияж, укладка и образ, который держится до последнего танца. Шесть готовых образов и запись ежедневно с 10:00 до 22:00.">
+<meta property="og:image" content="og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Вечер — студия макияжа в Алматы | Свет к лицу">
+<meta name="twitter:description" content="Свадебный и вечерний макияж, укладка и образ, который держится до последнего танца.">
+<meta name="twitter:image" content="og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231A1012'/%3E%3Cpath d='M32 11c2 11 7 16 19 21-12 5-17 10-19 21-2-11-7-16-19-21 12-5 17-10 19-21z' fill='%23D98F7C'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BeautySalon",
+      "@id": "#studio",
+      "name": "Вечер",
+      "description": "Студия вечернего и свадебного макияжа в Алматы. Макияж, укладка и подготовка к событию без спешки.",
+      "telephone": "+7 727 123-45-67",
+      "priceRange": "₸₸",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "ул. Кабанбай батыра, 71",
+        "addressLocality": "Алматы",
+        "addressCountry": "KZ"
+      },
+      "openingHoursSpecification": [{
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+        "opens": "10:00",
+        "closes": "22:00"
+      }]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "#faq-schema",
+      "mainEntity": [
+        {"@type":"Question","name":"Сколько держится вечерний макияж","acceptedAnswer":{"@type":"Answer","text":"Стойкие текстуры держатся 10–12 часов и выдерживают ужин, танцы и съёмку. Для свадьбы и долгого дня делаем усиленную фиксацию."}},
+        {"@type":"Question","name":"Нужно ли приходить без макияжа","acceptedAnswer":{"@type":"Answer","text":"Да, так проще и быстрее. Если вы уже накрашены, снимем макияж и начнём с ухода — предупредите об этом при записи."}},
+        {"@type":"Question","name":"Делаете ли вы выездной макияж","acceptedAnswer":{"@type":"Answer","text":"Да, выезжаем на дом, в отель и на площадку. Стоимость и время выезда уточняются при записи."}},
+        {"@type":"Question","name":"Можно ли записаться в день мероприятия","acceptedAnswer":{"@type":"Answer","text":"Если осталось свободное окно — да. В сезон свадеб лучше записываться за одну-две недели."}},
+        {"@type":"Question","name":"Что взять с собой","acceptedAnswer":{"@type":"Answer","text":"Только пожелания и референсы. Кисти, косметика и средства для закрепления — наши."}},
+        {"@type":"Question","name":"Как выбрать образ, если сомневаетесь","acceptedAnswer":{"@type":"Answer","text":"Ориентируйтесь на повод, время и освещение. Если сомневаетесь, позвоните: подскажем, какой образ подойдёт, и не предложим лишнего."}}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg: oklch(15.5% .018 12);
+  --bg-deep: oklch(12.5% .014 12);
+  --panel: oklch(19.5% .022 12);
+  --surface: oklch(24% .027 12);
+  --cream: oklch(93.5% .016 45);
+  --ink-2: color-mix(in oklab, var(--cream) 74%, transparent);
+  --muted: color-mix(in oklab, var(--cream) 52%, transparent);
+  --accent: oklch(74% .085 35);
+  --accent-2: oklch(84% .045 45);
+  --accent-deep: oklch(60% .095 30);
+  --wine: oklch(40% .095 18);
+  --line: color-mix(in oklab, var(--cream) 13%, transparent);
+  --line-2: color-mix(in oklab, var(--cream) 26%, transparent);
+  --error: oklch(72% .15 25);
+  --display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --body: 'Golos Text', 'Segoe UI', system-ui, sans-serif;
+  --ease: cubic-bezier(.22,1,.36,1);
+  --pop: cubic-bezier(.34,1.3,.64,1);
+  --pad: clamp(20px, 5vw, 72px);
+  --maxw: 1360px;
+  --head-h: 78px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--body);font-size:16px;line-height:1.6;font-weight:400;
+  background:var(--bg);color:var(--cream);
+  -webkit-font-smoothing:antialiased;overflow-x:clip;
+  min-height:100vh;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(60% 45% at 88% 4%, oklch(48% .09 28 / .28), transparent 70%),
+    radial-gradient(45% 40% at 4% 46%, oklch(38% .08 18 / .22), transparent 70%),
+    radial-gradient(50% 40% at 90% 96%, oklch(42% .07 30 / .18), transparent 70%);
+}
+.grain{
+  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul,ol{list-style:none}
+::selection{background:var(--accent);color:var(--bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+main,header,footer{position:relative;z-index:2}
+.skip{position:fixed;left:16px;top:-70px;z-index:200;background:var(--accent);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;transition:top .25s var(--ease)}
+.skip:focus{top:14px}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.sec{padding-top:clamp(64px,8vw,120px);padding-bottom:clamp(64px,8vw,120px)}
+
+/* type */
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:500;letter-spacing:.02em;color:var(--accent-2)}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.sec-title{font-family:var(--display);font-weight:600;font-size:clamp(38px,5.2vw,76px);line-height:.98;letter-spacing:-.01em;text-wrap:balance}
+.sec-title em{font-style:italic;font-weight:500;color:var(--accent)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 48px;margin-bottom:clamp(30px,4vw,56px)}
+.sec-head__aside{max-width:460px;color:var(--ink-2);font-size:15.5px;line-height:1.65}
+.sec-head__aside p+p{margin-top:10px;color:var(--muted);font-size:14px}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  min-height:54px;padding:0 10px 0 26px;border-radius:999px;
+  font-weight:600;font-size:15px;line-height:1;white-space:nowrap;
+  transition:transform .45s var(--ease), background-color .3s, color .3s, border-color .3s, box-shadow .45s var(--ease);
+}
+.btn__ico{
+  width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;
+  transition:transform .45s var(--ease), background-color .3s, color .3s;
+}
+.btn__ico svg{width:15px;height:15px}
+.btn:hover{transform:translateY(-2px)}
+.btn:hover .btn__ico{transform:translate(2px,-2px) rotate(0deg)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn--copper{background:var(--accent);color:var(--bg);box-shadow:0 18px 40px -22px oklch(60% .12 30 / .8)}
+.btn--copper .btn__ico{background:var(--bg);color:var(--accent)}
+.btn--copper:hover{background:var(--accent-2);box-shadow:0 24px 46px -22px oklch(60% .12 30 / .95)}
+.btn--ghost{border:1px solid var(--line-2);color:var(--cream);padding-right:24px}
+.btn--ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn--line{border:1px solid var(--line-2);color:var(--cream);padding:0 22px;min-height:48px;font-size:14px}
+.btn--line:hover{border-color:var(--accent);color:var(--accent);background:color-mix(in oklab, var(--accent) 9%, transparent)}
+.btn--sm{min-height:48px;padding:0 8px 0 20px;font-size:14px}
+.btn--sm .btn__ico{width:32px;height:32px}
+.btn--block{width:100%;min-height:56px}
+.btn--dark{background:var(--bg);color:var(--cream);padding-right:24px}
+.btn--dark:hover{background:var(--panel)}
+
+/* strip + header */
+.strip{background:var(--bg-deep);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted);position:relative;z-index:3}
+.strip__in{display:flex;justify-content:space-between;gap:16px;min-height:36px;align-items:center}
+.strip__in span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.head{position:fixed;top:36px;left:0;right:0;z-index:80;transition:background-color .4s, border-color .4s, backdrop-filter .4s, top .35s var(--ease)}
+.head.is-stuck{top:0}
+.head::after{content:"";position:absolute;inset:0;background:color-mix(in oklab, var(--bg) 78%, transparent);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);opacity:0;transition:opacity .4s;z-index:-1;border-bottom:1px solid transparent}
+.head.is-stuck::after{opacity:1;border-bottom-color:var(--line)}
+.head__in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:var(--head-h)}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:29px;letter-spacing:-.01em;line-height:1;padding:10px 0}
+.brand__mark{width:26px;height:26px;color:var(--accent);flex:none;animation:spinSlow 18s linear infinite}
+.brand small{font-family:var(--body);font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-left:2px}
+.nav{display:flex;align-items:center;gap:clamp(14px,2.2vw,30px)}
+.nav a{font-size:14.5px;font-weight:500;color:var(--ink-2);padding:10px 2px;position:relative;transition:color .3s}
+.nav a::after{content:"";position:absolute;left:2px;right:2px;bottom:4px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.nav a:hover{color:var(--cream)}
+.nav a:hover::after{transform:scaleX(1)}
+.head__right{display:flex;align-items:center;gap:18px}
+.head__phone{font-size:14.5px;font-weight:500;color:var(--cream);white-space:nowrap;padding:10px 0;transition:color .3s}
+.head__phone:hover{color:var(--accent)}
+.burger{display:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line-2);position:relative;flex:none;transition:border-color .3s, background-color .3s}
+.burger span{position:absolute;left:14px;right:14px;height:1.5px;background:var(--cream);border-radius:2px;transition:transform .4s var(--ease), opacity .3s, top .4s var(--ease)}
+.burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:23px}.burger span:nth-child(3){top:29px}
+.burger[aria-expanded="true"]{border-color:var(--accent);background:color-mix(in oklab, var(--accent) 12%, transparent)}
+.burger[aria-expanded="true"] span:nth-child(1){top:23px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){top:23px;transform:rotate(-45deg)}
+
+/* menu */
+.menu{position:fixed;inset:0;z-index:90;background:var(--bg-deep);display:flex;flex-direction:column;padding:22px var(--pad) 34px;opacity:0;visibility:hidden;transition:opacity .5s var(--ease), visibility .5s;overflow-y:auto}
+.menu.is-open{opacity:1;visibility:visible}
+.menu::before{content:"";position:absolute;right:-20%;top:-10%;width:70vw;height:70vw;border-radius:50%;background:radial-gradient(closest-side, oklch(48% .1 30 / .3), transparent 72%);pointer-events:none}
+.menu__top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.menu__close{width:48px;height:48px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;transition:border-color .3s, transform .4s var(--ease)}
+.menu__close:hover{border-color:var(--accent);transform:rotate(90deg)}
+.menu__close svg{width:16px;height:16px}
+.menu__nav{margin:auto 0;padding:34px 0;display:flex;flex-direction:column;position:relative;z-index:1}
+.menu__nav a{display:flex;align-items:baseline;gap:18px;font-family:var(--display);font-weight:600;font-size:clamp(38px,7.2vw,74px);line-height:1.05;padding:10px 0;border-bottom:1px solid var(--line);transition:color .3s, padding-left .5s var(--ease)}
+.menu__nav a i{font-family:var(--body);font-style:normal;font-weight:500;font-size:12.5px;color:var(--accent);letter-spacing:.04em}
+.menu__nav a:hover{color:var(--accent);padding-left:14px}
+.menu__foot{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;color:var(--muted);font-size:14px;position:relative;z-index:1}
+.menu__foot a{color:var(--cream)}
+.menu__foot .btn{color:var(--bg)}
+
+/* hero */
+.hero{padding-top:calc(var(--head-h) + 58px);padding-bottom:clamp(44px,5vw,76px);position:relative;overflow-x:clip}
+.hero::before{content:"";position:absolute;left:-8%;top:6%;width:46vw;height:46vw;border-radius:50%;background:radial-gradient(closest-side, oklch(44% .09 24 / .3), transparent 70%);pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(28px,4vw,64px);align-items:center;position:relative;z-index:1}
+.hero__tag{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-2)}
+.hero__tag i{width:34px;height:1px;background:var(--accent);display:inline-block}
+.hero__title{font-family:var(--display);font-weight:600;font-size:clamp(64px,9vw,138px);line-height:.88;letter-spacing:-.015em;margin-top:22px}
+.h-line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.h-line>span{display:block;transform:translateY(110%);animation:lineUp 1.1s var(--ease) forwards}
+.h-line:nth-child(2)>span{animation-delay:.12s}
+.h-italic{font-style:italic;font-weight:500;color:var(--accent);padding-right:.06em}
+.hero__lead{margin-top:26px;max-width:470px;color:var(--ink-2);font-size:17px;line-height:1.65}
+.hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;font-size:13.5px;color:var(--muted)}
+.hero__meta span{display:inline-flex;align-items:center;gap:8px}
+.hero__meta svg{width:15px;height:15px;color:var(--accent);flex:none}
+.hero__copy>*{opacity:0;animation:fadeUp .9s var(--ease) forwards}
+.hero__copy>*:nth-child(1){animation-delay:.1s}
+.hero__copy>*:nth-child(2){animation-delay:.18s;opacity:1}
+.hero__copy>*:nth-child(3){animation-delay:.4s}
+.hero__copy>*:nth-child(4){animation-delay:.5s}
+.hero__copy>*:nth-child(5){animation-delay:.6s}
+
+.hero__stage{position:relative;min-width:0;padding:10px 0 64px 40px;opacity:0;animation:stageIn 1.2s var(--ease) .25s forwards}
+.mirror{position:relative;width:min(100%,470px);margin-left:auto;aspect-ratio:4/5;border-radius:50% / 44%;isolation:isolate}
+.mirror::before{content:"";position:absolute;inset:-22px -18px;border-radius:50% / 44%;border:1px solid var(--line-2);pointer-events:none}
+.mirror::after{content:"";position:absolute;inset:-44px -36px;border-radius:50% / 44%;border:1px dashed color-mix(in oklab, var(--accent) 38%, transparent);pointer-events:none;animation:spinSlow 60s linear infinite}
+.mirror__img{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:var(--panel);box-shadow:0 60px 110px -50px oklch(6% .02 20 / .95), 0 0 0 1px var(--line-2)}
+.mirror__img img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;transform:scale(1.02);animation:mirrorZoom 14s ease-in-out infinite alternate}
+.mirror__glint{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:2}
+.mirror__glint::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:38%;background:linear-gradient(100deg, transparent, oklch(96% .02 60 / .28), transparent);transform:skewX(-18deg);animation:glint 6.5s ease-in-out infinite}
+.mirror__star{position:absolute;top:6%;right:-2%;z-index:3;color:var(--accent);width:38px;height:38px;animation:spinSlow 16s linear infinite}
+.mirror__cap{position:absolute;left:2%;top:12%;z-index:3;font-size:12px;letter-spacing:.04em;color:var(--ink-2);background:color-mix(in oklab, var(--bg) 62%, transparent);border:1px solid var(--line);padding:7px 13px;border-radius:999px;backdrop-filter:blur(8px);white-space:nowrap}
+.lookcard{
+  position:absolute;left:0;bottom:0;z-index:4;width:min(330px,86%);
+  background:color-mix(in oklab, var(--panel) 88%, transparent);border:1px solid var(--line-2);
+  border-radius:24px;padding:20px 22px 20px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 34px 70px -30px oklch(5% .01 20 / .9);
+  animation:cardIn 1s var(--ease) .7s both;
+}
+.lookcard__head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.lookcard__head>span{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lookcard__idx{font-family:var(--display);font-size:15px;font-style:italic;color:var(--accent)}
+.lookcard__tabs{display:flex;gap:6px;margin-bottom:14px}
+.lookcard__tabs button{flex:1;min-height:38px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:500;color:var(--ink-2);transition:background-color .3s, color .3s, border-color .3s}
+.lookcard__tabs button:hover{border-color:var(--line-2);color:var(--cream)}
+.lookcard__tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+.lookcard__name{font-family:var(--display);font-weight:600;font-size:32px;line-height:1.02;transition:opacity .25s}
+.lookcard__desc{margin-top:6px;font-size:13.5px;line-height:1.55;color:var(--ink-2);min-height:42px;transition:opacity .25s}
+.lookcard.is-switching .lookcard__name,.lookcard.is-switching .lookcard__desc,.lookcard.is-switching .lookcard__sw{opacity:0}
+.lookcard__meta{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.lookcard__meta b{font-family:var(--display);font-weight:600;font-size:25px;color:var(--accent);white-space:nowrap}
+.lookcard__meta span{font-size:12.5px;color:var(--muted);text-align:right}
+.lookcard__sw{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;transition:opacity .25s}
+.lookcard__sw span{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted)}
+.lookcard__sw i{width:12px;height:12px;border-radius:50%;border:1px solid oklch(100% 0 0 / .25);flex:none}
+
+/* ticker */
+.ticker{background:var(--accent);color:var(--bg);overflow:hidden;padding:15px 0;position:relative;z-index:2}
+.ticker__track{display:flex;width:max-content;animation:ticker 42s linear infinite}
+.ticker__group{display:flex;align-items:center;gap:26px;padding-right:26px;flex:none}
+.ticker__group span{font-family:var(--display);font-weight:600;font-size:21px;letter-spacing:.01em;white-space:nowrap}
+.ticker__group i{font-style:normal;font-size:15px;color:var(--bg);opacity:.65}
+
+/* manifest */
+.manifest{padding-top:clamp(64px,8vw,118px)}
+.manifest__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,80px);align-items:end}
+.manifest__title{margin-top:16px}
+.manifest__lead{margin-top:24px;font-size:18px;line-height:1.6;color:var(--cream);max-width:520px}
+.manifest__text{margin-top:16px;font-size:15.5px;line-height:1.7;color:var(--ink-2);max-width:500px}
+.mstats{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.mstats div{padding:20px 18px 22px 0;border-bottom:1px solid var(--line)}
+.mstats div:nth-child(even){padding-left:22px;border-left:1px solid var(--line)}
+.mstats b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(30px,3.4vw,44px);line-height:1;color:var(--accent)}
+.mstats span{display:block;margin-top:8px;font-size:13px;line-height:1.45;color:var(--muted)}
+.studio{margin-top:clamp(36px,5vw,64px);position:relative}
+.studio__img{border-radius:28px;overflow:hidden;position:relative;aspect-ratio:16/7;background:var(--panel)}
+.studio__img img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;transition:transform 1.4s var(--ease)}
+.studio:hover .studio__img img{transform:scale(1.035)}
+.studio__img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, transparent 45%, oklch(10% .01 20 / .72))}
+.studio figcaption{position:absolute;left:clamp(16px,3vw,32px);bottom:clamp(14px,2.4vw,26px);right:clamp(16px,3vw,32px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline;font-size:13.5px;color:var(--ink-2);z-index:1}
+.studio figcaption b{font-family:var(--display);font-weight:600;font-size:clamp(22px,2.4vw,30px);color:var(--cream)}
+
+/* looks deck */
+.looks{position:relative}
+.looks__ctrl{display:flex;align-items:center;gap:12px}
+.rbtn{width:50px;height:50px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;transition:border-color .3s, background-color .3s, color .3s, transform .4s var(--ease)}
+.rbtn:hover{border-color:var(--accent);color:var(--accent);background:color-mix(in oklab, var(--accent) 10%, transparent)}
+.rbtn:active{transform:scale(.94)}
+.rbtn[disabled]{opacity:.35;pointer-events:none}
+.rbtn svg{width:17px;height:17px}
+.looks__count{font-family:var(--display);font-style:italic;font-size:19px;color:var(--ink-2);margin-left:6px;white-space:nowrap}
+.looks__count b{color:var(--accent);font-weight:600}
+.deck{display:flex;gap:clamp(14px,1.8vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:0;padding:6px 0 26px;margin:0 calc(var(--pad) * -1);padding-left:var(--pad);padding-right:var(--pad);scrollbar-width:none;-ms-overflow-style:none;cursor:grab}
+.deck::-webkit-scrollbar{display:none}
+.deck.is-dragging{cursor:grabbing;scroll-snap-type:none}
+.deck__item{flex:0 0 clamp(258px,29vw,372px);scroll-snap-align:start;display:flex}
+.lcard{display:flex;flex-direction:column;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:transform .7s var(--ease), border-color .4s, box-shadow .7s var(--ease)}
+.lcard:hover{transform:translateY(-8px);border-color:color-mix(in oklab, var(--accent) 45%, transparent);box-shadow:0 40px 70px -44px oklch(4% .01 20 / .95)}
+.lcard__media{position:relative;aspect-ratio:4/4.6;overflow:hidden;background:var(--surface)}
+.lcard__media img{width:100%;height:100%;object-fit:cover;transition:transform 1.3s var(--ease), filter .6s}
+.lcard:hover .lcard__media img{transform:scale(1.06)}
+.lcard__media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, oklch(10% .01 20 / .28) 0%, transparent 32%, transparent 62%, oklch(10% .01 20 / .7) 100%);pointer-events:none}
+.lcard__occ{position:absolute;left:14px;top:14px;z-index:1;font-size:12px;font-weight:500;padding:7px 13px;border-radius:999px;background:color-mix(in oklab, var(--bg) 62%, transparent);backdrop-filter:blur(8px);border:1px solid var(--line-2);color:var(--cream)}
+.lcard__no{position:absolute;right:16px;top:10px;z-index:1;font-family:var(--display);font-style:italic;font-weight:500;font-size:34px;color:var(--cream);text-shadow:0 2px 20px oklch(5% 0 0 / .5)}
+.lcard__body{display:flex;flex-direction:column;flex:1;padding:18px 20px 20px}
+.lcard__name{font-family:var(--display);font-weight:600;font-size:30px;line-height:1.02}
+.lcard__desc{margin-top:8px;font-size:13.5px;line-height:1.6;color:var(--ink-2);flex:1}
+.lcard__sw{display:flex;gap:6px;margin-top:14px}
+.lcard__sw i{width:18px;height:18px;border-radius:50%;border:1px solid oklch(100% 0 0 / .22)}
+.lcard__foot{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.lcard__foot b{font-family:var(--display);font-weight:600;font-size:23px;color:var(--accent);white-space:nowrap}
+.lcard__foot span{font-size:12.5px;color:var(--muted);text-align:right}
+.lcard__btn{margin-top:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:999px;border:1px solid var(--line-2);font-size:13.5px;font-weight:500;transition:background-color .3s, color .3s, border-color .3s}
+.lcard__btn svg{width:14px;height:14px;transition:transform .4s var(--ease)}
+.lcard__btn:hover{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.lcard__btn:hover svg{transform:translate(2px,-2px)}
+.looks__hint{margin-top:2px;font-size:13px;color:var(--muted)}
+
+/* steps 4 */
+.steps4{padding-top:clamp(40px,5vw,72px)}
+.steps4__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,24px);margin-top:clamp(28px,4vw,48px)}
+.s4{position:relative;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--panel);border:1px solid var(--line);transition:transform .7s var(--ease), border-color .4s}
+.s4:hover{transform:translateY(-6px);border-color:color-mix(in oklab, var(--accent) 42%, transparent)}
+.s4__media{position:relative;aspect-ratio:4/3.2;overflow:hidden;background:var(--surface)}
+.s4__media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.s4:hover .s4__media img{transform:scale(1.06)}
+.s4__media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, transparent 40%, oklch(10% .01 20 / .8));pointer-events:none}
+.s4__no{position:absolute;left:16px;bottom:8px;z-index:1;font-family:var(--display);font-style:italic;font-weight:500;font-size:44px;line-height:1;color:var(--accent)}
+.s4__body{padding:16px 20px 22px}
+.s4__title{font-family:var(--display);font-weight:600;font-size:27px;line-height:1.05}
+.s4__text{margin-top:8px;font-size:13.5px;line-height:1.62;color:var(--ink-2)}
+.s4__line{position:absolute;left:0;right:0;top:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
+.s4:hover .s4__line{transform:scaleX(1)}
+
+/* prices */
+.prices{position:relative}
+.prices__grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(28px,5vw,80px);align-items:start}
+.prices__left{position:sticky;top:calc(var(--head-h) + 24px)}
+.prices__left .sec-title{margin-top:14px}
+.prices__left p{margin-top:18px;font-size:15px;line-height:1.68;color:var(--ink-2);max-width:380px}
+.prices__left .btn{margin-top:26px}
+.prices__notes{margin-top:24px;display:grid;gap:8px;font-size:13px;color:var(--muted);line-height:1.55}
+.prices__notes b{color:var(--cream);font-weight:500}
+.ptabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.ptab{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:500;color:var(--ink-2);transition:background-color .3s, color .3s, border-color .3s}
+.ptab i{font-style:normal;font-family:var(--display);font-size:15px;color:var(--muted)}
+.ptab:hover{border-color:var(--line-2);color:var(--cream)}
+.ptab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+.ptab[aria-selected="true"] i{color:var(--bg);opacity:.7}
+.ppanel{margin-top:6px;border-top:1px solid var(--line-2)}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto auto 38px;align-items:center;gap:8px 22px;width:100%;text-align:left;padding:20px 6px 20px 0;border-bottom:1px solid var(--line);position:relative;transition:padding-left .45s var(--ease), background-color .3s}
+.prow::before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:2px;background:var(--accent);transform:scaleY(0);transition:transform .45s var(--ease)}
+.prow:hover{padding-left:16px;background:linear-gradient(90deg, color-mix(in oklab, var(--accent) 8%, transparent), transparent 70%)}
+.prow:hover::before,.prow.is-picked::before{transform:scaleY(1)}
+.prow__name b{display:block;font-family:var(--display);font-weight:600;font-size:26px;line-height:1.08;transition:color .3s}
+.prow__name span{display:block;margin-top:4px;font-size:13px;line-height:1.5;color:var(--muted)}
+.prow:hover .prow__name b{color:var(--accent-2)}
+.prow__time{font-size:13px;color:var(--muted);white-space:nowrap}
+.prow__price{font-family:var(--display);font-weight:600;font-size:25px;color:var(--accent);white-space:nowrap;text-align:right}
+.prow__price small{display:block;font-family:var(--body);font-weight:400;font-size:11px;color:var(--muted);letter-spacing:.02em}
+.prow__go{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink-2);transition:background-color .3s, color .3s, border-color .3s, transform .45s var(--ease)}
+.prow__go svg{width:14px;height:14px}
+.prow:hover .prow__go{background:var(--accent);border-color:var(--accent);color:var(--bg);transform:rotate(45deg)}
+.prow.is-picked .prow__go{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.prices__foot{margin-top:22px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;justify-content:space-between}
+.prices__foot p{font-size:13.5px;color:var(--muted);line-height:1.55;max-width:430px}
+
+/* team */
+.team__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.mcard{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,2.6vw,34px);position:relative;overflow:hidden;transition:transform .7s var(--ease), border-color .4s}
+.mcard::after{content:"";position:absolute;right:-40px;top:-40px;width:190px;height:190px;border-radius:50%;background:radial-gradient(closest-side, color-mix(in oklab, var(--accent) 22%, transparent), transparent 72%);opacity:0;transition:opacity .6s;pointer-events:none}
+.mcard:hover{transform:translateY(-8px);border-color:color-mix(in oklab, var(--accent) 42%, transparent)}
+.mcard:hover::after{opacity:1}
+.mcard__top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:22px}
+.mcard__mono{width:82px;height:82px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;font-family:var(--display);font-style:italic;font-weight:500;font-size:38px;color:var(--accent);background:color-mix(in oklab, var(--accent) 8%, transparent)}
+.mcard__occ{font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);padding-top:6px;text-align:right;line-height:1.5}
+.mcard__name{font-family:var(--display);font-weight:600;font-size:clamp(32px,3vw,42px);line-height:1}
+.mcard__role{margin-top:6px;font-size:14px;font-weight:500;color:var(--accent-2)}
+.mcard__text{margin-top:14px;font-size:14.5px;line-height:1.65;color:var(--ink-2);flex:1}
+.mcard__sw{display:flex;flex-wrap:wrap;gap:7px 14px;margin-top:18px}
+.mcard__sw span{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.mcard__sw i{width:11px;height:11px;border-radius:50%;border:1px solid oklch(100% 0 0 / .22)}
+.mcard .btn{margin-top:22px;align-self:flex-start}
+
+/* faq */
+.faq__grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:start}
+.faq__aside{position:sticky;top:calc(var(--head-h) + 24px)}
+.faq__aside .sec-title{margin-top:14px}
+.faq__aside p{margin-top:18px;font-size:15px;line-height:1.65;color:var(--ink-2);max-width:340px}
+.faq__phone{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-family:var(--display);font-weight:600;font-size:28px;color:var(--accent);transition:color .3s}
+.faq__phone:hover{color:var(--accent-2)}
+.faq__phone svg{width:20px;height:20px}
+.faq__item{border-bottom:1px solid var(--line)}
+.faq__item:first-child{border-top:1px solid var(--line)}
+.faq__q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;text-align:left;padding:22px 2px;font-family:var(--display);font-weight:600;font-size:clamp(21px,2vw,27px);line-height:1.18;transition:color .3s}
+.faq__q:hover{color:var(--accent-2)}
+.faq__ico{width:36px;height:36px;border-radius:50%;border:1px solid var(--line-2);position:relative;flex:none;transition:background-color .35s, border-color .35s, transform .5s var(--ease)}
+.faq__ico::before,.faq__ico::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--cream);transform:translate(-50%,-50%);transition:transform .45s var(--ease), background-color .35s}
+.faq__ico::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq__q[aria-expanded="true"] .faq__ico{background:var(--accent);border-color:var(--accent);transform:rotate(180deg)}
+.faq__q[aria-expanded="true"] .faq__ico::before,.faq__q[aria-expanded="true"] .faq__ico::after{background:var(--bg)}
+.faq__q[aria-expanded="true"] .faq__ico::after{transform:translate(-50%,-50%) rotate(0deg)}
+.faq__a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.faq__item.is-open .faq__a{grid-template-rows:1fr}
+.faq__a>div{overflow:hidden}
+.faq__a p{padding:0 56px 24px 2px;font-size:15px;line-height:1.7;color:var(--ink-2);max-width:640px}
+
+/* booking */
+.booking{position:relative}
+.booking__grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(26px,4.5vw,70px);align-items:start}
+.booking__info .sec-title{margin-top:14px}
+.booking__lead{margin-top:18px;font-size:15.5px;line-height:1.68;color:var(--ink-2);max-width:400px}
+.contacts{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+.contacts a,.contacts div{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:18px;background:var(--panel);border:1px solid var(--line);transition:border-color .3s, background-color .3s}
+.contacts a:hover{border-color:var(--accent);background:color-mix(in oklab, var(--accent) 8%, var(--panel))}
+.contacts svg{width:19px;height:19px;color:var(--accent);flex:none}
+.contacts span{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+.contacts b{display:block;font-weight:500;font-size:15px;color:var(--cream);line-height:1.4}
+.booking__note{margin-top:20px;font-size:13px;line-height:1.6;color:var(--muted);max-width:380px}
+.formcard{background:var(--panel);border:1px solid var(--line-2);border-radius:28px;padding:clamp(22px,3vw,38px);position:relative;overflow:hidden}
+.formcard::before{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(closest-side, color-mix(in oklab, var(--accent) 20%, transparent), transparent 72%);pointer-events:none}
+.formcard__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 18px;margin-bottom:22px;position:relative}
+.formcard__head h3{font-family:var(--display);font-weight:600;font-size:clamp(28px,2.6vw,36px);line-height:1.05}
+.formcard__head span{font-size:12.5px;color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:16px;position:relative}
+.field label{font-size:13px;font-weight:500;color:var(--ink-2)}
+.field label i{font-style:normal;color:var(--accent);margin-left:2px}
+.field input,.field select,.field textarea{
+  width:100%;min-height:52px;padding:13px 16px;border-radius:14px;
+  background:var(--bg);border:1px solid var(--line-2);color:var(--cream);
+  font:inherit;font-size:15px;line-height:1.4;transition:border-color .3s, box-shadow .3s, background-color .3s;
+  appearance:none;-webkit-appearance:none;
+}
+.field textarea{min-height:104px;resize:vertical}
+.field select{padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D98F7C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:16px;cursor:pointer}
+.field input::placeholder,.field textarea::placeholder{color:color-mix(in oklab, var(--cream) 38%, transparent)}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:color-mix(in oklab, var(--accent) 45%, transparent)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent)}
+.field input[aria-invalid="true"],.field select[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:var(--error);box-shadow:0 0 0 3px color-mix(in oklab, var(--error) 18%, transparent)}
+.field input[type="date"]{color-scheme:dark}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.err{font-size:12.5px;line-height:1.4;color:var(--error);min-height:0;transition:min-height .2s}
+.err:not(:empty){min-height:18px;margin-top:2px}
+.consent{margin:4px 0 18px;font-size:12.5px;line-height:1.6;color:var(--muted)}
+.consent a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.consent a:hover{color:var(--accent)}
+.booking__success{position:relative;padding:8px 0 4px}
+.booking__success[hidden]{display:none}
+.success-mark{width:60px;height:60px;border-radius:50%;background:var(--accent);color:var(--bg);display:grid;place-items:center;margin-bottom:18px;animation:popIn .6s var(--pop) both}
+.success-mark svg{width:26px;height:26px}
+.booking__success h3{font-family:var(--display);font-weight:600;font-size:clamp(32px,3vw,42px);line-height:1.02}
+.booking__success>p{margin-top:12px;font-size:15px;line-height:1.65;color:var(--ink-2);max-width:460px}
+.success-dl{display:grid;gap:10px;margin:22px 0 24px;padding:18px 20px;border-radius:18px;background:var(--bg);border:1px solid var(--line)}
+.success-dl div{display:flex;justify-content:space-between;gap:14px;font-size:13.5px}
+.success-dl dt{color:var(--muted);white-space:nowrap}
+.success-dl dd{text-align:right;color:var(--cream);font-weight:500}
+.success-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* footer */
+.foot{border-top:1px solid var(--line);padding-top:clamp(40px,5vw,64px);position:relative;overflow:hidden}
+.foot__top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.6fr) minmax(0,.6fr) minmax(0,.8fr);gap:28px 32px;padding-bottom:clamp(28px,4vw,48px)}
+.foot__about p{margin-top:14px;font-size:14px;line-height:1.65;color:var(--ink-2);max-width:330px}
+.foot__about .btn{margin-top:20px}
+.foot__col h4{font-size:12px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.foot__col a,.foot__col span{display:block;font-size:14.5px;color:var(--ink-2);padding:6px 0;transition:color .3s}
+.foot__col a:hover{color:var(--accent)}
+.foot__word{font-family:var(--display);font-weight:600;font-size:clamp(96px,20vw,300px);line-height:.86;letter-spacing:-.02em;text-align:center;color:transparent;-webkit-text-stroke:1px color-mix(in oklab, var(--cream) 20%, transparent);user-select:none;pointer-events:none;margin-bottom:-.06em}
+.foot__bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:18px 0 22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);position:relative;z-index:1}
+
+/* mobile bar */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:color-mix(in oklab, var(--bg) 86%, transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.mbar .btn{flex:1;min-height:50px;padding:0 14px;font-size:14px}
+
+/* reveal */
+.js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .95s var(--ease) var(--d,0s), transform .95s var(--ease) var(--d,0s)}
+.js [data-reveal].in{opacity:1;transform:none}
+
+@keyframes lineUp{to{transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes stageIn{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes cardIn{from{opacity:0;transform:translateY(30px) rotate(-2deg)}to{opacity:1;transform:none}}
+@keyframes mirrorZoom{from{transform:scale(1.02)}to{transform:scale(1.09)}}
+@keyframes glint{0%,55%{left:-60%}85%,100%{left:130%}}
+@keyframes ticker{to{transform:translateX(-50%)}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes drift{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(4%,3%,0) scale(1.12)}}
+@keyframes popIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+
+/* responsive */
+@media (max-width:1080px){
+  .nav{display:none}
+  .burger{display:block}
+  .head__phone{display:none}
+  .hero__title{font-size:clamp(60px,11vw,112px)}
+}
+@media (max-width:980px){
+  .hero{padding-top:calc(var(--head-h) + 34px)}
+  .hero__grid{grid-template-columns:minmax(0,1fr);gap:44px}
+  .hero__lead{max-width:540px}
+  .hero__stage{max-width:520px;margin:0 auto;padding:10px 0 74px 30px;width:100%}
+  .manifest__grid{grid-template-columns:minmax(0,1fr);align-items:start}
+  .prices__grid,.faq__grid,.booking__grid{grid-template-columns:minmax(0,1fr)}
+  .prices__left,.faq__aside{position:static}
+  .prices__left p,.faq__aside p{max-width:560px}
+  .steps4__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .team__grid{grid-template-columns:minmax(0,1fr);max-width:620px}
+  .foot__top{grid-template-columns:1fr 1fr}
+  .studio__img{aspect-ratio:16/9}
+}
+@media (max-width:760px){
+  .prow{grid-template-columns:minmax(0,1fr) auto 36px;gap:4px 14px;padding:16px 2px 16px 0}
+  .prow__name{grid-column:1 / -1}
+  .prow__time{grid-column:1}
+  .prow__price{grid-column:2;font-size:23px}
+  .prow__go{grid-column:3;grid-row:2}
+  .prow__price small{display:none}
+  .faq__a p{padding-right:8px}
+  .looks__ctrl{gap:8px}
+  .rbtn{width:46px;height:46px}
+}
+@media (max-width:720px){
+  .mbar{display:flex}
+  body{padding-bottom:78px}
+  .strip{display:none}
+  .head{top:0}
+  .hero{padding-top:calc(var(--head-h) + 22px)}
+  .studio__img{aspect-ratio:4/3}
+  .foot__word{font-size:clamp(88px,25vw,200px)}
+}
+@media (max-width:560px){
+  .head__in{gap:12px}
+  .brand{font-size:25px}
+  .brand small{display:none}
+  .hero__title{font-size:clamp(58px,17vw,88px)}
+  .hero__lead{font-size:16px}
+  .hero__actions{flex-direction:column;align-items:stretch}
+  .hero__actions .btn{width:100%}
+  .hero__stage{padding:6px 0 120px 0}
+  .mirror{width:min(100%,360px);margin:0 auto}
+  .mirror__cap{left:0;top:9%}
+  .lookcard{position:relative;left:auto;bottom:auto;width:100%;margin:-58px auto 0;max-width:420px;animation:none}
+  .hero__stage{padding-bottom:10px}
+  .steps4__grid{grid-template-columns:minmax(0,1fr)}
+  .s4{flex-direction:row;align-items:stretch}
+  .s4__media{flex:0 0 40%;aspect-ratio:auto;min-height:150px}
+  .s4__body{flex:1;padding:14px 16px 16px}
+  .s4__title{font-size:23px}
+  .s4__text{font-size:13px}
+  .s4__no{font-size:34px;left:12px;bottom:6px}
+  .field-row{grid-template-columns:1fr;gap:0}
+  .foot__top{grid-template-columns:1fr;gap:22px}
+  .foot__col a,.foot__col span{min-height:44px;display:flex;align-items:center;padding:4px 0}
+  .booking__success .btn,.success-actions .btn{width:100%}
+  .prices__left .btn{width:100%}
+  .lcard__btn{min-height:48px}
+}
+@media (max-width:380px){
+  .hero__title{font-size:54px}
+  .sec-title{font-size:34px}
+  .ptab{padding:0 14px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+  .h-line>span{transform:none}
+  .hero__copy>*,.hero__stage,.lookcard{opacity:1;transform:none}
+  .js [data-reveal]{opacity:1;transform:none}
+  .mirror__glint::after{display:none}
+  .mirror::after,.brand__mark,.mirror__star{animation:none}
+  .ticker__track{animation:none}
+}
+</style>
+<style>html{scroll-padding-top:84px}:focus-visible{outline-offset:4px} @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}</style></head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="strip">
+  <div class="wrap strip__in">
+    <span>Алматы, ул. Кабанбай батыра, 71</span>
+    <span>ежедневно 10:00–22:00</span>
+  </div>
+</div>
+<header class="head" id="head">
+  <div class="wrap head__in">
+    <a class="brand" href="#top" aria-label="Вечер — на главную">
+      <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.9 5.4 3.4 7.9 9.5 10.5-6.1 2.6-8.6 5.1-9.5 10.5C11.1 17.1 8.6 14.6 2.5 12 8.6 9.4 11.1 6.9 12 1.5z" fill="currentColor"/></svg>
+      Вечер<small>студия макияжа</small>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#looks">Образы</a>
+      <a href="#steps">Подготовка</a>
+      <a href="#prices">Услуги</a>
+      <a href="#team">Мастера</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <div class="head__right">
+      <a class="head__phone" href="tel:+77271234567">+7 727 123-45-67</a>
+      <a class="btn btn--copper btn--sm" href="#booking">Записаться <span class="btn__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu__top">
+    <a class="brand" href="#top" data-menu-link>
+      <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.9 5.4 3.4 7.9 9.5 10.5-6.1 2.6-8.6 5.1-9.5 10.5C11.1 17.1 8.6 14.6 2.5 12 8.6 9.4 11.1 6.9 12 1.5z" fill="currentColor"/></svg>
+      Вечер
+    </a>
+    <button class="menu__close" id="menuClose" type="button" aria-label="Закрыть меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav class="menu__nav" aria-label="Мобильная навигация">
+    <a href="#looks" data-menu-link><i>01</i>Образы</a>
+    <a href="#steps" data-menu-link><i>02</i>Подготовка</a>
+    <a href="#prices" data-menu-link><i>03</i>Услуги</a>
+    <a href="#team" data-menu-link><i>04</i>Мастера</a>
+    <a href="#faq" data-menu-link><i>05</i>Вопросы</a>
+    <a href="#booking" data-menu-link><i>06</i>Записаться</a>
+  </nav>
+  <div class="menu__foot">
+    <span>Алматы, ул. Кабанбай батыра, 71 · ежедневно 10:00–22:00</span>
+    <a href="tel:+77271234567">+7 727 123-45-67</a>
+  </div>
+</div>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <span class="hero__tag"><i></i>Студия макияжа · Алматы</span>
+        <h1 class="hero__title">
+          <span class="h-line"><span>Свет</span></span>
+          <span class="h-line"><span class="h-italic">к лицу.</span></span>
+        </h1>
+        <p class="hero__lead">Свадебный и вечерний макияж, укладка и образ, который держится до последнего танца. Запись ежедневно с 10:00 до 22:00.</p>
+        <div class="hero__actions">
+          <a class="btn btn--copper" href="#booking">Записаться <span class="btn__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+          <a class="btn btn--ghost" href="#looks">Смотреть образы</a>
+        </div>
+        <div class="hero__meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>Алматы, ул. Кабанбай батыра, 71</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>ежедневно 10:00–22:00</span>
+        </div>
+      </div>
+
+      <div class="hero__stage">
+        <div class="mirror">
+          <div class="mirror__img">
+            <img src="img/hero.jpg" width="900" height="1125" alt="Портрет с тёплым вечерним макияжем и укладкой" fetchpriority="high" decoding="async">
+          </div>
+          <div class="mirror__glint" aria-hidden="true"></div>
+          <svg class="mirror__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.9 5.4 3.4 7.9 9.5 10.5-6.1 2.6-8.6 5.1-9.5 10.5C11.1 17.1 8.6 14.6 2.5 12 8.6 9.4 11.1 6.9 12 1.5z" fill="currentColor"/></svg>
+          <span class="mirror__cap">отражение · мягкий свет</span>
+        </div>
+
+        <aside class="lookcard" id="lookcard" aria-label="Образ и палитра">
+          <div class="lookcard__head"><span>Образ и палитра</span><span class="lookcard__idx" id="lookIdx">02 / 03</span></div>
+          <div class="lookcard__tabs" role="group" aria-label="Повод">
+            <button type="button" data-look-tab="0" aria-pressed="false">Свадьба</button>
+            <button type="button" data-look-tab="1" aria-pressed="true">Вечер</button>
+            <button type="button" data-look-tab="2" aria-pressed="false">Съёмка</button>
+          </div>
+          <p class="lookcard__name" id="lookName">Медь и дым</p>
+          <p class="lookcard__desc" id="lookDesc">Бронзовый тон, дымчатые тени, ягодные губы. Мягкие волны с мягкой фиксацией — рассчитаны на долгий вечер.</p>
+          <div class="lookcard__meta"><b id="lookPrice">27 000 ₸</b><span id="lookTime">Макияж и укладка<br>1 час 30 минут</span></div>
+          <div class="lookcard__sw" id="lookSw">
+            <span><i style="background:#A9404F"></i>Спелая ягода</span>
+            <span><i style="background:#B86A45"></i>Тёплая медь</span>
+            <span><i style="background:#8A4B44"></i>Розовое дерево</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <div class="ticker__group">
+        <span>Свадебный макияж</span><i>✦</i><span>Вечерний образ</span><i>✦</i><span>Съёмка</span><i>✦</i><span>Укладка</span><i>✦</i><span>Утро невесты</span><i>✦</i><span>Выезд по Алматы</span><i>✦</i>
+      </div>
+      <div class="ticker__group">
+        <span>Свадебный макияж</span><i>✦</i><span>Вечерний образ</span><i>✦</i><span>Съёмка</span><i>✦</i><span>Укладка</span><i>✦</i><span>Утро невесты</span><i>✦</i><span>Выезд по Алматы</span><i>✦</i>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANIFEST -->
+  <section class="sec manifest" id="manifest">
+    <div class="wrap">
+      <div class="manifest__grid">
+        <div data-reveal>
+          <span class="kicker"><i></i>Манифест</span>
+          <h2 class="sec-title manifest__title">Макияж — это <em>свет</em>,<br>а не маска.</h2>
+          <p class="manifest__lead">Хороший вечерний макияж не прячет лицо, а расставляет акценты: подчёркивает скулы, раскрывает взгляд и оставляет вам ваши черты. Мы работаем с тем, что уже есть, и добавляем стойкости, чтобы образ дожил до конца вечера.</p>
+          <p class="manifest__text">Поэтому начинаем не с косметички, а с вопроса: куда вы идёте, при каком свете будете на фото и сколько часов всё должно продержаться.</p>
+        </div>
+        <div class="mstats" data-reveal style="--d:.1s">
+          <div><b>4 шага</b><span>от тона до фиксации — понятный сценарий подготовки</span></div>
+          <div><b>3 мастера</b><span>у каждой свой почерк и любимые оттенки</span></div>
+          <div><b>90 минут</b><span>средний образ вместе с укладкой</span></div>
+          <div><b>12 часов</b><span>держится макияж с усиленной фиксацией</span></div>
+        </div>
+      </div>
+      <figure class="studio" data-reveal>
+        <div class="studio__img">
+          <img src="img/studio.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="Интерьер студии «Вечер»: зеркала с тёплой подсветкой и мягкий свет">
+        </div>
+        <figcaption><b>три мастера · один подход к свету</b><span>ключевой — мягкий, слева · контровой — тёплый, справа</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- LOOKS -->
+  <section class="sec looks" id="looks">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div>
+          <span class="kicker"><i></i>Образы</span>
+          <h2 class="sec-title" style="margin-top:14px">Шесть образов<br>для разного вечера</h2>
+        </div>
+        <div class="sec-head__aside">
+          <p>Свадьба, ужин или съёмка — у каждого повода свой свет и своя длительность. Листайте ленту: цены и время указаны на карточках, а записаться можно в один клик.</p>
+          <div class="looks__ctrl" style="margin-top:16px">
+            <button class="rbtn" id="lookPrev" type="button" aria-label="Предыдущий образ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+            <button class="rbtn" id="lookNext" type="button" aria-label="Следующий образ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <span class="looks__count" aria-live="polite"><b id="lookCount">01</b> / 06</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="deck" id="deck" tabindex="0" role="region" aria-label="Лента образов — прокручивайте стрелками или свайпом">
+        <article class="deck__item lcard">
+          <div class="lcard__media">
+            <img src="img/look-01.jpg" width="800" height="1000" loading="lazy" decoding="async" alt="Свадебный образ «Шёлковый рассвет»: низкий пучок, светлая фата и тёплый макияж">
+            <span class="lcard__occ">Свадьба</span>
+            <span class="lcard__no">01</span>
+          </div>
+          <div class="lcard__body">
+            <h3 class="lcard__name">Шёлковый рассвет</h3>
+            <p class="lcard__desc">Тёплый тон, мягкая линия глаз, губы чайной розы. Низкий пучок с выпущенными прядями, который держится весь день.</p>
+            <div class="lcard__sw" aria-hidden="true"><i style="background:#E3B9A6"></i><i style="background:#C9A48C"></i><i style="background:#E8C0A4"></i></div>
+            <div class="lcard__foot"><b>24 000 ₸</b><span>1 час 30 минут</span></div>
+            <button class="lcard__btn" type="button" data-look-btn="0">Записаться на образ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></button>
+          </div>
+        </article>
+
+        <article class="deck__item lcard">
+          <div class="lcard__media">
+            <img src="img/look-02.jpg" width="800" height="1000" loading="lazy" decoding="async" alt="Вечерний образ «Медь и дым»: ягодные губы, выразительный взгляд и объёмные волны">
+            <span class="lcard__occ">Вечер</span>
+            <span class="lcard__no">02</span>
+          </div>
+          <div class="lcard__body">
+            <h3 class="lcard__name">Медь и дым</h3>
+            <p class="lcard__desc">Бронзовый тон, дымчатые тени, ягодные губы. Мягкие волны с мягкой фиксацией — рассчитаны на долгий вечер.</p>
+            <div class="lcard__sw" aria-hidden="true"><i style="background:#A9404F"></i><i style="background:#B86A45"></i><i style="background:#8A4B44"></i></div>
+            <div class="lcard__foot"><b>27 000 ₸</b><span>1 час 30 минут</span></div>
+            <button class="lcard__btn" type="button" data-look-btn="1">Записаться на образ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></button>
+          </div>
+        </article>
+
+        <article class="deck__item lcard">
+          <div class="lcard__media">
+            <img src="img/look-03.jpg" width="800" height="1000" loading="lazy" decoding="async" alt="Образ для съёмки «Киноплёнка»: графичная стрелка и матовые губы на холодном фоне">
+            <span class="lcard__occ">Съёмка</span>
+            <span class="lcard__no">03</span>
+          </div>
+          <div class="lcard__body">
+            <h3 class="lcard__name">Киноплёнка</h3>
+            <p class="lcard__desc">Ровный тон, графичная стрелка, матовые губы. Гладкие волосы с эффектом влажного блеска, которые не спорят с кадром.</p>
+            <div class="lcard__sw" aria-hidden="true"><i style="background:#C49E92"></i><i style="background:#7A5A4A"></i><i style="background:#B5674A"></i></div>
+            <div class="lcard__foot"><b>32 000 ₸</b><span>2 часа</span></div>
+            <button class="lcard__btn" type="button" data-look-btn="2">Записаться на образ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></button>
+          </div>
+        </article>
+
+        <article class="deck__item lcard">
+          <div class="lcard__media">
+            <img src="img/look-04.jpg" width="800" height="1000" loading="lazy" decoding="async" alt="Свадебный образ «Утро невесты»: подготовка кожи и лёгкий увлажняющий уход перед макияжем">
+            <span class="lcard__occ">Свадьба · сборы</span>
+            <span class="lcard__no">04</span>
+          </div>
+          <div class="lcard__body">
+            <h3 class="lcard__name">Утро невесты</h3>
+            <p class="lcard__desc">Макияж и укладка невесты с запасом времени на сборы и фото. Приезжаем к вам или работаем в студии.</p>
+            <div class="lcard__sw" aria-hidden="true"><i style="background:#F0E6DC"></i><i style="background:#E3B9A6"></i><i style="background:#EAD3B4"></i></div>
+            <div class="lcard__foot"><b>30 000 ₸</b><span>2 часа</span></div>
+            <button class="lcard__btn" type="button" data-look-btn="3">Записаться на образ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></button>
+          </div>
+        </article>
+
+        <article class="deck__item lcard">
+          <div class="lcard__media">
+            <img src="img/look-05.jpg" width="800" height="1000" loading="lazy" decoding="async" alt="Вечерний образ «Второй образ»: яркий цветной макияж глаз и насыщенные губы">
+            <span class="lcard__occ">Свадьба · банкет</span>
+            <span class="lcard__no">05</span>
+          </div>
+          <div class="lcard__body">
+            <h3 class="lcard__name">Второй образ</h3>
+            <p class="lcard__desc">Смена образа перед банкетом: более яркие губы, объём в причёске и свежий тон. Приезжаем на площадку.</p>
+            <div class="lcard__sw" aria-hidden="true"><i style="background:#7A1F2B"></i><i style="background:#B86A45"></i><i style="background:#3B2A22"></i></div>
+            <div class="lcard__foot"><b>20 000 ₸</b><span>1 час</span></div>
+            <button class="lcard__btn" type="button" data-look-btn="4">Записаться на образ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></button>
+          </div>
+        </article>
+
+        <article class="deck__item lcard">
+          <div class="lcard__media">
+            <img src="img/look-06.jpg" width="800" height="1000" loading="lazy" decoding="async" alt="Укладка «Голливудская волна»: крупные медные волны с глянцевым блеском">
+            <span class="lcard__occ">Укладка</span>
+            <span class="lcard__no">06</span>
+          </div>
+          <div class="lcard__body">
+            <h3 class="lcard__name">Голливудская волна</h3>
+            <p class="lcard__desc">Крупная волна с глянцевым блеском и стойкой фиксацией. Отдельно или в паре с вечерним макияжем.</p>
+            <div class="lcard__sw" aria-hidden="true"><i style="background:#C98A5A"></i><i style="background:#8E5B3C"></i><i style="background:#E8D3BC"></i></div>
+            <div class="lcard__foot"><b>15 000 ₸</b><span>1 час 15 минут</span></div>
+            <button class="lcard__btn" type="button" data-look-btn="5">Записаться на образ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></button>
+          </div>
+        </article>
+      </div>
+      <p class="looks__hint">Тяните ленту мышью или свайпом · стрелки листают по одному образу</p>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section class="sec steps4" id="steps">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div>
+          <span class="kicker"><i></i>Подготовка</span>
+          <h2 class="sec-title" style="margin-top:14px">Час до выхода</h2>
+        </div>
+        <div class="sec-head__aside">
+          <p>Макияж и укладка занимают полтора часа. Разбиваем их на четыре шага, чтобы вы понимали, что происходит и когда будете готовы.</p>
+        </div>
+      </div>
+      <div class="steps4__grid">
+        <article class="s4" data-reveal>
+          <span class="s4__line" aria-hidden="true"></span>
+          <div class="s4__media">
+            <img src="img/step-01.jpg" width="800" height="600" loading="lazy" decoding="async" alt="Тон и свет: мастер наносит лёгкий тон на лицо">
+            <span class="s4__no">01</span>
+          </div>
+          <div class="s4__body">
+            <h3 class="s4__title">Тон и свет</h3>
+            <p class="s4__text">Смотрим на черты лица, тон кожи и освещение: днём улица, вечером — ресторан или съёмочная площадка. Подбираем тон под шею и дневной свет, без маски, и мягко расставляем свет на лице.</p>
+          </div>
+        </article>
+        <article class="s4" data-reveal style="--d:.08s">
+          <span class="s4__line" aria-hidden="true"></span>
+          <div class="s4__media">
+            <img src="img/step-02.jpg" width="800" height="600" loading="lazy" decoding="async" alt="Глаза: крупный план ресниц и линии глаз">
+            <span class="s4__no">02</span>
+          </div>
+          <div class="s4__body">
+            <h3 class="s4__title">Глаза</h3>
+            <p class="s4__text">Форма глаз, складка века и цвет радужки решают, куда повести стрелку. Тёплый беж для свадьбы, медь и дым для вечера, графика для съёмки — тени всегда на два тона темнее кожи.</p>
+          </div>
+        </article>
+        <article class="s4" data-reveal style="--d:.16s">
+          <span class="s4__line" aria-hidden="true"></span>
+          <div class="s4__media">
+            <img src="img/step-03.jpg" width="800" height="600" loading="lazy" decoding="async" alt="Губы: ягодный оттенок губ крупным планом">
+            <span class="s4__no">03</span>
+          </div>
+          <div class="s4__body">
+            <h3 class="s4__title">Губы</h3>
+            <p class="s4__text">Оттенок и текстура зависят от образа: ягодный сатин держится до последнего танца, матовые губы пыльной розы не спорят со вспышкой. Контур заполняем кистью, а не карандашом.</p>
+          </div>
+        </article>
+        <article class="s4" data-reveal style="--d:.24s">
+          <span class="s4__line" aria-hidden="true"></span>
+          <div class="s4__media">
+            <img src="img/step-04.jpg" width="800" height="600" loading="lazy" decoding="async" alt="Фиксация: готовый вечерний образ с аккуратной укладкой">
+            <span class="s4__no">04</span>
+          </div>
+          <div class="s4__body">
+            <h3 class="s4__title">Фиксация</h3>
+            <p class="s4__text">Закрепляем тон рассыпчатой пудрой, губы — салфеткой и вторым слоем. В конце проверяем образ при том же свете, что ждёт вас на событии, и только потом выходим.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+    <!-- Цены -->
+  <section class="sec prices" id="prices">
+    <div class="wrap prices__grid">
+      <div class="prices__left" data-reveal>
+        <span class="kicker"><i></i>Услуги и цены</span>
+        <h2 class="sec-title">Сколько стоит<br><em>образ</em></h2>
+        <p>Цены указаны в тенге. В стоимость входят материалы и работа мастера. Укладка считается отдельно, если вы не выбрали готовый образ из ленты.</p>
+        <div class="prices__notes">
+          <p><b>Готовый образ</b> — фиксированная цена, указанная на карточке.</p>
+          <p><b>Сборка под себя</b> — администратор поможет рассчитать итог при подтверждении записи.</p>
+        </div>
+        <a class="btn btn--ghost" href="#booking">Подобрать образ<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="prices__right" data-reveal style="--d:.1s">
+        <div class="ptabs" role="tablist" aria-label="Категории услуг">
+          <button class="ptab" type="button" role="tab" id="tab-makeup" aria-controls="panel-makeup" aria-selected="true" tabindex="0">Макияж <i>4</i></button>
+          <button class="ptab" type="button" role="tab" id="tab-updo" aria-controls="panel-updo" aria-selected="false" tabindex="-1">Укладка <i>5</i></button>
+          <button class="ptab" type="button" role="tab" id="tab-travel" aria-controls="panel-travel" aria-selected="false" tabindex="-1">Выезд <i>4</i></button>
+        </div>
+
+        <div class="ppanel" id="panel-makeup" role="tabpanel" aria-labelledby="tab-makeup">
+          <button class="prow" type="button" data-occasion="Другое" data-note="Услуга: Дневной макияж · 60 минут · 15 000 ₸">
+            <span class="prow__name"><b>Дневной макияж</b><span>Ровный тон, мягкие акценты на глазах и губах. Для встреч, обедов и дневных событий.</span></span>
+            <span class="prow__time">60 минут</span>
+            <span class="prow__price">15 000 ₸</span>
+            <span class="prow__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          </button>
+          <button class="prow" type="button" data-occasion="Вечер" data-note="Услуга: Вечерний макияж · 75 минут · 18 000 ₸">
+            <span class="prow__name"><b>Вечерний макияж</b><span>Выразительные глаза и губы, стойкие текстуры. Для ужина, дня рождения, корпоратива.</span></span>
+            <span class="prow__time">75 минут</span>
+            <span class="prow__price">18 000 ₸</span>
+            <span class="prow__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          </button>
+          <button class="prow" type="button" data-occasion="Свадьба" data-note="Услуга: Свадебный макияж · 75 минут · 21 000 ₸">
+            <span class="prow__name"><b>Свадебный макияж</b><span>Тон под дневной и вечерний свет, мягкая линия глаз, стойкая фиксация. Укладка — отдельно или комплектом.</span></span>
+            <span class="prow__time">75 минут</span>
+            <span class="prow__price">21 000 ₸</span>
+            <span class="prow__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          </button>
+          <button class="prow" type="button" data-occasion="Съёмка" data-note="Услуга: Макияж для съёмки · 90 минут · 24 000 ₸">
+            <span class="prow__name"><b>Макияж для съёмки</b><span>Ровный тон без плотного слоя, графика в глазах и матовые губы. Держится вспышку и студийный свет.</span></span>
+            <span class="prow__time">90 минут</span>
+            <span class="prow__price">24 000 ₸</span>
+            <span class="prow__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          </button>
+        </div>
+
+        <div class="ppanel" id="panel-updo" role="tabpanel" aria-labelledby="tab-updo" hidden>
+          <button class="prow" type="button" data-occasion="Укладка" data-note="Услуга: Гладкая укладка · 45 минут · 8 000 ₸">
+            <span class="prow__name"><b>Гладкая укладка</b><span>Гладкие волосы с глянцевым блеском. Для деловых встреч и вечеров в ресторане.</span></span>
+            <span class="prow__time">45 минут</span>
+            <span class="prow__price">8 000 ₸</span>
+            <span class="prow__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          </button>
+          <button class="prow" type="button" data-occasion="Укладка" data-note="Услуга: Локоны · 60 минут · 9 000 ₸">
+            <span class="prow__name"><b>Локоны</b><span>Мягкие объёмные волны средней крупности. Держатся весь вечер при фиксации.</span></span>
+            <span class="prow__time">60 минут</span>
+            <span class="prow__price">9 000 ₸</span>
+            <span class="prow__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          </button>
+          <button class="prow" type="button" data-occasion="Укладка" data-note="Услуга: Низкий пучок · 60 минут · 10 000 ₸">
+            <span class="prow__name"><b>Низкий пучок</b><span>Собранные волосы с выпущенными прядями у лица. Классика для свадьбы и вечера.</span></span>
+            <span class="prow__time">60 минут</span>
+            <span class="prow__price">10 000 ₸</span>
+            <span class="prow__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          </button>
+          <button class="prow" type="button" data-occasion="Укладка" data-note="Услуга: Причёска с плетением · 75 минут · 11 000 ₸">
+            <span class="prow__name"><b>Причёска с плетением</b><span>Плетение с элементами объёмной укладки. Для съёмок, выпускных и тематических вечеров.</span></span>
+            <span class="prow__time">75 минут</span>
+            <span class="prow__price">11 000 ₸</span>
+            <span class="prow__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          </button>
+          <button class="prow" type="button" data-occasion="Укладка" data-note="Услуга: Голливудская волна · 75 минут · 13 000 ₸">
+            <span class="prow__name"><b>Голливудская волна</b><span>Крупная волна с глянцевым блеском и стойкой фиксацией. Отдельно или в паре с макияжем.</span></span>
+            <span class="prow__time">75 минут</span>
+            <span class="prow__price">13 000 ₸</span>
+            <span class="prow__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          </button>
+        </div>
+
+        <div class="ppanel" id="panel-travel" role="tabpanel" aria-labelledby="tab-travel" hidden>
+          <button class="prow" type="button" data-occasion="Другое" data-note="Услуга: Выезд по Алматы · стоимость зависит от района">
+            <span class="prow__name"><b>Выезд по Алматы</b><span>Домой, в отель или на площадку. Стоимость зависит от района — уточним при записи.</span></span>
+            <span class="prow__time">—</span>
+            <span class="prow__price">от 8 000 ₸<small>Алматы</small></span>
+            <span class="prow__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          </button>
+          <button class="prow" type="button" data-occasion="Другое" data-note="Услуга: Выезд за город · радиус 60 км от Алматы">
+            <span class="prow__name"><b>Выезд за город</b><span>Работаем на выезде в радиусе 60 км от Алматы. Дорога и время согласуются заранее.</span></span>
+            <span class="prow__time">—</span>
+            <span class="prow__price">от 15 000 ₸<small>до 60 км</small></span>
+            <span class="prow__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          </button>
+          <button class="prow" type="button" data-occasion="Утро невесты" data-note="Услуга: Утро невесты · 2 часа · 30 000 ₸">
+            <span class="prow__name"><b>Утро невесты</b><span>Макияж и укладка невесты с запасом на сборы и фото. В студии или с выездом.</span></span>
+            <span class="prow__time">2 часа</span>
+            <span class="prow__price">30 000 ₸</span>
+            <span class="prow__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          </button>
+          <button class="prow" type="button" data-occasion="Второй образ" data-note="Услуга: Второй образ · 1 час · 20 000 ₸">
+            <span class="prow__name"><b>Второй образ</b><span>Смена макияжа и причёски перед банкетом. Приезжаем на площадку или ждём в студии.</span></span>
+            <span class="prow__time">1 час</span>
+            <span class="prow__price">20 000 ₸</span>
+            <span class="prow__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          </button>
+        </div>
+
+        <div class="prices__foot">
+          <p>Нажмите на услугу — она подставится в форму записи. Образы из ленты выше — готовые комплексы по фиксированной цене.</p>
+          <a class="btn btn--copper btn--sm" href="#booking">Записаться<svg class="btn__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Мастера -->
+  <section class="sec team" id="team" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div>
+          <span class="kicker"><i></i>Мастера</span>
+          <h2 class="sec-title">Три мастера,<br><em>три почерка</em></h2>
+        </div>
+        <div class="sec-head__aside"><p>Каждая визажистка студии работает в своём характере. Выберите повод — подскажем, к кому записаться.</p></div>
+      </div>
+      <div class="team__grid">
+        <article class="mcard" data-reveal>
+          <div class="mcard__top"><span class="mcard__mono" aria-hidden="true">А</span><span class="mcard__occ">Свадьба · дневные образы</span></div>
+          <h3 class="mcard__name">Айгерим</h3>
+          <p class="mcard__role">Свадебный и дневной макияж</p>
+          <p class="mcard__text">Мягкие линии, работа со светом и стойкость на 12 часов. Ведёт образы от первой встречи до выхода.</p>
+          <div class="mcard__sw"><span><i style="background:#E3B9A6"></i>Чайная роза</span><span><i style="background:#C9A48C"></i>Тёплый беж</span><span><i style="background:#E8C0A4"></i>Персик</span></div>
+          <button class="btn btn--line" type="button" data-master="Айгерим">Записаться к Айгерим</button>
+        </article>
+        <article class="mcard" data-reveal style="--d:.1s">
+          <div class="mcard__top"><span class="mcard__mono" aria-hidden="true">М</span><span class="mcard__occ">Вечер · укладка</span></div>
+          <h3 class="mcard__name">Мадина</h3>
+          <p class="mcard__role">Вечерний макияж и укладка</p>
+          <p class="mcard__text">Любит тёплые бронзовые оттенки и объёмные волны. Собирает образ целиком — от тона до фиксации причёски.</p>
+          <div class="mcard__sw"><span><i style="background:#A9404F"></i>Спелая ягода</span><span><i style="background:#B86A45"></i>Тёплая медь</span><span><i style="background:#8A4B44"></i>Розовое дерево</span></div>
+          <button class="btn btn--line" type="button" data-master="Мадина">Записаться к Мадине</button>
+        </article>
+        <article class="mcard" data-reveal style="--d:.2s">
+          <div class="mcard__top"><span class="mcard__mono" aria-hidden="true">К</span><span class="mcard__occ">Съёмка · кадр</span></div>
+          <h3 class="mcard__name">Камила</h3>
+          <p class="mcard__role">Макияж для съёмки</p>
+          <p class="mcard__text">Думает категориями кадра: чистый тон, графичная линия и оттенки, которые не спорят со светом камеры.</p>
+          <div class="mcard__sw"><span><i style="background:#C49E92"></i>Пыльная роза</span><span><i style="background:#7A5A4A"></i>Какао</span><span><i style="background:#B5674A"></i>Терракот</span></div>
+          <button class="btn btn--line" type="button" data-master="Камила">Записаться к Камиле</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec faq" id="faq" style="padding-top:0">
+    <div class="wrap faq__grid">
+      <div class="faq__aside" data-reveal>
+        <span class="kicker"><i></i>Вопросы</span>
+        <h2 class="sec-title">Коротко<br><em>о главном</em></h2>
+        <p>Если не нашли ответ, позвоните — администратор на связи ежедневно с 10:00 до 22:00.</p>
+        <a class="faq__phone" href="tel:+77271234567"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>+7 727 123-45-67</a>
+      </div>
+      <div class="faq__list" data-reveal style="--d:.1s">
+        <div class="faq__item is-open">
+          <button class="faq__q" type="button" id="fq1" aria-expanded="true" aria-controls="fa1">Сколько держится вечерний макияж?<span class="faq__ico" aria-hidden="true"></span></button>
+          <div class="faq__a" id="fa1" role="region" aria-labelledby="fq1"><div><p>Стойкие текстуры держатся 10–12 часов и выдерживают ужин, танцы и съёмку. Для свадьбы и долгого дня делаем усиленную фиксацию.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" id="fq2" aria-expanded="false" aria-controls="fa2">Нужно ли приходить без макияжа?<span class="faq__ico" aria-hidden="true"></span></button>
+          <div class="faq__a" id="fa2" role="region" aria-labelledby="fq2"><div><p>Да, так проще и быстрее. Если вы уже накрашены, снимем макияж и начнём с ухода — предупредите об этом при записи.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" id="fq3" aria-expanded="false" aria-controls="fa3">Делаете ли вы выездной макияж?<span class="faq__ico" aria-hidden="true"></span></button>
+          <div class="faq__a" id="fa3" role="region" aria-labelledby="fq3"><div><p>Да, выезжаем на дом, в отель и на площадку. Стоимость и время выезда уточняются при записи.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" id="fq4" aria-expanded="false" aria-controls="fa4">Можно ли записаться в день мероприятия?<span class="faq__ico" aria-hidden="true"></span></button>
+          <div class="faq__a" id="fa4" role="region" aria-labelledby="fq4"><div><p>Если осталось свободное окно — да. В сезон свадеб лучше записываться за одну-две недели.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" id="fq5" aria-expanded="false" aria-controls="fa5">Что взять с собой?<span class="faq__ico" aria-hidden="true"></span></button>
+          <div class="faq__a" id="fa5" role="region" aria-labelledby="fq5"><div><p>Только пожелания и референсы. Кисти, косметика и средства для закрепления — наши.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" id="fq6" aria-expanded="false" aria-controls="fa6">Как выбрать образ, если сомневаетесь?<span class="faq__ico" aria-hidden="true"></span></button>
+          <div class="faq__a" id="fa6" role="region" aria-labelledby="fq6"><div><p>Ориентируйтесь на повод, время и освещение. Если сомневаетесь, позвоните: подскажем, какой образ подойдёт, и не предложим лишнего.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Запись -->
+  <section class="sec booking" id="booking" style="padding-top:0">
+    <div class="wrap booking__grid">
+      <div class="booking__info" data-reveal>
+        <span class="kicker"><i></i>Запись</span>
+        <h2 class="sec-title booking__title">Соберём образ<br>под <em>ваш вечер</em></h2>
+        <p class="booking__lead">Оставьте заявку — администратор перезвонит, подтвердит время и ответит на вопросы. Приём ежедневно с 10:00 до 22:00.</p>
+        <div class="contacts">
+          <a href="tel:+77271234567"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg><span><span>Телефон</span><b>+7 727 123-45-67</b></span></a>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span><span>Адрес</span><b>Алматы, ул. Кабанбай батыра, 71</b></span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><span>Часы</span><b>Ежедневно, 10:00–22:00</b></span></div>
+        </div>
+        <p class="booking__note">Если вопрос срочный, позвоните: по телефону отвечаем быстрее, чем в переписке.</p>
+      </div>
+
+      <div class="formcard" data-reveal style="--d:.1s">
+        <div id="formWrap">
+          <div class="formcard__head">
+            <h3>Заявка на образ</h3>
+            <span>Ответим в рабочие часы</span>
+          </div>
+          <form id="bookForm" novalidate>
+            <div class="field">
+              <label for="f-name">Имя<i>*</i></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required minlength="2">
+              <span class="err" id="err-name" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="f-phone">Телефон<i>*</i></label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 701 000 00 00" required>
+              <span class="err" id="err-phone" role="alert"></span>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-occasion">Повод<i>*</i></label>
+                <select id="f-occasion" name="occasion" required>
+                  <option value="" selected disabled>Выберите повод</option>
+                  <option value="Свадьба">Свадьба</option>
+                  <option value="Вечер">Вечер</option>
+                  <option value="Съёмка">Съёмка</option>
+                  <option value="Утро невесты">Утро невесты</option>
+                  <option value="Второй образ">Второй образ</option>
+                  <option value="Укладка">Укладка</option>
+                  <option value="Другое">Другое</option>
+                </select>
+                <span class="err" id="err-occasion" role="alert"></span>
+              </div>
+              <div class="field">
+                <label for="f-date">Дата<i>*</i></label>
+                <input id="f-date" name="date" type="date" required>
+                <span class="err" id="err-date" role="alert"></span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-note">Пожелания</label>
+              <textarea id="f-note" name="note" rows="3" placeholder="Повод, время, референсы или мастер"></textarea>
+            </div>
+            <p class="consent">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности и даёте согласие на обработку персональных данных.</p>
+            <button class="btn btn--copper btn--block" type="submit">Записаться<svg class="btn__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></button>
+          </form>
+        </div>
+
+        <div class="booking__success" id="bookingSuccess" hidden tabindex="-1">
+          <div class="success-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h3>Заявка принята</h3>
+          <p id="s-text">Спасибо! Администратор перезвонит в рабочее время, подтвердит время и ответит на вопросы.</p>
+          <dl class="success-dl">
+            <div><dt>Имя</dt><dd id="s-name"></dd></div>
+            <div><dt>Повод</dt><dd id="s-occasion"></dd></div>
+            <div><dt>Дата</dt><dd id="s-date"></dd></div>
+          </dl>
+          <div class="success-actions">
+            <button class="btn btn--copper" type="button" id="successReset">Изменить заявку</button>
+            <a class="btn btn--line" href="tel:+77271234567">Позвонить</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Подвал -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="foot__about">
+        <a class="brand" href="#top"><span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M12 2c.8 4.6 3 6.8 8 8-5 1.2-7.2 3.4-8 8-.8-4.6-3-6.8-8-8 5-1.2 7.2-3.4 8-8z"/></svg></span>Вечер</a>
+        <p>Студия вечернего и свадебного макияжа в Алматы. Макияж, укладка и подготовка к событию без спешки.</p>
+        <a class="btn btn--line" href="#booking">Записаться</a>
+      </div>
+      <div class="foot__col">
+        <h4>Разделы</h4>
+        <a href="#looks">Образы</a>
+        <a href="#steps">Подготовка</a>
+        <a href="#prices">Услуги и цены</a>
+        <a href="#team">Мастера</a>
+        <a href="#faq">Вопросы</a>
+      </div>
+      <div class="foot__col">
+        <h4>Услуги</h4>
+        <a href="#prices">Свадебный макияж</a>
+        <a href="#prices">Вечерний макияж</a>
+        <a href="#prices">Укладка</a>
+        <a href="#prices">Выезд по Алматы</a>
+      </div>
+      <div class="foot__col">
+        <h4>Контакты</h4>
+        <a href="tel:+77271234567">+7 727 123-45-67</a>
+        <a href="https://wa.me/77271234567" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <span>Алматы, ул. Кабанбай батыра, 71</span>
+        <span>Ежедневно, 10:00–22:00</span>
+      </div>
+    </div>
+    <div class="foot__word" aria-hidden="true">Вечер</div>
+    <div class="foot__bottom">
+      <span>© 2026 Студия визажа «Вечер» · ТОО «Вечер» · БИН 000000000000 · ИП «Вечер» · ИИН 000000000000</span>
+      <span>Алматы · ежедневно 10:00–22:00</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Мобильная панель -->
+<nav class="mbar" aria-label="Быстрые действия">
+  <a class="btn btn--line" href="tel:+77271234567">Позвонить</a>
+  <a class="btn btn--copper" href="#booking">Записаться</a>
+</nav>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s, c){ return (c || document).querySelector(s); };
+  var $$ = function(s, c){ return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Шапка */
+  var head = $('#head');
+  var onScroll = function(){ head.classList.toggle('is-stuck', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* Меню */
+  var burger = $('#burger'), menu = $('#menu'), menuClose = $('#menuClose');
+  function setMenu(open){
+    menu.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    if(open){ var first = $('.menu__nav a', menu); if(first) first.focus({ preventScroll: true }); }
+    else { burger.focus({ preventScroll: true }); }
+  }
+  burger.addEventListener('click', function(){ setMenu(!menu.classList.contains('is-open')); });
+  menuClose.addEventListener('click', function(){ setMenu(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && menu.classList.contains('is-open')) setMenu(false); });
+  $$('[data-menu-link]', menu).forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+  window.addEventListener('resize', function(){ if(window.innerWidth > 1080 && menu.classList.contains('is-open')) setMenu(false); });
+
+  /* Появление блоков */
+  var revealEls = $$('[data-reveal]');
+  if('IntersectionObserver' in window && !reduced){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* Заглушка при ошибке фото */
+  $$('img').forEach(function(img){
+    img.addEventListener('error', function(){
+      img.style.opacity = '0';
+      var p = img.parentElement;
+      if(p){ p.style.background = 'linear-gradient(135deg, oklch(32% .05 25), oklch(18% .02 15))'; }
+    }, { once: true });
+  });
+
+  /* Карточка образа на первом экране */
+  var looks = [
+    { name: 'Шёлковый рассвет', desc: 'Тёплый тон, мягкая линия глаз, губы чайной розы. Низкий пучок с выпущенными прядями, который держится весь день.', price: '24 000 ₸', time: 'Макияж и укладка<br>1 час 30 минут', idx: '01 / 03', sw: [['#E3B9A6','Чайная роза'],['#C9A48C','Тёплый беж'],['#E8C0A4','Персик']] },
+    { name: 'Медь и дым', desc: 'Бронзовый тон, дымчатые тени, ягодные губы. Мягкие волны с мягкой фиксацией — рассчитаны на долгий вечер.', price: '27 000 ₸', time: 'Макияж и укладка<br>1 час 30 минут', idx: '02 / 03', sw: [['#A9404F','Спелая ягода'],['#B86A45','Тёплая медь'],['#8A4B44','Розовое дерево']] },
+    { name: 'Киноплёнка', desc: 'Ровный тон, графичная стрелка, матовые губы. Гладкие волосы с эффектом влажного блеска, которые не спорят с кадром.', price: '32 000 ₸', time: 'Макияж и укладка<br>2 часа', idx: '03 / 03', sw: [['#C49E92','Пыльная роза'],['#7A5A4A','Какао'],['#B5674A','Терракот']] }
+  ];
+  var lookcard = $('#lookcard'), lookTabs = $$('[data-look-tab]', lookcard);
+  var lookName = $('#lookName'), lookDesc = $('#lookDesc'), lookPrice = $('#lookPrice'), lookTime = $('#lookTime'), lookIdx = $('#lookIdx'), lookSw = $$('#lookSw span');
+  var lookTimer = null;
+  lookTabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var i = parseInt(tab.dataset.lookTab, 10), d = looks[i];
+      if(!d || tab.getAttribute('aria-pressed') === 'true') return;
+      lookTabs.forEach(function(t){ t.setAttribute('aria-pressed', t === tab ? 'true' : 'false'); });
+      window.clearTimeout(lookTimer);
+      var apply = function(){
+        lookName.textContent = d.name;
+        lookDesc.textContent = d.desc;
+        lookPrice.textContent = d.price;
+        lookTime.innerHTML = d.time;
+        lookIdx.textContent = d.idx;
+        lookSw.forEach(function(sp, k){
+          var sw = d.sw[k]; if(!sw) return;
+          var dot = sp.querySelector('i'); if(dot) dot.style.background = sw[0];
+          if(sp.lastChild && sp.lastChild.nodeType === 3) sp.lastChild.nodeValue = sw[1];
+        });
+        lookcard.classList.remove('is-switching');
+      };
+      if(reduced){ apply(); return; }
+      lookcard.classList.add('is-switching');
+      lookTimer = window.setTimeout(apply, 220);
+    });
+  });
+
+  /* Лента образов */
+  var deck = $('#deck'), prevBtn = $('#lookPrev'), nextBtn = $('#lookNext'), lookCount = $('#lookCount');
+  var cards = $$('.deck__item', deck);
+  function deckStep(){
+    if(!cards.length) return 300;
+    var gap = parseFloat(window.getComputedStyle(deck).columnGap || window.getComputedStyle(deck).gap) || 16;
+    return cards[0].getBoundingClientRect().width + gap;
+  }
+  function updateDeck(){
+    var step = deckStep();
+    var max = deck.scrollWidth - deck.clientWidth;
+    var i = Math.round(deck.scrollLeft / step);
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    lookCount.textContent = (i < 9 ? '0' : '') + (i + 1) + ' / 0' + cards.length;
+    prevBtn.disabled = deck.scrollLeft <= 4;
+    nextBtn.disabled = deck.scrollLeft >= max - 4;
+  }
+  prevBtn.addEventListener('click', function(){ deck.scrollBy({ left: -deckStep(), behavior: reduced ? 'auto' : 'smooth' }); });
+  nextBtn.addEventListener('click', function(){ deck.scrollBy({ left: deckStep(), behavior: reduced ? 'auto' : 'smooth' }); });
+  deck.addEventListener('scroll', function(){ window.requestAnimationFrame(updateDeck); }, { passive: true });
+  window.addEventListener('resize', updateDeck);
+  window.addEventListener('load', updateDeck);
+  updateDeck();
+
+  /* Перетаскивание ленты мышью */
+  var drag = { active: false, startX: 0, startLeft: 0, moved: false };
+  deck.addEventListener('pointerdown', function(e){
+    if(e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag.active = true; drag.moved = false; drag.startX = e.clientX; drag.startLeft = deck.scrollLeft;
+    deck.classList.add('is-dragging');
+  });
+  window.addEventListener('pointermove', function(e){
+    if(!drag.active) return;
+    var dx = e.clientX - drag.startX;
+    if(Math.abs(dx) > 6) drag.moved = true;
+    deck.scrollLeft = drag.startLeft - dx;
+  });
+  window.addEventListener('pointerup', function(){
+    if(!drag.active) return;
+    drag.active = false;
+    deck.classList.remove('is-dragging');
+    if(drag.moved) window.setTimeout(function(){ drag.moved = false; }, 40);
+  });
+  deck.addEventListener('click', function(e){ if(drag.moved){ e.preventDefault(); e.stopPropagation(); } }, true);
+
+  /* Табы прайса */
+  var tabs = $$('.ptab');
+  function selectTab(tab, focus){
+    tabs.forEach(function(t){
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      if(panel) panel.hidden = !on;
+    });
+    if(focus) tab.focus();
+  }
+  tabs.forEach(function(tab, i){
+    tab.addEventListener('click', function(){ selectTab(tab, false); });
+    tab.addEventListener('keydown', function(e){
+      var next = null;
+      if(e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+      else if(e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if(e.key === 'Home') next = tabs[0];
+      else if(e.key === 'End') next = tabs[tabs.length - 1];
+      if(next){ e.preventDefault(); selectTab(next, true); }
+    });
+  });
+
+  /* Запись */
+  var form = $('#bookForm'), success = $('#bookingSuccess'), formWrap = $('#formWrap');
+  var fName = $('#f-name'), fPhone = $('#f-phone'), fOcc = $('#f-occasion'), fDate = $('#f-date'), fNote = $('#f-note');
+  var todayStr = (function(){
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  })();
+  fDate.min = todayStr;
+
+  function setErr(id, msg){
+    var el = document.getElementById(id);
+    var input = document.getElementById('f-' + id.replace('err-', '').replace('occasion', 'occasion'));
+    if(el) el.textContent = msg || '';
+    if(input){ if(msg){ input.setAttribute('aria-invalid', 'true'); } else { input.removeAttribute('aria-invalid'); } }
+  }
+  function clearErrors(){ ['err-name', 'err-phone', 'err-occasion', 'err-date'].forEach(function(id){ setErr(id, ''); }); }
+  function showForm(){ success.hidden = true; formWrap.hidden = false; }
+  function goBooking(opts){
+    opts = opts || {};
+    showForm(); clearErrors();
+    if(opts.occasion){
+      var exists = $$('option', fOcc).some(function(o){ return o.value === opts.occasion; });
+      if(exists) fOcc.value = opts.occasion;
+    }
+    if(typeof opts.note === 'string') fNote.value = opts.note;
+    $('#booking').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    window.setTimeout(function(){ fName.focus({ preventScroll: true }); }, reduced ? 60 : 650);
+  }
+
+  $$('.prow').forEach(function(row){
+    row.addEventListener('click', function(){
+      $$('.prow').forEach(function(r){ r.classList.remove('is-picked'); });
+      row.classList.add('is-picked');
+      window.setTimeout(function(){ row.classList.remove('is-picked'); }, 2600);
+      goBooking({ occasion: row.dataset.occasion || '', note: row.dataset.note || '' });
+    });
+  });
+
+  var lookOccasions = ['Свадьба', 'Вечер', 'Съёмка', 'Свадьба', 'Второй образ', 'Укладка'];
+  $$('[data-look-btn]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var i = parseInt(btn.dataset.lookBtn, 10);
+      var name = cards[i] ? $('.lcard__name', cards[i]).textContent : '';
+      goBooking({ occasion: lookOccasions[i] || 'Другое', note: 'Хочу образ: «' + name + '»' });
+    });
+  });
+
+  $$('[data-master]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      goBooking({ note: 'Хочу к мастеру: ' + btn.dataset.master });
+    });
+  });
+
+  /* FAQ */
+  var faqItems = $$('.faq__item');
+  faqItems.forEach(function(item){
+    var q = $('.faq__q', item), a = $('.faq__a', item);
+    if(q.getAttribute('aria-expanded') !== 'true'){ a.inert = true; }
+    q.addEventListener('click', function(){
+      var willOpen = q.getAttribute('aria-expanded') !== 'true';
+      faqItems.forEach(function(other){
+        var oq = $('.faq__q', other), oa = $('.faq__a', other);
+        var open = other === item && willOpen;
+        oq.setAttribute('aria-expanded', open ? 'true' : 'false');
+        other.classList.toggle('is-open', open);
+        oa.inert = !open;
+      });
+    });
+  });
+
+  /* Отправка */
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    clearErrors();
+    var ok = true, firstBad = null;
+    var name = fName.value.trim();
+    if(name.length < 2){ setErr('err-name', 'Напишите имя — минимум 2 буквы'); ok = false; firstBad = firstBad || fName; }
+    var digits = fPhone.value.replace(/\D/g, '');
+    if(!digits){ setErr('err-phone', 'Укажите телефон, чтобы администратор мог перезвонить'); ok = false; firstBad = firstBad || fPhone; }
+    else if(digits.length < 10 || digits.length > 15){ setErr('err-phone', 'В номере должно быть от 10 до 15 цифр'); ok = false; firstBad = firstBad || fPhone; }
+    if(!fOcc.value){ setErr('err-occasion', 'Выберите повод'); ok = false; firstBad = firstBad || fOcc; }
+    if(!fDate.value){ setErr('err-date', 'Выберите желаемую дату'); ok = false; firstBad = firstBad || fDate; }
+    else if(fDate.value < todayStr){ setErr('err-date', 'Эта дата уже прошла — выберите сегодня или позже'); ok = false; firstBad = firstBad || fDate; }
+    if(!ok){ if(firstBad) firstBad.focus(); return; }
+
+    var d = new Date(fDate.value + 'T00:00:00');
+    var dateText = d.toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' });
+    var opt = fOcc.options[fOcc.selectedIndex];
+    $('#s-name').textContent = name;
+    $('#s-occasion').textContent = opt ? opt.textContent : fOcc.value;
+    $('#s-date').textContent = dateText;
+    $('#s-text').textContent = 'Спасибо, ' + name + '! Администратор перезвонит в рабочее время, подтвердит время и ответит на вопросы.';
+    formWrap.hidden = true;
+    success.hidden = false;
+    success.focus({ preventScroll: true });
+    success.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+  });
+
+  ['f-name', 'f-phone', 'f-occasion', 'f-date'].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', function(){
+      setErr('err-' + id.slice(2), '');
+    });
+  });
+
+  $('#successReset').addEventListener('click', function(){
+    form.reset(); clearErrors(); fDate.min = todayStr;
+    showForm(); fName.focus({ preventScroll: true });
+  });
+})();
+</script>
+</body>
+</html>
+<script src="/demo-kk.js"></script><script src="/contrast.js"></script>
+<script src="../../brand-adapter.js" data-name="Вечер" data-accent-vars="--accent" data-second-vars="--accent-2"></script>
+</body>
+</html>

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ФОРСАЖ — автодетейлинг и детейлинг-студия</title>
+<meta name="description" content="ФОРСАЖ — студия автодетейлинга: полировка, керамические покрытия, химчистка салона и защита кузова. Демо-сайт VELTRIX STUDIO.">
+<meta name="theme-color" content="#0E1012">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230E1012'/%3E%3Cpath d='M14 40h36l-4-12H26l-6 6-6 2z' fill='%23C8F53C'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--bg:#0E1012;--bg2:#15181B;--bg3:#1D2125;--ink:#F3F5F2;--mut:#9AA3A0;--acc:#C8F53C;--line:rgba(255,255,255,.1);--ff-h:'Oswald',Impact,sans-serif;--ff-b:'Inter',system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.65 var(--ff-b);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;background:repeating-linear-gradient(90deg,transparent 0 119px,rgba(255,255,255,.025) 119px 120px)}
+img{display:block;max-width:100%}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}h1,h2,h3,h4,p,figure{margin:0}
+.wrap{width:min(1300px,100% - 48px);margin-inline:auto;position:relative;z-index:1}
+@media(max-width:640px){.wrap{width:calc(100% - 32px)}}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--acc);color:#0b0d0e;padding:10px 16px;font-weight:700}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.ey{display:inline-flex;align-items:center;gap:9px;font:700 11px/1 var(--ff-b);letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
+.ey::before{content:"";width:22px;height:2px;background:var(--acc)}
+h1,h2,h3{font-family:var(--ff-h);font-weight:600;text-transform:uppercase;line-height:.98;letter-spacing:.005em}
+h2{font-size:clamp(38px,6vw,84px)}
+h2 em{font-style:normal;color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 26px;border:1px solid transparent;border-radius:6px;background:var(--acc);color:#0b0d0e;font:700 13.5px/1 var(--ff-b);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .25s var(--ease),background .25s,color .25s,border-color .25s;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.btn:hover{background:#d8ff5e;transform:translateY(-2px)}
+.btn--gh{background:transparent;color:var(--ink);border-color:rgba(255,255,255,.3)}
+.btn--gh:hover{background:rgba(255,255,255,.08);border-color:var(--ink)}
+.btn--sm{min-height:42px;padding:0 18px;font-size:12px}
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:60;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+.hd.is-stuck{background:rgba(14,16,18,.88);backdrop-filter:blur(14px);border-color:var(--line)}
+.hd__in{display:flex;align-items:center;gap:24px;height:74px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo__mk{width:42px;height:42px;display:grid;place-items:center;background:var(--acc);color:#0b0d0e;font:700 22px/1 var(--ff-h);clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%);overflow:hidden;flex:none}
+.logo__mk img{width:100%;height:100%;object-fit:cover}
+.logo b{font:700 23px/1 var(--ff-h);letter-spacing:.06em;text-transform:uppercase;display:block}
+.logo small{display:block;font:600 8px/1 var(--ff-b);letter-spacing:.26em;text-transform:uppercase;color:var(--mut);margin-top:3px}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{padding:9px 13px;font:600 12px/1 var(--ff-b);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#C7CECA;border-radius:5px;transition:color .2s,background .2s}
+.nav a:hover{color:var(--acc);background:rgba(255,255,255,.05)}
+.hd__tel{font:600 14px/1 var(--ff-h);letter-spacing:.04em;text-decoration:none;white-space:nowrap}
+.hd__tel:hover{color:var(--acc)}
+.burger{display:none;width:44px;height:42px;border:1px solid var(--line);background:none;border-radius:5px;cursor:pointer;position:relative;flex:none}
+.burger i{position:absolute;left:12px;right:12px;height:2px;background:var(--ink);transition:.3s}.burger i:first-child{top:15px}.burger i:last-child{top:25px}
+.burger[aria-expanded="true"] i:first-child{top:20px;transform:rotate(45deg)}.burger[aria-expanded="true"] i:last-child{top:20px;transform:rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:55;background:var(--bg2);padding:100px 24px 30px;display:flex;flex-direction:column;gap:2px;opacity:0;pointer-events:none;transition:opacity .25s}
+.mnav.is-on{opacity:1;pointer-events:auto}.mnav a{font:600 40px/1 var(--ff-h);text-transform:uppercase;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
+@media(max-width:1000px){.nav,.hd__tel{display:none}.burger{display:block;margin-left:auto}.hd .btn{display:none}}
+/* hero */
+.strip{overflow:hidden}.hero{position:relative;padding:120px 0 0;overflow:hidden;background:radial-gradient(60% 55% at 72% 42%,rgba(200,245,60,.13),transparent 62%),var(--bg)}
+.hero__in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px;align-items:end}
+.hero h1{font-size:clamp(42px,4.5vw,72px);line-height:.9;margin-top:18px;letter-spacing:-.01em;overflow-wrap:break-word}
+.hero h1 em{font-style:normal;display:block;color:transparent;-webkit-text-stroke:1.5px var(--acc)}
+.hero__lead{margin-top:24px;max-width:38ch;color:#C7CECA;font-size:16px;line-height:1.7}
+.hero__cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.hero__car{position:relative;margin:0 0 -2px}
+.hero__car img{width:100%;aspect-ratio:16/9.6;object-fit:cover;border-radius:10px;background:var(--bg2);transition:filter .6s,transform .8s var(--ease)}
+.hero__car[data-state="matte"] img{filter:saturate(.72) contrast(.94) brightness(.92)}
+.hero__car[data-state="gloss"] img{filter:saturate(1.05) contrast(1.06) brightness(1.04)}
+.hero__car[data-state="ceramic"] img{filter:saturate(1.14) contrast(1.12) brightness(1.08)}
+.hero__shine{position:absolute;inset:0;border-radius:10px;pointer-events:none;overflow:hidden}
+.hero__shine::after{content:"";position:absolute;top:-40%;bottom:-40%;width:22%;left:-30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-18deg);animation:sweep 5.5s var(--ease) infinite;opacity:0;transition:opacity .4s}
+.hero__car[data-state="gloss"] .hero__shine::after,.hero__car[data-state="ceramic"] .hero__shine::after{opacity:1}
+.hero__car[data-state="ceramic"] .hero__shine::after{animation-duration:2.6s}
+@keyframes sweep{0%{left:-35%}55%,100%{left:125%}}
+.statebar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:12px}
+.statebar span{font:600 10px/1 var(--ff-b);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-right:4px}
+.statebar button{padding:9px 14px;border:1px solid var(--line);border-radius:5px;background:rgba(255,255,255,.03);font:600 12px/1 var(--ff-b);letter-spacing:.04em;cursor:pointer;color:#C7CECA;transition:.2s}
+.statebar button:hover{border-color:rgba(255,255,255,.4)}
+.statebar button.is-on{background:var(--acc);color:#0b0d0e;border-color:var(--acc);font-weight:700}
+.statebar em{font-style:normal;margin-left:auto;font:500 12px/1.3 var(--ff-b);color:var(--mut)}
+@media(max-width:900px){.hero{padding-top:100px}.hero__in{grid-template-columns:1fr}.hero__lead{max-width:46ch}}
+/* marquee strip */
+.strip{background:var(--acc);color:#0b0d0e;padding:13px 0;overflow:hidden;margin-top:0}
+.strip__in{display:flex;gap:34px;width:max-content;animation:strip 28s linear infinite;font:700 15px/1 var(--ff-h);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.strip__in i{font-style:normal;opacity:.55}
+@keyframes strip{to{transform:translateX(-50%)}}
+/* sections */
+.sec{padding:clamp(64px,8vw,116px) 0;position:relative}
+.sec__hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,3.6vw,48px)}
+.sec__hd h2{margin-top:12px}
+.sec__hd p{max-width:38ch;color:var(--mut);font-size:14.5px;line-height:1.75}
+/* services */
+.svcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.svc{position:relative;padding:24px 22px 22px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(165deg,var(--bg3),var(--bg2));overflow:hidden;transition:border-color .3s,transform .35s var(--ease)}
+.svc:hover{border-color:rgba(200,245,60,.5);transform:translateY(-4px)}
+.svc__n{position:absolute;right:16px;top:14px;font:700 44px/1 var(--ff-h);color:rgba(255,255,255,.06)}
+.svc h3{font-size:25px;line-height:1.05;margin-top:26px;max-width:12ch}
+.svc p{margin-top:10px;font-size:13.8px;line-height:1.65;color:var(--mut)}
+.svc ul{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.svc li{font:600 11px/1 var(--ff-b);padding:6px 9px;border-radius:4px;background:rgba(255,255,255,.06);color:#C7CECA}
+.svc__ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.svc__pr{font:600 20px/1 var(--ff-h);letter-spacing:.02em}
+.svc__pr small{font:500 11px/1 var(--ff-b);color:var(--mut);letter-spacing:0}
+.svc__a{font:700 11px/1 var(--ff-b);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);text-decoration:none;background:none;border:0;cursor:pointer;padding:6px 0}
+.svc__a:hover{text-decoration:underline}
+@media(max-width:980px){.svcs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.svcs{grid-template-columns:1fr}}
+/* before/after */
+.ba{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/9.4;background:var(--bg2);border:1px solid var(--line);user-select:none;touch-action:pan-y;cursor:ew-resize}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba__before{clip-path:inset(0 50% 0 0);filter:saturate(.55) brightness(.78) contrast(.9)}
+.ba__line{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--acc);pointer-events:none;z-index:3}
+.ba__line::after{content:"⇄";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--acc);color:#0b0d0e;display:grid;place-items:center;font:700 18px/1 var(--ff-b);box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.ba__tag{position:absolute;top:14px;z-index:2;padding:6px 10px;border-radius:4px;font:700 10px/1 var(--ff-b);letter-spacing:.14em;text-transform:uppercase;background:rgba(14,16,18,.8);backdrop-filter:blur(6px)}
+.ba__tag--l{left:14px}.ba__tag--r{right:14px;color:var(--acc)}
+.ba__hint{margin-top:10px;font-size:12.5px;color:var(--mut);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ba__hint button{background:none;border:0;color:var(--acc);font:700 11.5px/1 var(--ff-b);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;padding:4px 0}
+/* stages */
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.stage{padding:24px 22px 26px;border-right:1px solid var(--line);position:relative;cursor:pointer;background:none;border-top:0;border-bottom:0;border-left:0;text-align:left;color:inherit;transition:background .3s}
+.stage:last-child{border-right:0}.stage::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--acc);transition:width .5s var(--ease)}
+.stage.is-on::before{width:100%}.stage.is-on{background:linear-gradient(180deg,rgba(200,245,60,.07),transparent)}
+.stage b{display:block;font:700 12px/1 var(--ff-h);letter-spacing:.14em;color:var(--mut)}.stage.is-on b{color:var(--acc)}
+.stage h3{font-size:24px;margin-top:14px}
+.stage p{margin-top:10px;font-size:13.5px;line-height:1.65;color:var(--mut)}
+.stage small{display:block;margin-top:14px;font:600 11px/1 var(--ff-b);letter-spacing:.08em;text-transform:uppercase;color:#C7CECA}
+@media(max-width:880px){.stages{grid-template-columns:1fr 1fr}.stage:nth-child(2){border-right:0}.stage:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:520px){.stages{grid-template-columns:1fr}.stage{border-right:0;border-bottom:1px solid var(--line)}}
+/* portfolio */
+.port{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:200px;gap:12px}
+.port figure{position:relative;margin:0;border-radius:8px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);cursor:zoom-in}
+.port figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+.port figure:nth-child(2){grid-column:span 2}
+.port figure:nth-child(3){grid-column:span 1}.port figure:nth-child(4){grid-column:span 1}
+.port img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.port figure:hover img{transform:scale(1.05)}
+.port figcaption{position:absolute;left:12px;bottom:12px;right:12px;display:flex;justify-content:space-between;gap:10px;align-items:flex-end;font:600 11px/1.3 var(--ff-b);letter-spacing:.06em;text-transform:uppercase}
+.port figcaption b{font:600 19px/1 var(--ff-h);letter-spacing:.03em;display:block;margin-bottom:4px}
+.port figcaption span{padding:6px 9px;border-radius:4px;background:rgba(14,16,18,.78);backdrop-filter:blur(6px);color:var(--acc)}
+@media(max-width:860px){.port{grid-template-columns:1fr 1fr;grid-auto-rows:180px}.port figure:nth-child(1){grid-column:span 2;grid-row:span 1}.port figure:nth-child(2){grid-column:span 2}.port figure:nth-child(n+3){grid-column:span 1}}
+/* prices table */
+.ptable{width:100%;border-collapse:collapse;margin-top:6px}
+.ptable th,.ptable td{padding:15px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+.ptable th{font:700 10px/1 var(--ff-b);letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.ptable td:last-child,.ptable th:last-child{text-align:right;white-space:nowrap}
+.ptable td:last-child{font:600 20px/1 var(--ff-h);color:var(--acc)}
+.ptable tr{cursor:pointer;transition:background .2s}.ptable tr:hover{background:rgba(255,255,255,.03)}
+/* booking */
+.bk{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:clamp(20px,3.4vw,46px)}
+.bk__side p{margin-top:16px;color:var(--mut);font-size:14.5px;line-height:1.75}
+.bk__contacts{margin-top:24px;display:flex;flex-direction:column;gap:10px}
+.bk__contacts a{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 15px/1.3 var(--ff-b)}
+.bk__contacts a:hover{color:var(--acc)}.bk__contacts span{font:600 10px/1.4 var(--ff-b);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}.f--full{grid-column:1/-1}
+.f label{font:700 10px/1 var(--ff-b);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.f input,.f select,.f textarea{width:100%;min-height:48px;padding:11px 13px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:500 14.5px/1.4 var(--ff-b);transition:border-color .2s,box-shadow .2s}
+.f textarea{min-height:82px;resize:vertical}.f select option{background:#15181B}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(200,245,60,.18)}
+.f .err{display:none;font:500 11.5px/1.3 var(--ff-b);color:#FF927A}.f.is-bad input,.f.is-bad select{border-color:#FF927A}.f.is-bad .err{display:block}
+.form .note{grid-column:1/-1;font-size:12px;line-height:1.6;color:var(--mut)}
+.form .btn{grid-column:1/-1;justify-self:start;min-width:250px}
+@media(max-width:880px){.bk{grid-template-columns:1fr}.form{grid-template-columns:1fr}}
+/* footer */
+.ft{padding:44px 0 26px;border-top:1px solid var(--line);background:#0A0C0D;font-size:13px;color:var(--mut)}
+.ft__in{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap}
+.ft a{text-decoration:none}.ft a:hover{color:var(--acc)}
+.ft__c{display:flex;flex-direction:column;gap:6px}.ft__c b{font:700 10px/1 var(--ff-b);letter-spacing:.18em;text-transform:uppercase;color:var(--ink);margin-bottom:2px}
+.ft__b{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12px;color:#6D7572}
+.fab{position:fixed;right:18px;bottom:18px;z-index:50;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#06341a;box-shadow:0 14px 34px rgba(37,211,102,.36);transition:transform .3s var(--ease)}
+.fab:hover{transform:scale(1.08)}.fab svg{width:28px;height:28px}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(4,6,7,.84);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .22s}
+.ov.is-on{opacity:1;pointer-events:auto}.ov[hidden]{display:none}
+.box{position:relative;width:min(1040px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px;transform:translateY(14px);transition:transform .3s var(--ease)}
+.ov.is-on .box{transform:none}.box img{width:100%;max-height:76vh;object-fit:contain;border-radius:6px;background:#0A0C0D}
+.box__cap{padding:11px 6px 4px;font:500 13.5px/1.4 var(--ff-b);color:var(--mut)}
+.x{position:absolute;right:16px;top:16px;z-index:3;width:40px;height:40px;border-radius:6px;border:1px solid var(--line);background:rgba(14,16,18,.9);cursor:pointer;font-size:16px}
+.ok-box{position:relative;width:min(500px,100%);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:26px}
+.ok-box h3{font-size:34px;margin-top:8px}.ok-box p{font-size:14px;line-height:1.7;color:var(--mut);margin-top:10px}
+.ok-box pre{white-space:pre-wrap;font:500 12.5px/1.65 var(--ff-b);background:var(--bg);padding:12px 14px;border-radius:6px;margin:14px 0 0;color:#D5DBD7}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:420px){.btn{white-space:normal;padding-left:18px;padding-right:18px;max-width:100%;line-height:1.25}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(max-width:640px){.svc__a{padding:12px 0!important;min-height:40px;display:inline-flex;align-items:center}.ft a,footer a{padding-top:6px;padding-bottom:6px}}.ba__before{filter:saturate(.3) contrast(.8) brightness(.68)}
+/*s10*/
+.hero__car img{height:auto}
+
+/*s10-logo*/ .brand__mk:has(img),.logo__mk:has(img){width:auto!important;max-width:136px;min-width:40px;border-radius:0!important;background:transparent!important;border-color:transparent!important;overflow:visible!important;clip-path:none!important;box-shadow:none!important}
+.brand__mk img,.logo__mk img{width:auto!important;height:100%;max-width:136px;max-height:44px;object-fit:contain!important;object-position:left center;display:block}
+</style>
+<style id="vx-s5-touch">@media(max-width:640px){.statebar button{min-height:40px;padding:0 14px}#baAuto{min-height:38px;padding:6px 4px}.hd__tel{padding:8px 0}.ft__c a{padding:5px 0}}</style>
+<style>html{scroll-padding-top:84px}:focus-visible{outline-offset:4px} @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}</style></head>
+<body>
+<a class="skip" href="#services">К услугам</a>
+<header class="hd" id="hd"><div class="wrap hd__in">
+  <a class="logo" href="#top"><span class="logo__mk" data-vx-monogram>Ф</span><span><b data-vx-brand>ФОРСАЖ</b><small data-vx-tagline>детейлинг-студия</small></span></a>
+  <nav class="nav" aria-label="Основная навигация"><a href="#services">Услуги</a><a href="#result">Результат</a><a href="#stages">Этапы</a><a href="#works">Работы</a><a href="#booking">Запись</a></nav>
+  <a class="hd__tel" href="tel:+77471551501" data-vx-phone>+7 747 155 15 01</a>
+  <a class="btn btn--sm" href="#booking">Записаться</a>
+  <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false"><i></i><i></i></button>
+</div></header>
+<div class="mnav" id="mnav" aria-hidden="true"><a href="#services">Услуги</a><a href="#result">Результат</a><a href="#stages">Этапы</a><a href="#works">Работы</a><a href="#booking">Запись</a></div>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero__in">
+        <div>
+          <div class="ey">Астана · детейлинг-студия</div>
+          <h1 class="rv">Детейлинг<em>кузова и салона</em></h1><script>if(new URLSearchParams(location.search).get('lang')==='kz'){document.querySelector('h1').innerHTML='Көлікке<em>кәсіби күтім</em>';document.addEventListener('DOMContentLoaded',()=>document.querySelector('[data-vx-desc]').textContent='Көлік шанағын жылтыратып, қорғаныш қабат жағамыз. Салонды тазалаймыз.')}</script>
+          <p class="hero__lead rv" data-vx-desc>Полировка, керамика и защитная плёнка. Работаем в боксе с контролем света и показываем каждый этап — до и после.</p>
+          <div class="hero__cta rv"><a class="btn" href="#booking">Записаться на осмотр</a><a class="btn btn--gh" href="#result">До / после</a></div>
+        </div>
+        <div class="rv">
+          <figure class="hero__car" id="heroCar" data-state="gloss">
+            <img src="img/hero.webp" width="1400" height="1000" alt="Полировка кузова: глянцевый чёрный автомобиль после детейлинга" fetchpriority="high">
+            <span class="hero__shine" aria-hidden="true"></span>
+          </figure>
+          <div class="statebar" role="group" aria-label="Состояние покрытия">
+            <span>Покрытие</span>
+            <button type="button" data-st="matte">Матовое</button>
+            <button type="button" data-st="gloss" class="is-on">Глянец</button>
+            <button type="button" data-st="ceramic">Керамика</button>
+            <em id="stateNote">Глянцевое покрытие: глубина цвета и чёткие блики</em>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="strip" aria-hidden="true"><div class="strip__in" id="strip"><span>Полировка</span><i>///</i><span>Керамика 9H</span><i>///</i><span>Химчистка салона</span><i>///</i><span>Защитная плёнка</span><i>///</i><span>Оптика и стёкла</span><i>///</i></div></div>
+
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="sec__hd rv"><div><div class="ey">Услуги</div><h2 style="margin-top:12px">Работаем с <em>кузовом, салоном и оптикой</em></h2></div><p>Каждая услуга — отдельный этап с понятным результатом. Цены демонстрационные, итог зависит от состояния автомобиля.</p></div>
+      <div class="svcs" id="svcs"></div>
+      <p style="margin-top:16px;font-size:12px;color:#6D7572">Цены и сроки — демо-ориентиры. Точную стоимость мастер называет после осмотра.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="result" style="background:var(--bg2);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec__hd rv"><div><div class="ey">Наглядный результат</div><h2 style="margin-top:12px">Потяните ползунок — <em>увидите разницу</em></h2></div><p>Слева — кузов до работ: матовый, с потускневшим лаком. Справа — после полировки и защитного состава.</p></div>
+      <div class="rv">
+        <div class="ba" id="ba" role="slider" tabindex="0" aria-label="Сравнение до и после: потяните ползунок" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <img src="img/after.webp" alt="Автомобиль после полировки и керамики">
+          <img class="ba__before" id="baBefore" src="img/hero.webp" alt="Тот же автомобиль до полировки: тусклый лак">
+          <span class="ba__tag ba__tag--l">До</span><span class="ba__tag ba__tag--r">После</span>
+          <span class="ba__line" id="baLine"></span>
+        </div>
+        <div class="ba__hint"><span>Перетаскивайте разделитель мышью, пальцем или стрелками клавиатуры.</span><button type="button" id="baAuto">Показать анимацию</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="stages">
+    <div class="wrap">
+      <div class="sec__hd rv"><div><div class="ey">Как проходит работа</div><h2 style="margin-top:12px">Четыре этапа <em>без спешки</em></h2></div><p>Нажмите на этап, чтобы прочитать подробности. Автомобиль остаётся в боксе на всё время работ.</p></div>
+      <div class="stages rv" id="stagesList">
+        <button class="stage is-on" type="button" data-s="0"><b>01 / Осмотр</b><h3>Диагностика</h3><p>Моем автомобиль, осматриваем лак под лампой, замеряем толщину покрытия и составляем смету. Согласуем её с вами до начала работ.</p><small>20–30 минут · бесплатно при заказе</small></button>
+        <button class="stage" type="button" data-s="1"><b>02 / Подготовка</b><h3>Мойка и глина</h3><p>Двухфазная мойка, очистка глиной, обезжиривание и маскировка молдингов. Без этого этапа покрытие не ляжет ровно.</p><small>1–2 часа · входит в стоимость</small></button>
+        <button class="stage" type="button" data-s="2"><b>03 / Полировка</b><h3>Снятие дефектов</h3><p>Убираем риски и голограммы в несколько проходов, контролируя результат под досветкой. Полируем только там, где это безопасно для лака.</p><small>4–10 часов · зависит от состояния</small></button>
+        <button class="stage" type="button" data-s="3"><b>04 / Защита</b><h3>Керамика или плёнка</h3><p>Наносим выбранный состав в два слоя, сушим в боксе и выдаём рекомендации по уходу. На защиту даём гарантию студии.</p><small>1–2 дня · выдача с чек-листом</small></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="works" style="background:var(--bg2);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec__hd rv"><div><div class="ey">Работы</div><h2 style="margin-top:12px">Сделано <em>в нашем боксе</em></h2></div><p>Демо-съёмка для портфолио. Нажмите на кадр, чтобы увеличить.</p></div>
+      <div class="port rv" id="port">
+        <figure data-cap="Кузов после полировки и керамики — глянцевый чёрный"><img src="img/hero.webp" loading="lazy" alt="Кузов после керамики"><figcaption><span><b>Кузов · керамика</b>Полировка + 2 слоя 9H</span><span>до / после</span></figcaption></figure>
+        <figure data-cap="Полировка кузова: снятие рисок в несколько проходов"><img src="img/polish.webp" loading="lazy" alt="Полировка кузова автомобиля"><figcaption><span><b>Кузов · полировка</b>Снятие рисок в 2 прохода</span><span>3 дня</span></figcaption></figure>
+        <figure data-cap="Мойка и подготовка кузова перед защитой"><img src="img/clean.webp" loading="lazy" alt="Мойка и подготовка кузова"><figcaption><span><b>Кузов · мойка</b>Очистка и обезжиривание</span><span>этап</span></figcaption></figure>
+        <figure data-cap="Полировка и защитное покрытие кузова"><img src="img/polish.webp" loading="lazy" alt="Полировка и защитное покрытие кузова" style="object-position:50% 70%"><figcaption><span><b>Кузов · защита</b>Полировка и покрытие</span><span>детали</span></figcaption></figure>
+      </div>
+      <div class="rv" style="margin-top:clamp(28px,4vw,50px);overflow-x:auto">
+        <table class="ptable" aria-label="Ориентировочные цены">
+          <thead><tr><th>Работа</th><th>Срок</th><th>Ориентир</th></tr></thead>
+          <tbody>
+            <tr data-go="Керамическое покрытие 9H"><td>Керамика 9H, 2 слоя</td><td>2 дня</td><td>от 120 000 ₸</td></tr>
+            <tr data-go="Глубокая полировка кузова"><td>Полировка кузова</td><td>1–2 дня</td><td>от 65 000 ₸</td></tr>
+            <tr data-go="Химчистка салона"><td>Химчистка салона</td><td>1 день</td><td>от 45 000 ₸</td></tr>
+            <tr data-go="Защитная плёнка"><td>Защитная плёнка</td><td>2 дня</td><td>от 180 000 ₸</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="booking">
+    <div class="wrap">
+      <div class="bk rv">
+        <div class="bk__side"><div class="ey">Запись</div><h2 style="margin-top:12px;font-size:clamp(36px,4.6vw,60px)">Выберите услугу — <em>остальное за нами</em></h2><p>Оставьте заявку: мастер свяжется, уточнит модель и состояние автомобиля, предложит удобное время. Демо-форма не отправляет данные на сервер.</p>
+          <div class="bk__contacts"><span>WhatsApp и телефон</span><a href="https://wa.me/77471551501" data-vx-wa target="_blank" rel="noopener">+7 747 155 15 01</a><span>Студия (демо-адрес)</span><span style="text-transform:none;letter-spacing:0;font:500 14px/1.5 var(--ff-b);color:#C7CECA">г. Астана, ул. Мәңгілік Ел, 55, бокс 3</span></div>
+        </div>
+        <form class="form" id="bookForm" novalidate>
+          <div class="f"><label for="fName">Имя</label><input id="fName" autocomplete="name" placeholder="Как к вам обращаться"><span class="err">Введите имя (минимум 2 буквы)</span></div>
+          <div class="f"><label for="fPhone">Телефон</label><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 700 000 00 00"><span class="err">Введите номер телефона</span></div>
+          <div class="f"><label for="fCar">Автомобиль</label><input id="fCar" placeholder="Марка и модель"><span class="err">Укажите марку и модель</span></div>
+          <div class="f"><label for="fSvc">Услуга</label><select id="fSvc"><option>Керамическое покрытие 9H</option><option>Глубокая полировка кузова</option><option>Химчистка салона</option><option>Защитная плёнка</option><option>Нужна консультация</option></select></div>
+          <div class="f"><label for="fDate">Желаемая дата</label><input id="fDate" type="date"><span class="err">Выберите дату не раньше сегодняшней</span></div>
+          <div class="f"><label for="fTime">Удобное время</label><select id="fTime"><option>Утро (10:00–13:00)</option><option>День (13:00–17:00)</option><option>Вечер (17:00–20:00)</option></select></div>
+          <div class="f f--full"><label for="fNote">Комментарий</label><textarea id="fNote" placeholder="Цвет, состояние, пожелания"></textarea></div>
+          <p class="note">После проверки полей откроется WhatsApp с готовым сообщением — вы сможете изменить его перед отправкой.</p>
+          <button class="btn" type="submit">Отправить заявку в WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft"><div class="wrap">
+  <div class="ft__in">
+    <div><a class="logo" href="#top"><span class="logo__mk" data-vx-monogram>Ф</span><span><b data-vx-brand style="color:var(--ink)">ФОРСАЖ</b><small>детейлинг-студия</small></span></a><p style="max-width:32ch;margin-top:12px">Кузов, салон и оптика. Работаем аккуратно и показываем результат.</p></div>
+    <div class="ft__c"><b>Разделы</b><a href="#services">Услуги</a><a href="#result">До / после</a><a href="#stages">Этапы</a><a href="#works">Работы</a></div>
+    <div class="ft__c"><b>Связь</b><a href="https://wa.me/77471551501" data-vx-wa target="_blank" rel="noopener">WhatsApp</a><a href="tel:+77471551501" data-vx-phone>+7 747 155 15 01</a><span>Астана, ул. Мәңгілік Ел, 55 (демо)</span></div>
+    <div class="ft__c"><b>Демо</b><a href="../index.html#works">Все работы VELTRIX</a><a href="../admin-demo/index.html">Админ-панель (демо)</a></div>
+  </div>
+  <div class="ft__b"><span>© 2026 <span data-vx-brand>ФОРСАЖ</span>. Демо-проект VELTRIX STUDIO: сайт создан для показа дизайна и возможностей.</span><span>Цены, сроки и адрес — демонстрационные.</span></div>
+</div></footer>
+<a class="fab" href="https://wa.me/77471551501?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%A4%D0%9E%D0%A0%D0%A1%D0%90%D0%96" data-vx-wa target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.5-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.3.3c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.2 1.2Z"/></svg></a>
+
+<div class="ov" id="lb" hidden role="dialog" aria-modal="true" aria-label="Фото работы"><div class="box"><button class="x" type="button" data-close aria-label="Закрыть">✕</button><img id="lbImg" alt=""><div class="box__cap" id="lbCap"></div></div></div>
+<div class="ov" id="okm" hidden role="dialog" aria-modal="true" aria-label="Заявка сформирована"><div class="ok-box"><button class="x" type="button" data-close aria-label="Закрыть" style="right:12px;top:12px">✕</button><div class="ey">Заявка готова</div><h3>Осталось отправить</h3><p>Мы открыли WhatsApp с текстом заявки. Если окно не появилось — нажмите кнопку ниже или скопируйте текст.</p><pre id="okText"></pre><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><a class="btn btn--sm" id="okWa" target="_blank" rel="noopener">Открыть WhatsApp</a><button class="btn btn--gh btn--sm" type="button" data-close>Закрыть</button></div></div></div>
+
+<script>
+(function(){
+'use strict';
+var WA='https://wa.me/77471551501?text=';
+var $=function(s,r){return (r||document).querySelector(s);},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+var esc=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
+var fmt=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');};
+var SVCS=[
+ {t:'Керамическое покрытие',d:'Твёрдый защитный состав 9H: гидрофобный эффект, глубина цвета и защита от реагентов и мелких рисок.',tags:['2 слоя','до 24 мес.'],pr:120000,from:'за кузов'},
+ {t:'Полировка кузова',d:'Абразивная полировка в несколько проходов. Убираем паутинку, голограммы и следы неправильной мойки.',tags:['замер лака','досветка'],pr:65000,from:'за кузов'},
+ {t:'Химчистка салона',d:'Глубокая чистка ткани, кожи и пластика с разбором зон и сушкой. Без резкого запаха и разводов.',tags:['ткань','кожа'],pr:45000,from:'за салон'},
+ {t:'Защитная плёнка',d:'Оклейка зон риска — капот, фары, зеркала, зоны погрузки. Плёнка с самовосстанавливающимся слоем.',tags:['капот','оптика'],pr:180000,from:'за зону'},
+ {t:'Оптика и стёкла',d:'Полировка фар от желтизны, нанесение защиты и антидождь на лобовое стекло. Свет становится ровнее и ярче.',tags:['фары','антидождь'],pr:18000,from:'за комплект'},
+ {t:'Уход за дисками',d:'Чистка дисков и суппортов, удаление битума и металлических частиц, защитный состав. Колесо выглядит как новое.',tags:['4 диска','защита'],pr:22000,from:'за комплект'}
+];
+$('#svcs').innerHTML=SVCS.map(function(s,i){
+ return '<article class="svc"><span class="svc__n">0'+(i+1)+'</span><h3>'+esc(s.t)+'</h3><p>'+esc(s.d)+'</p><ul>'+s.tags.map(function(tag){return '<li>'+esc(tag)+'</li>';}).join('')+'</ul><div class="svc__ft"><span class="svc__pr">от '+fmt(s.pr)+' ₸ <small>'+esc(s.from)+'</small></span><button class="svc__a" type="button" data-book="'+esc(s.t)+'">Записаться →</button></div></article>';
+}).join('');
+$('#svcs').addEventListener('click',function(e){var b=e.target.closest('[data-book]');if(!b)return;var v=b.getAttribute('data-book');var sel=$('#fSvc');var hit=false;$$('option',sel).forEach(function(o){if(o.textContent===v){o.selected=true;hit=true;}});if(!hit)sel.selectedIndex=sel.options.length-1;$('#booking').scrollIntoView({behavior:'smooth'});setTimeout(function(){$('#fName').focus({preventScroll:true});},650);});
+
+/* coating states */
+var STATES={matte:'Матовое покрытие: приглушённый блеск и мягкие переходы',gloss:'Глянцевое покрытие: глубина цвета и чёткие блики',ceramic:'Керамика 9H: максимум блеска, гидрофобный эффект'};
+var heroCar=$('#heroCar');
+function setState(st){heroCar.setAttribute('data-state',st);$$('.statebar button').forEach(function(b){b.classList.toggle('is-on',b.getAttribute('data-st')===st);});$('#stateNote').textContent=STATES[st];}
+$$('.statebar button').forEach(function(b){b.addEventListener('click',function(){setState(b.getAttribute('data-st'));});});
+
+/* before / after slider */
+var ba=$('#ba'),baLine=$('#baLine'),baBefore=$('#baBefore'),baPos=50,baDrag=false,baAutoT=null;
+function setBa(p){baPos=Math.max(0,Math.min(100,p));baLine.style.left=baPos+'%';baBefore.style.clipPath='inset(0 '+(100-baPos)+'% 0 0)';ba.setAttribute('aria-valuenow',String(Math.round(baPos)));}
+function baFromEvent(e){var r=ba.getBoundingClientRect();var x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;setBa(x/r.width*100);}
+ba.addEventListener('pointerdown',function(e){baDrag=true;stopBaAuto();try{ba.setPointerCapture(e.pointerId);}catch(_e){}baFromEvent(e);});
+ba.addEventListener('pointermove',function(e){if(baDrag){baFromEvent(e);}});
+['pointerup','pointercancel','pointerleave'].forEach(function(ev){ba.addEventListener(ev,function(){baDrag=false;});});
+ba.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){stopBaAuto();setBa(baPos-4);e.preventDefault();}else if(e.key==='ArrowRight'){stopBaAuto();setBa(baPos+4);e.preventDefault();}else if(e.key==='Home'){stopBaAuto();setBa(0);e.preventDefault();}else if(e.key==='End'){stopBaAuto();setBa(100);e.preventDefault();}});
+function stopBaAuto(){if(baAutoT){clearInterval(baAutoT);baAutoT=null;}}
+$('#baAuto').addEventListener('click',function(){
+ stopBaAuto();var t0=performance.now();setBa(50);
+ baAutoT=setInterval(function(){var k=(performance.now()-t0)/1000;var p=50+Math.sin(k*1.9)*46;setBa(p);if(k>3.4){stopBaAuto();setBa(50);}},16);
+});
+
+/* stages */
+$('#stagesList').addEventListener('click',function(e){var b=e.target.closest('.stage');if(!b)return;$$('#stagesList .stage').forEach(function(s){s.classList.toggle('is-on',s===b);});});
+
+/* portfolio lightbox */
+$('#port').addEventListener('click',function(e){var f=e.target.closest('figure');if(!f)return;var im=f.querySelector('img');$('#lbImg').src=im.src;$('#lbImg').alt=im.alt;$('#lbCap').textContent=f.getAttribute('data-cap')||'';openOv('#lb');});
+function openOv(sel){var el=$(sel);el.hidden=false;requestAnimationFrame(function(){el.classList.add('is-on');});}
+function closeOv(el){el.classList.remove('is-on');setTimeout(function(){el.hidden=true;},240);}
+document.addEventListener('click',function(e){if(e.target.classList&&e.target.classList.contains('ov'))closeOv(e.target);if(e.target.closest&&e.target.closest('[data-close]')){var o=e.target.closest('.ov');if(o)closeOv(o);}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){$$('.ov').forEach(function(o){if(!o.hidden)closeOv(o);});}});
+
+/* table rows → preselect booking */
+$$('.ptable tr[data-go]').forEach(function(tr){tr.addEventListener('click',function(){var v=tr.getAttribute('data-go');var sel=$('#fSvc');var hit=false;$$('option',sel).forEach(function(o){if(o.textContent===v){o.selected=true;hit=true;}});if(!hit)sel.selectedIndex=sel.options.length-1;$('#booking').scrollIntoView({behavior:'smooth'});setTimeout(function(){$('#fName').focus({preventScroll:true});},650);});});
+
+/* booking form */
+function pad(n){return n<10?'0'+n:''+n;}function today(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+$('#fDate').min=today();
+$('#bookForm').addEventListener('submit',function(e){
+ e.preventDefault();var ok=true;
+ var name=$('#fName').value.trim(),phone=$('#fPhone').value.trim(),car=$('#fCar').value.trim(),svc=$('#fSvc').value,date=$('#fDate').value,time=$('#fTime').value,note=$('#fNote').value.trim();
+ function mark(el,bad){el.closest('.f').classList.toggle('is-bad',bad);}
+ mark($('#fName'),name.length<2);if(name.length<2)ok=false;
+ mark($('#fPhone'),phone.replace(/\D/g,'').length<10);if(phone.replace(/\D/g,'').length<10)ok=false;
+ mark($('#fCar'),car.length<2);if(car.length<2)ok=false;
+ var badDate=!date||date<today();mark($('#fDate'),badDate);if(badDate)ok=false;
+ if(!ok){var f=$('.f.is-bad input');if(f)f.focus();return;}
+ var msg='Здравствуйте! Хочу записаться в детейлинг-студию.\n\n• Имя: '+name+'\n• Телефон: '+phone+'\n• Автомобиль: '+car+'\n• Услуга: '+svc+'\n• Дата: '+date+'\n• Время: '+time+(note?'\n• Комментарий: '+note:'');
+ var url=WA+encodeURIComponent(msg);$('#okText').textContent=msg;$('#okWa').href=url;openOv('#okm');window.open(url,'_blank','noopener');
+});
+$('#bookForm').addEventListener('input',function(e){var f=e.target.closest('.f');if(f)f.classList.remove('is-bad');});
+$('#bookForm').addEventListener('change',function(e){var f=e.target.closest('.f');if(f)f.classList.remove('is-bad');});
+
+/* mobile nav, header, reveal, strip */
+var burger=$('#burger'),mnav=$('#mnav');
+burger.addEventListener('click',function(){var on=!mnav.classList.contains('is-on');mnav.classList.toggle('is-on',on);mnav.setAttribute('aria-hidden',String(!on));burger.setAttribute('aria-expanded',String(on));document.body.style.overflow=on?'hidden':'';});
+mnav.addEventListener('click',function(e){if(e.target.tagName==='A'){mnav.classList.remove('is-on');mnav.setAttribute('aria-hidden','true');burger.setAttribute('aria-expanded','false');document.body.style.overflow='';}});
+var hd=$('#hd');window.addEventListener('scroll',function(){hd.classList.toggle('is-stuck',window.scrollY>10);},{passive:true});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.08,rootMargin:'0px 0px -5% 0px'});$$('.rv').forEach(function(el){setTimeout(function(){io.observe(el);},40*$$('.rv').indexOf(el));});}else{$$('.rv').forEach(function(el){el.classList.add('in');});}
+(function(){var m=$('#strip');if(m)m.innerHTML+=m.innerHTML;})();
+(function(){if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){var b=$('#ba'),seen=false;var o=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!seen){seen=true;o.disconnect();$('#baAuto').click();}},{threshold:.45});o.observe(b);}})();
+
+/* personalization */
+(function(){
+ var root=document.documentElement,q1=function(s){return document.querySelector(s);},orig=(function(){var bn=q1('[data-vx-brand]'),mn=q1('[data-vx-monogram]'),ds=q1('[data-vx-desc]'),ph=q1('[data-vx-phone]');var wa=[];Array.prototype.forEach.call(document.querySelectorAll('[data-vx-wa]'),function(a){wa.push(a.getAttribute('href'));});return {name:bn?bn.textContent.trim():'',mono:mn?mn.textContent.trim().slice(0,3):'',accent:(getComputedStyle(root).getPropertyValue('--acc')||'').trim(),desc:ds?ds.textContent.trim():'',phone:ph?ph.textContent.trim():'',logo:null,wa:wa};})();var curName=orig.name;function swapAttrs(from,to){if(!from||from===to)return;Array.prototype.forEach.call(document.querySelectorAll('[alt],[aria-label],[data-cap],[title]'),function(el){['alt','aria-label','data-cap','title'].forEach(function(a){var v=el.getAttribute(a);if(v&&v.indexOf(from)>=0)el.setAttribute(a,v.split(from).join(to));});});}
+ function apply(b){
+  if(!b){if(orig){apply(orig);if(orig.wa){var wl=document.querySelectorAll('[data-vx-wa]');for(var wi=0;wi<wl.length&&wi<orig.wa.length;wi++){if(orig.wa[wi])wl[wi].setAttribute('href',orig.wa[wi]);}}}return;}
+  if(!orig)orig={name:b.name||'',mono:b.monogram||'',accent:b.accent||'',desc:b.desc||'',phone:b.phone||''};
+  var name=(b.name||orig.name||'ФОРСАЖ').trim().slice(0,40);if(name!==curName){swapAttrs(curName,name);curName=name;}window.__vxBrandName=name;
+  if(b.name){$$('[data-vx-brand]').forEach(function(el){el.textContent=name;});document.title=name+' — детейлинг-студия';}
+  var mono=(b.monogram||name.slice(0,1)||'Ф').trim().slice(0,3);
+  $$('[data-vx-monogram]').forEach(function(el){if(b.logo){el.textContent='';var im=document.createElement('img');im.src=b.logo;im.alt=name;el.appendChild(im);}else{el.textContent=mono;}});
+  var acc=b.accent||orig.accent||'#C8F53C';root.style.setProperty('--acc',acc);
+  if(b.desc){$$('[data-vx-desc]').forEach(function(el){el.textContent=b.desc;});}
+  if(b.phone){$$('[data-vx-phone]').forEach(function(el){el.textContent=b.phone;});}
+  var dg=(b.phone||'').replace(/\D/g,'');if(dg.length>=10&&dg.length<=15){var wa='https://wa.me/'+dg+'?text='+encodeURIComponent('Здравствуйте! Пишу с сайта '+name+'.');$$('[data-vx-wa]').forEach(function(a){a.href=wa;});}
+ }
+ window.addEventListener('message',function(e){if(e.origin!==location.origin)return;var d=e.data;if(!d||d.type!=='vx:personalize')return;apply(d.brand||null);});
+})();
+})();
+</script>
+<script src="/demo-kk.js"></script><script src="/contrast.js"></script>
+<script src="../vx-demo-ext.js" defer></script>
+</body>
+</html>

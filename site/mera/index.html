@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>МЕРА — премиальное швейное ателье</title>
+<meta name="description" content="МЕРА — швейное ателье индивидуального пошива: костюмы, платья и верхняя одежда по вашим меркам. Демо-сайт VELTRIX STUDIO.">
+<meta name="theme-color" content="#7A2230">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A2230'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='32' text-anchor='middle' fill='%23F1E9DC'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--milk:#F1E9DC;--milk-2:#E7DBC8;--graphite:#26272B;--coffee:#6B4A3A;--burgundy:#7A2230;--acc:#7A2230;--brand:#7A2230;--line:rgba(38,39,43,.16);--ff-s:'Cormorant Garamond',Georgia,serif;--ff-b:'Manrope',system-ui,sans-serif;--r:4px;--ease:cubic-bezier(.22,.61,.36,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--milk);color:var(--graphite);font:500 16px/1.65 var(--ff-b);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4,p,figure,blockquote{margin:0}
+.wrap{width:min(1280px,100% - 48px);margin-inline:auto}
+@media(max-width:640px){.wrap{width:calc(100% - 32px)}}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--graphite);color:var(--milk);padding:10px 16px}
+.eyebrow{font:700 11px/1.3 var(--ff-b);letter-spacing:.24em;text-transform:uppercase;color:var(--burgundy)}
+.serif{font-family:var(--ff-s);font-weight:500;letter-spacing:-.015em}
+/* top strip */
+.strip{background:var(--graphite);color:var(--milk);font:600 11.5px/1.4 var(--ff-b);letter-spacing:.08em;text-align:center;padding:9px 16px}
+.strip b{color:#E9C9B6;font-weight:600}
+/* header */
+.hd{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--milk) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+.hd.is-stuck{box-shadow:0 10px 30px rgba(38,39,43,.08)}
+.hd__in{display:flex;align-items:center;gap:28px;height:74px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.brand__mk{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--milk);font:600 22px/1 var(--ff-s);overflow:hidden;flex:none}
+.brand__mk img{width:100%;height:100%;object-fit:cover}
+.brand b{font:600 25px/1 var(--ff-s);letter-spacing:.16em}
+.brand small{display:block;font:600 8.5px/1 var(--ff-b);letter-spacing:.28em;text-transform:uppercase;color:var(--coffee);margin-top:3px}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{padding:9px 14px;font:600 13.5px/1 var(--ff-b);text-decoration:none;color:rgba(38,39,43,.72);border-radius:999px;transition:background .25s,color .25s}
+.nav a:hover{background:rgba(38,39,43,.07);color:var(--graphite)}
+.hd__cta{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;background:var(--acc);color:#fff;font:700 13px/1 var(--ff-b);text-decoration:none;transition:transform .3s var(--ease),filter .3s;white-space:nowrap}
+.hd__cta:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;position:relative;flex:none}
+.burger i{position:absolute;left:13px;right:13px;height:1.6px;background:var(--graphite);transition:transform .3s,top .3s}
+.burger i:first-child{top:17px}.burger i:last-child{top:25px}
+.burger[aria-expanded="true"] i:first-child{top:21px;transform:rotate(45deg)}.burger[aria-expanded="true"] i:last-child{top:21px;transform:rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:55;background:var(--milk);padding:110px 24px 32px;display:flex;flex-direction:column;gap:6px;opacity:0;pointer-events:none;transition:opacity .3s}
+.mnav.is-on{opacity:1;pointer-events:auto}
+.mnav a{font:500 36px/1.15 var(--ff-s);text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:980px){.nav,.hd__cta{display:none}.burger{display:block;margin-left:auto}}
+/* hero */
+.hero{position:relative;padding:clamp(28px,4vw,56px) 0 clamp(44px,6vw,84px);overflow:hidden}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(20px,4vw,64px);align-items:center}
+.hero__ey{display:flex;align-items:center;gap:12px;margin-bottom:clamp(18px,2.4vw,30px)}
+.hero__ey::before{content:"";width:44px;height:1px;background:var(--burgundy)}
+.hero h1{font:500 clamp(46px,6.4vw,104px)/.95 var(--ff-s);letter-spacing:-.022em}
+.hero h1 em{font-style:italic;color:var(--acc)}
+.hero__lead{margin-top:clamp(18px,2.2vw,28px);max-width:44ch;font:500 clamp(15px,1.2vw,17.5px)/1.7 var(--ff-b);color:rgba(38,39,43,.76)}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(22px,2.8vw,36px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 26px;border-radius:999px;border:1px solid transparent;font:700 14px/1.2 var(--ff-b);text-decoration:none;cursor:pointer;transition:transform .3s var(--ease),background .3s,color .3s,border-color .3s;white-space:nowrap;text-align:center}
+.btn--dark{background:var(--graphite);color:var(--milk)}.btn--dark:hover{background:var(--acc);transform:translateY(-2px)}
+.btn--ghost{border-color:rgba(38,39,43,.34);background:none}.btn--ghost:hover{border-color:var(--graphite);transform:translateY(-2px)}
+.btn--acc{background:var(--acc);color:#fff}.btn--acc:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.hero__facts{display:flex;gap:clamp(18px,3vw,44px);margin-top:clamp(26px,3.4vw,46px);padding-top:22px;border-top:1px solid var(--line);flex-wrap:wrap}
+.hero__facts div{display:flex;flex-direction:column;gap:2px}
+.hero__facts b{font:600 27px/1 var(--ff-s)}
+.hero__facts span{font:600 11.5px/1.4 var(--ff-b);letter-spacing:.06em;color:var(--coffee)}
+.hero__fig{position:relative;margin:0}
+.hero__fig::before{content:"";position:absolute;inset:7% 4% 8% 8%;border-radius:50%;background:radial-gradient(closest-side,rgba(122,34,48,.16),transparent 72%);filter:blur(12px)}
+.hero__img{position:relative;width:100%;aspect-ratio:4/4.7;object-fit:cover;border-radius:200px 200px 10px 10px;box-shadow:0 40px 80px -30px rgba(38,39,43,.45);background:linear-gradient(160deg,var(--milk-2),#cbb9a1);animation:sway 9s ease-in-out infinite}
+.hero__tag{position:absolute;right:-6px;bottom:9%;background:var(--milk);border:1px solid var(--line);padding:13px 17px;border-radius:2px;box-shadow:0 16px 36px rgba(38,39,43,.18);max-width:230px;font:600 12.5px/1.5 var(--ff-b)}
+.hero__tag b{display:block;font:600 19px/1.1 var(--ff-s);margin-bottom:3px}
+.hero__seal{position:absolute;left:-24px;top:8%;width:104px;height:104px;border-radius:50%;background:var(--acc);color:var(--milk);display:grid;place-items:center;text-align:center;font:600 11px/1.35 var(--ff-b);letter-spacing:.06em;text-transform:uppercase;box-shadow:0 18px 40px rgba(122,34,48,.35);animation:spinSlow 26s linear infinite}
+.hero__seal span{display:block;padding:16px}
+@keyframes sway{0%,100%{transform:rotate(-.6deg) translateY(0)}50%{transform:rotate(.6deg) translateY(-8px)}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+/* marquee */
+.marq{border-block:1px solid var(--line);padding:15px 0;overflow:hidden;background:var(--milk-2)}
+.marq__in{display:flex;gap:34px;width:max-content;animation:marq 38s linear infinite;font:500 clamp(20px,2.1vw,30px)/1 var(--ff-s);white-space:nowrap}
+.marq__in i{font-style:italic;color:var(--burgundy)}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* sections */
+.sec{padding:clamp(64px,8vw,118px) 0}
+.sec--dark{background:var(--graphite);color:var(--milk)}
+.sec__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,3.6vw,50px)}
+.sec__head h2{font:500 clamp(34px,4.6vw,64px)/1 var(--ff-s);letter-spacing:-.02em;max-width:15ch}
+.sec__head h2 em{font-style:italic;color:var(--acc)}
+.sec--dark .sec__head h2 em{color:#E2B6A4}
+.sec__head p{max-width:38ch;font-size:15px;line-height:1.7;color:rgba(38,39,43,.7)}
+.sec--dark .sec__head p{color:rgba(241,233,220,.68)}
+.sec--dark .eyebrow{color:#E2B6A4}
+/* catalog */
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.cat{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:none;font:600 13px/1 var(--ff-b);cursor:pointer;transition:all .25s}
+.cat:hover{border-color:var(--graphite)}
+.cat.is-on{background:var(--graphite);color:var(--milk);border-color:var(--graphite)}
+.cat span{opacity:.55;font-size:11px;margin-left:5px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 20px}
+.card{display:flex;flex-direction:column;position:relative;animation:cardIn .5s var(--ease) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card__art{position:relative;aspect-ratio:3/4;border-radius:6px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(160deg,var(--a),var(--b));cursor:pointer;border:0;padding:0;color:var(--g,#26272B);width:100%}
+.card__art::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.28),transparent 42%);opacity:.6;transition:transform .8s var(--ease);transform:translateX(-12%)}
+.card__art:hover::after{transform:translateX(12%)}
+.card__art svg{width:56%;height:auto;transition:transform .6s var(--ease)}
+.card__art:hover svg{transform:scale(1.05) translateY(-4px)}
+.card__art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card__badge{position:absolute;left:12px;top:12px;z-index:2;padding:6px 10px;border-radius:999px;background:var(--milk);font:700 10px/1 var(--ff-b);letter-spacing:.12em;text-transform:uppercase}
+.card__meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:12px}
+.card__meta h3{font:600 24px/1.15 var(--ff-s)}
+.card__price{font:700 13.5px/1.2 var(--ff-b);white-space:nowrap}
+.card__desc{margin-top:5px;font-size:12.5px;line-height:1.55;color:rgba(38,39,43,.66)}
+.card__del{position:absolute;right:10px;top:10px;z-index:3;width:32px;height:32px;border-radius:50%;border:0;background:rgba(241,233,220,.92);cursor:pointer;display:none;font-size:15px}
+.grid.is-admin .card__del{display:grid;place-items:center}
+.empty{grid-column:1/-1;padding:40px 20px;text-align:center;border:1px dashed var(--line);border-radius:8px;color:var(--coffee)}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}}
+/* bespoke process */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid rgba(241,233,220,.2);margin-top:10px}
+.step{padding:24px 20px 8px 0;border-right:1px solid rgba(241,233,220,.16);cursor:pointer;position:relative;background:none;border-top:0;border-bottom:0;border-left:0;text-align:left;color:inherit}
+.step:last-child{border-right:0}
+.step::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:#E2B6A4;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.step.is-on::before{transform:scaleX(1)}
+.step__n{font:600 44px/1 var(--ff-s);color:rgba(241,233,220,.34);transition:color .3s}
+.step.is-on .step__n{color:#E2B6A4}
+.step h3{font:600 23px/1.15 var(--ff-s);margin-top:14px}
+.step p{font-size:13px;line-height:1.65;color:rgba(241,233,220,.66);margin-top:9px;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s var(--ease),opacity .4s,margin .4s}
+.step.is-on p{max-height:160px;opacity:1;margin-top:10px}
+@media(max-width:900px){.steps{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid rgba(241,233,220,.16);padding:18px 0}.step.is-on p{max-height:220px}}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.gal figure{position:relative;margin:0;border-radius:6px;overflow:hidden;cursor:zoom-in;min-height:200px;background:var(--milk-2)}
+.gal figure:nth-child(1){grid-column:span 7;aspect-ratio:16/10}
+.gal figure:nth-child(2){grid-column:span 5;aspect-ratio:4/3.4}
+.gal figure:nth-child(3){grid-column:span 4;aspect-ratio:1}
+.gal figure:nth-child(4){grid-column:span 4;aspect-ratio:1}
+.gal figure:nth-child(5){grid-column:span 4;aspect-ratio:1}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.gal figure:hover img{transform:scale(1.045)}
+.gal figcaption{position:absolute;left:14px;bottom:14px;background:rgba(241,233,220,.92);padding:7px 12px;border-radius:2px;font:600 12px/1.3 var(--ff-b)}
+.swatch{width:100%;height:100%;display:grid;place-items:center;position:relative;overflow:hidden;font:600 12px/1.3 var(--ff-b);letter-spacing:.08em;text-transform:uppercase;color:rgba(38,39,43,.6)}
+.swatch::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.22) 0 2px,transparent 2px 6px),repeating-linear-gradient(-45deg,rgba(0,0,0,.06) 0 1px,transparent 1px 5px)}
+.swatch span{position:relative;z-index:1;background:rgba(241,233,220,.82);padding:6px 11px;border-radius:2px}
+@media(max-width:760px){.gal figure:nth-child(n){grid-column:span 6;aspect-ratio:1}.gal figure:nth-child(1){grid-column:span 12;aspect-ratio:16/10}}
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.book__fig{position:relative}
+.book__fig img{width:100%;aspect-ratio:4/4.8;object-fit:cover;border-radius:6px 200px 6px 6px;background:var(--milk-2)}
+.book__fig blockquote{margin-top:22px;font:500 23px/1.35 var(--ff-s);font-style:italic;color:rgba(38,39,43,.8)}
+.book__fig cite{display:block;margin-top:8px;font:600 11px/1 var(--ff-b);letter-spacing:.18em;text-transform:uppercase;color:var(--coffee);font-style:normal}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:rgba(255,255,255,.45);border:1px solid var(--line);padding:clamp(18px,2.6vw,34px);border-radius:8px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field--full{grid-column:1/-1}
+.field label{font:700 11px/1 var(--ff-b);letter-spacing:.14em;text-transform:uppercase;color:var(--coffee)}
+.field input,.field select,.field textarea{width:100%;min-height:48px;padding:11px 14px;border-radius:6px;border:1px solid var(--line);background:var(--milk);font:500 14.5px/1.4 var(--ff-b);transition:border-color .2s,box-shadow .2s}
+.field textarea{min-height:92px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
+.field .err{font:600 11.5px/1.3 var(--ff-b);color:#B3261E;display:none}
+.field.is-bad input,.field.is-bad select{border-color:#B3261E}
+.field.is-bad .err{display:block}
+.form__note{grid-column:1/-1;font:500 12px/1.55 var(--ff-b);color:var(--coffee)}
+.form .btn{grid-column:1/-1;justify-self:start;min-width:240px}
+@media(max-width:900px){.hero__grid{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:clamp(40px,11.6vw,86px)}.hero__fig{width:min(100%,460px);margin:4px auto 0}.hero__seal{left:-6px;top:6%;width:86px;height:86px;font-size:9.5px}.hero__seal span{padding:13px}.hero__tag{right:0;bottom:6%;max-width:210px;padding:11px 14px}.hero__facts{gap:18px 28px}#atelierGrid{grid-template-columns:1fr!important}.gal{grid-template-columns:repeat(2,minmax(0,1fr))!important}.gal figure:nth-child(n){grid-column:auto!important;aspect-ratio:1;min-height:0}.gal figure:nth-child(1){grid-column:1/-1!important;aspect-ratio:16/10}.grid .btn{white-space:normal;padding:10px 14px;text-align:center;max-width:100%}.steps .btn{white-space:normal}}
+@media(max-width:860px){.book{grid-template-columns:1fr}.form{grid-template-columns:1fr}}
+/* footer */
+.ft{background:var(--graphite);color:rgba(241,233,220,.68);padding:52px 0 30px}
+.ft__in{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.ft .brand b{color:var(--milk)}.ft .brand small{color:#C7A28E}
+.ft__cols{display:flex;gap:clamp(26px,5vw,70px);flex-wrap:wrap}
+.ft__cols div{display:flex;flex-direction:column;gap:7px;font-size:13.5px}
+.ft__cols b{font:700 10.5px/1 var(--ff-b);letter-spacing:.18em;text-transform:uppercase;color:#C7A28E}
+.ft__cols a{text-decoration:none}.ft__cols a:hover{color:var(--milk)}
+.ft__bot{margin-top:34px;padding-top:18px;border-top:1px solid rgba(241,233,220,.16);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12px}
+/* floating wa */
+.fab{position:fixed;right:18px;bottom:18px;z-index:50;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#06341a;box-shadow:0 14px 34px rgba(37,211,102,.4);transition:transform .3s var(--ease)}
+.fab:hover{transform:scale(1.07)}.fab svg{width:28px;height:28px}
+/* modals / drawer / lightbox */
+.ov{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(18,17,18,.72);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .25s}
+.ov.is-on{opacity:1;pointer-events:auto}
+.ov[hidden]{display:none}
+.box{position:relative;width:min(720px,100%);max-height:calc(100vh - 36px);overflow:auto;background:var(--milk);border-radius:8px;padding:clamp(20px,3vw,36px);transform:translateY(14px);transition:transform .35s var(--ease)}
+.ov.is-on .box{transform:none}
+.box--wide{width:min(1020px,100%);padding:12px;background:var(--milk)}
+.x{position:absolute;right:14px;top:14px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--milk);cursor:pointer;font-size:18px;line-height:1}
+.lightbox{display:flex;flex-direction:column;gap:10px}
+.lightbox__stage{min-height:min(64vh,620px);max-height:70vh;border-radius:4px;overflow:hidden;display:grid;place-items:center;background:var(--milk-2);position:relative}
+.lightbox__stage img{max-height:70vh;width:auto;max-width:100%;object-fit:contain}
+.lightbox__cap{display:flex;justify-content:space-between;gap:16px;padding:4px 6px 6px;font:600 13px/1.4 var(--ff-b)}
+.lightbox__cap a{color:var(--burgundy)}
+/* product quick view */
+.pv{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+.pv__art{aspect-ratio:3/3.6;border-radius:6px;display:grid;place-items:center;background:linear-gradient(160deg,var(--a),var(--b));color:var(--g,#26272B)}
+.pv__art svg{width:56%}
+.pv h3{font:500 42px/1.05 var(--ff-s);margin-top:8px}
+.pv__price{font:700 18px/1 var(--ff-b);margin-top:10px;color:var(--burgundy)}
+.pv p{font-size:14.5px;line-height:1.7;color:rgba(38,39,43,.74);margin-top:12px}
+.pv .btn{margin-top:20px}
+@media(max-width:640px){.pv{grid-template-columns:1fr}.pv h3{font-size:32px}}
+/* demo admin drawer */
+.drawer{position:fixed;inset:0 0 0 auto;width:min(520px,100%);z-index:90;background:var(--milk);border-left:1px solid var(--line);box-shadow:-20px 0 60px rgba(38,39,43,.25);transform:translateX(102%);transition:transform .4s var(--ease);display:flex;flex-direction:column;visibility:hidden}
+.drawer.is-on{transform:none;visibility:visible}
+.drawer__hd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);background:var(--graphite);color:var(--milk)}
+.drawer__hd b{font:600 21px/1.1 var(--ff-s)}.drawer__hd span{display:block;font:600 10.5px/1.4 var(--ff-b);letter-spacing:.08em;color:#D6B6A5;margin-top:3px}
+.drawer__hd .x{position:static;background:transparent;color:var(--milk);border-color:rgba(241,233,220,.35)}
+.drawer__bd{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:16px}
+.demo-note{font:600 12px/1.6 var(--ff-b);padding:11px 13px;border-radius:6px;background:#EFE0D2;border:1px solid #D9BFA6;color:#5A3A2C}
+.adm-form{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.adm-form .field label{color:var(--coffee)}
+.adm-row{display:flex;flex-wrap:wrap;gap:8px}
+.btn--sm{min-height:42px;padding:0 16px;font-size:12.5px}
+.file{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px dashed rgba(38,39,43,.34);border-radius:6px;cursor:pointer;font:600 12.5px var(--ff-b);text-align:center;padding:8px 12px;background:rgba(255,255,255,.35)}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.adm-list{display:flex;flex-direction:column;gap:8px}
+.adm-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.4)}
+.adm-item img,.adm-item i{width:42px;height:50px;object-fit:cover;border-radius:4px;background:linear-gradient(160deg,var(--milk-2),#c8b39a);flex:none}
+.adm-item div{flex:1;min-width:0;display:flex;flex-direction:column}
+.adm-item b{font:600 15px/1.2 var(--ff-s);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm-item span{font:600 11px/1.4 var(--ff-b);color:var(--coffee)}
+.adm-item button{flex:none;border:1px solid var(--line);background:none;border-radius:999px;padding:6px 10px;font:600 11px var(--ff-b);cursor:pointer}
+.adm-item button:hover{background:var(--graphite);color:var(--milk)}
+.cats-admin{display:flex;flex-wrap:wrap;gap:6px}
+.cats-admin span{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--milk-2);font:600 11.5px var(--ff-b)}
+.cats-admin button{border:0;background:none;cursor:pointer;font-weight:700;padding:0 2px}
+.drawer__ft{padding:12px 18px;border-top:1px solid var(--line);font:500 11.5px/1.5 var(--ff-b);color:var(--coffee)}
+@media(max-width:520px){.adm-form{grid-template-columns:1fr}}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+@media(max-width:480px){.brand small{display:none}.brand b{font-size:22px}.hd__in{gap:12px}.grid{gap:20px 12px}.card__meta{flex-direction:column;align-items:flex-start;gap:3px}.card__price{white-space:normal}.card__meta h3{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+@media(max-width:640px){.svc__a{padding:12px 0!important;min-height:40px;display:inline-flex;align-items:center}.ft a,footer a{padding-top:6px;padding-bottom:6px}}
+/* long brand names */
+[data-vx-brand]{overflow-wrap:anywhere}
+.brand{min-width:0;flex:0 1 auto}
+.brand>span:last-child{min-width:0;overflow:hidden}
+.brand b{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ft .brand b,.ft .brand small{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:980px){.brand{max-width:calc(100vw - 112px)}}
+/*s10*/
+.hero__img{height:auto}
+
+/*s10-logo*/ .brand__mk:has(img),.logo__mk:has(img){width:auto!important;max-width:136px;min-width:40px;border-radius:0!important;background:transparent!important;border-color:transparent!important;overflow:visible!important;clip-path:none!important;box-shadow:none!important}
+.brand__mk img,.logo__mk img{width:auto!important;height:100%;max-width:136px;max-height:44px;object-fit:contain!important;object-position:left center;display:block}
+</style>
+<style>html{scroll-padding-top:84px}:focus-visible{outline-offset:4px} @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}</style></head>
+<body>
+<a class="skip" href="#catalog">К коллекциям</a>
+<div class="strip">Индивидуальный пошив в Алматы · <b>примерка и консультация — бесплатно</b></div>
+<header class="hd" id="hd">
+  <div class="wrap hd__in">
+    <a class="brand" href="#top" aria-label="МЕРА — на главную">
+      <span class="brand__mk" data-vx-monogram>М</span>
+      <span><b data-vx-brand>МЕРА</b><small data-vx-tagline>ателье индивидуального пошива</small></span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#catalog">Коллекции</a><a href="#atelier">Ателье</a><a href="#steps">Как шьём</a><a href="#gallery">Галерея</a><a href="#booking">Запись</a>
+    </nav>
+    <a class="hd__cta" href="https://wa.me/77471551501?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D0%BA%D1%83%20%D0%B2%20%D0%9C%D0%95%D0%A0%D0%90" data-vx-wa target="_blank" rel="noopener">Записаться на примерку</a>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+<div class="mnav" id="mnav" aria-hidden="true">
+  <a href="#catalog">Коллекции</a><a href="#atelier">Ателье</a><a href="#steps">Как шьём</a><a href="#gallery">Галерея</a><a href="#booking">Запись на примерку</a>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <div class="hero__ey rv"><span class="eyebrow">Ателье <span data-vx-brand>МЕРА</span> · Алматы</span></div>
+        <h1 class="rv">Ателье <em>по вашей мерке</em></h1><script>if(new URLSearchParams(location.search).get('lang')==='kz'){document.querySelector('h1').innerHTML='Өлшеміңізге сай <em>киім тігеміз</em>';document.addEventListener('DOMContentLoaded',()=>document.querySelector('[data-vx-desc]').textContent='Костюм, көйлек және сырт киім тігеміз. Өлшем алып, матаны бірге таңдаймыз.')}</script>
+        <p class="hero__lead rv" data-vx-desc>Костюмы, платья и верхняя одежда, которые сидят безупречно. Снимаем мерки, подбираем ткань и шьём вручную — от эскиза до последней примерки.</p>
+        <div class="hero__cta rv">
+          <a class="btn btn--dark" href="#booking">Записаться на примерку</a>
+          <a class="btn btn--ghost" href="#catalog">Смотреть коллекции</a>
+        </div>
+        <div class="hero__facts rv">
+          <div><b>14 дней</b><span>средний срок пошива</span></div>
+          <div><b>4 примерки</b><span>до идеальной посадки</span></div>
+          <div><b>60+ тканей</b><span>из Италии и Кореи</span></div>
+        </div>
+      </div>
+      <figure class="hero__fig rv">
+        <div class="hero__seal" aria-hidden="true"><span>ручная работа · premium ·</span></div>
+        <img class="hero__img" src="img/hero.webp" width="1000" height="1175" alt="Портной ателье снимает мерки с клиента" fetchpriority="high" data-vx-hero>
+        <div class="hero__tag"><b data-vx-brand>МЕРА</b>Каждое изделие шьётся под одного человека — вас.</div>
+      </figure>
+    </div>
+  </section>
+
+  <div class="marq" aria-hidden="true"><div class="marq__in" id="marq"><span>Индивидуальный крой</span><i>·</i><span>Натуральные ткани</span><i>·</i><span>Ручная сборка</span><i>·</i><span>Бесплатные примерки</span><i>·</i><span>Премиальное ателье</span><i>·</i></div></div>
+
+  <section class="sec" id="catalog">
+    <div class="wrap">
+      <div class="sec__head rv">
+        <div><div class="eyebrow">Коллекции</div><h2 style="margin-top:12px">Вещи, которые <em>хочется носить</em>.</h2></div>
+        <p>Готовые модели из коллекции — или ваша идея по индивидуальному эскизу. Любую вещь адаптируем под фигуру и пожелания.</p>
+      </div>
+      <div class="cats" id="cats" role="tablist" aria-label="Категории коллекций"></div>
+      <div class="grid" id="grid" aria-live="polite"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:30px">
+        <button class="btn btn--ghost btn--sm" id="admOpen" type="button">Демо-админка ателье</button>
+        <span style="font:500 12px/1.5 var(--ff-b);color:var(--coffee);align-self:center">Добавьте своё изделие, фото и цену — карточка появится в каталоге.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--dark" id="atelier">
+    <div class="wrap">
+      <div class="sec__head rv">
+        <div><div class="eyebrow">Ателье</div><h2 style="margin-top:12px">Не масс-маркет. <em>Ваша вещь.</em></h2></div>
+        <p>Мы не шьём «на потоке». В работе одновременно не больше пяти заказов, поэтому каждая строчка выверена вручную.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center" id="atelierGrid">
+        <figure style="margin:0;position:relative" class="rv">
+          <img src="img/atelier.webp" width="1000" height="1250" loading="lazy" alt="Портной за работой в ателье" style="width:100%;aspect-ratio:4/4.6;object-fit:cover;border-radius:6px 100px 6px 6px;background:#33343a">
+        </figure>
+        <div class="rv">
+          <p class="serif" style="font-size:clamp(24px,2.6vw,36px);line-height:1.3;font-style:italic;color:#F1E9DC">«Хорошая одежда начинается с честной мерки и заканчивается вашей улыбкой у зеркала».</p>
+          <p style="margin-top:18px;font-size:15px;line-height:1.75;color:rgba(241,233,220,.72)">Конструктор строит лекала с нуля под вашу фигуру, а не «подгоняет» типовой размер. Ткани привозим из Италии и Кореи: шерсть, лён, хлопок, шёлк и костюмные смеси.</p>
+          <ul style="list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px">
+            <li style="display:flex;gap:12px;align-items:flex-start"><b class="serif" style="color:#E2B6A4;font-size:20px;line-height:1.2">01</b><span style="font-size:14px;line-height:1.6;color:rgba(241,233,220,.8)">Персональный лекальный чертёж — храним и используем для следующих заказов.</span></li>
+            <li style="display:flex;gap:12px;align-items:flex-start"><b class="serif" style="color:#E2B6A4;font-size:20px;line-height:1.2">02</b><span style="font-size:14px;line-height:1.6;color:rgba(241,233,220,.8)">Ручная обработка швов, дублирование борта, потайные подгибы.</span></li>
+            <li style="display:flex;gap:12px;align-items:flex-start"><b class="serif" style="color:#E2B6A4;font-size:20px;line-height:1.2">03</b><span style="font-size:14px;line-height:1.6;color:rgba(241,233,220,.8)">Бесплатная подгонка посадки в течение 30 дней после получения заказа.</span></li>
+          </ul>
+          <button class="btn btn--acc" type="button" id="admOpen2" style="margin-top:26px">Открыть демо-админку</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="steps" style="background:var(--graphite);color:var(--milk);padding-top:0">
+    <div class="wrap">
+      <div class="sec__head rv" style="padding-top:clamp(64px,8vw,110px)">
+        <div><div class="eyebrow">Как шьём</div><h2 style="margin-top:12px">Пять шагов <em>до вашей вещи</em>.</h2></div>
+        <p>Нажмите на этап, чтобы узнать подробности. Каждый шаг обсуждаем с вами лично.</p>
+      </div>
+      <div class="steps rv" id="stepsBox">
+        <button class="step is-on" type="button" data-s="0"><div class="step__n">01</div><h3>Мерки и идея</h3><p>Встречаемся в ателье или онлайн: снимаем мерки, обсуждаем повод, силуэт и бюджет. Записываем в карту клиента.</p></button>
+        <button class="step" type="button" data-s="1"><div class="step__n">02</div><h3>Эскиз и ткань</h3><p>Рисуем эскиз будущей вещи и подбираем ткань из коллекции — вы видите и чувствуете материал до раскроя.</p></button>
+        <button class="step" type="button" data-s="2"><div class="step__n">03</div><h3>Раскрой и сборка</h3><p>Строим индивидуальные лекала, раскраиваем и собираем изделие вручную. Срок зависит от сложности модели.</p></button>
+        <button class="step" type="button" data-s="3"><div class="step__n">04</div><h3>Примерки</h3><p>Одна–две примерки на промежуточном этапе: уточняем посадку в плечах, талии и длину. Всё исправляем сразу.</p></button>
+        <button class="step" type="button" data-s="4"><div class="step__n">05</div><h3>Финальная примерка</h3><p>Вы получаете готовую вещь. В течение 30 дней бесплатно подгоняем посадку, если она изменилась.</p></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="gallery">
+    <div class="wrap">
+      <div class="sec__head rv">
+        <div><div class="eyebrow">Галерея</div><h2>Ткань, силуэт, <em>детали</em>.</h2></div>
+        <p>Нажмите на кадр, чтобы рассмотреть подробнее. Часть снимков — примеры коллекций.</p>
+      </div>
+      <div class="gal rv" id="gal">
+        <figure data-cap="Примерка изделия в ателье: посадка и детали"><img src="img/client.webp" loading="lazy" alt="Примерка изделия в ателье"><figcaption>Примерка</figcaption></figure>
+        <figure data-cap="Раскрой ткани и подготовка деталей кроя"><img src="img/fabric.webp" loading="lazy" alt="Раскрой ткани в ателье"><figcaption>Раскрой и процесс</figcaption></figure>
+        <figure data-cap="Шерсть Super 130s — костюмная ткань для моделей «Милан» и «Астана»"><div class="swatch" style="background:linear-gradient(140deg,#3a3d47,#1e2026);color:#eee"><span>Шерсть Super 130s</span></div></figure>
+        <figure data-cap="Корейский лён с фактурой — для летних костюмов и рубашек"><div class="swatch" style="background:linear-gradient(140deg,#d8c6ae,#b29a7c)"><span>Корейский лён</span></div></figure>
+        <figure data-cap="Плотный шёлк цвета бургунди — для вечерних платьев"><div class="swatch" style="background:linear-gradient(140deg,#8c3040,#5a1622);color:#fff"><span>Шёлк бургунди</span></div></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="booking" style="padding-top:0">
+    <div class="wrap book">
+      <div class="book__fig rv">
+        <img src="img/fabric.webp" loading="lazy" alt="Раскрой ткани в ателье">
+        <blockquote>«Платье должно быть продолжением вас, а не наоборот».</blockquote>
+        <cite>Правило ателье <span data-vx-brand>МЕРА</span></cite>
+      </div>
+      <div class="rv">
+        <div class="eyebrow">Запись</div>
+        <h2 class="serif" style="font-size:clamp(34px,4vw,54px);line-height:1.02;margin:10px 0 8px">Запишитесь на <em style="color:var(--acc)">примерку</em>.</h2>
+        <p style="font-size:14.5px;line-height:1.7;color:rgba(38,39,43,.72);margin-bottom:20px">Оставьте заявку — откроется WhatsApp с готовым сообщением. Или напишите нам сами: ответим в течение рабочего дня.</p>
+        <form class="form" id="bookForm" novalidate>
+          <div class="field"><label for="bName">Ваше имя</label><input id="bName" name="name" autocomplete="name" placeholder="Как к вам обращаться"><span class="err">Введите имя (минимум 2 буквы)</span></div>
+          <div class="field"><label for="bPhone">Телефон</label><input id="bPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 700 000 00 00"><span class="err">Введите номер телефона</span></div>
+          <div class="field"><label for="bSvc">Услуга</label><select id="bSvc" name="service"><option>Консультация и мерки</option><option>Индивидуальный пошив</option><option>Костюм</option><option>Платье</option><option>Верхняя одежда</option><option>Изменение готовой вещи</option></select></div>
+          <div class="field"><label for="bDate">Удобная дата</label><input id="bDate" name="date" type="date"><span class="err">Выберите дату не раньше сегодняшней</span></div>
+          <div class="field field--full"><label for="bNote">Комментарий</label><textarea id="bNote" name="note" placeholder="Повод, пожелания к фасону, удобное время"></textarea></div>
+          <p class="form__note">Демо-форма: данные не отправляются на сервер. После проверки откроется WhatsApp с текстом заявки — его можно изменить перед отправкой.</p>
+          <button class="btn btn--acc" type="submit">Записаться в WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <a class="brand" href="#top"><span class="brand__mk" data-vx-monogram>М</span><span><b data-vx-brand>МЕРА</b><small>ателье индивидуального пошива</small></span></a>
+      <div class="ft__cols">
+        <div><b>Ателье</b><a href="#atelier">О нас</a><a href="#steps">Как шьём</a><a href="#booking">Запись</a></div>
+        <div><b>Контакты</b><a href="https://wa.me/77471551501" data-vx-wa target="_blank" rel="noopener">WhatsApp</a><a href="tel:+77471551501" data-vx-phone>+7 747 155 15 01</a><span>Алматы, демо-адрес ателье</span></div>
+        <div><b>Демо</b><a href="../index.html#works">Все работы VELTRIX</a><a href="../admin-demo/index.html">Админ-панель (демо)</a></div>
+      </div>
+    </div>
+    <div class="ft__bot"><span>© 2026 <span data-vx-brand>МЕРА</span>. Демо-проект VELTRIX STUDIO: сайт создан для показа дизайна и возможностей.</span><span>Цены и сроки — примеры демо-каталога.</span></div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/77471551501?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%9C%D0%95%D0%A0%D0%90" data-vx-wa target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.5-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.3.3c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.2 1.2Z"/></svg></a>
+
+<!-- product quick view -->
+<div class="ov" id="pv" hidden role="dialog" aria-modal="true" aria-label="Карточка изделия">
+  <div class="box" id="pvBox"></div>
+</div>
+<!-- lightbox -->
+<div class="ov" id="lb" hidden role="dialog" aria-modal="true" aria-label="Галерея">
+  <div class="box box--wide" style="max-width:1040px">
+    <button class="x" type="button" data-close aria-label="Закрыть">✕</button>
+    <div class="lightbox"><div class="lightbox__stage" id="lbStage"></div><div class="lightbox__cap"><span id="lbCap"></span><span style="color:var(--coffee)">Нажмите Esc, чтобы закрыть</span></div></div>
+  </div>
+</div>
+<!-- booking success modal -->
+<div class="ov" id="okm" hidden role="dialog" aria-modal="true" aria-label="Заявка сформирована">
+  <div class="box" style="max-width:480px">
+    <button class="x" type="button" data-close aria-label="Закрыть">✕</button>
+    <div class="eyebrow">Почти готово</div>
+    <h3 class="serif" style="font-size:34px;line-height:1.05;margin-top:8px">Заявка сформирована.</h3>
+    <p style="font-size:14px;line-height:1.7;color:rgba(38,39,43,.74);margin-top:10px">Мы открыли WhatsApp с текстом заявки. Если окно не открылось — нажмите кнопку ниже.</p>
+    <p id="okText" style="white-space:pre-wrap;font:500 12.5px/1.65 var(--ff-b);background:var(--milk-2);padding:12px 14px;border-radius:6px;margin-top:14px"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><a class="btn btn--acc btn--sm" id="okWa" target="_blank" rel="noopener">Открыть WhatsApp</a><button class="btn btn--ghost btn--sm" type="button" data-close>Закрыть</button></div>
+  </div>
+</div>
+
+<!-- demo admin drawer -->
+<aside class="drawer" id="drawer" aria-label="Демо-админка ателье" aria-hidden="true">
+  <div class="drawer__hd"><div><b>Демо-админка «<span data-vx-brand>МЕРА</span>»</b><span>Добавляйте работы и управляйте каталогом</span></div><button class="x" type="button" id="admClose" aria-label="Закрыть админку">✕</button></div>
+  <div class="drawer__bd">
+    <p class="demo-note">Это локальная демонстрация: изменения хранятся только в вашем браузере (localStorage) и не попадают на сервер. Для настоящего сайта понадобится защищённая админка с авторизацией и базой данных — например, Supabase Auth + Database + Storage.</p>
+    <form class="adm-form" id="admForm" novalidate>
+      <div class="field" style="grid-column:1/-1"><label for="aTitle">Название работы</label><input id="aTitle" maxlength="40" placeholder="Например, Платье «Аврора»"></div>
+      <div class="field"><label for="aCat">Категория</label><select id="aCat"></select></div>
+      <div class="field"><label for="aPrice">Цена, ₸</label><input id="aPrice" type="number" min="0" step="500" placeholder="45000"></div>
+      <div class="field" style="grid-column:1/-1"><label for="aDesc">Описание</label><textarea id="aDesc" maxlength="140" placeholder="Ткань, крой, особенности" style="min-height:70px"></textarea></div>
+      <div class="field" style="grid-column:1/-1"><label for="aFile">Фото работы</label><label class="file" for="aFile"><span id="aFileName">Выбрать фото (JPG/PNG/WebP)</span><input id="aFile" type="file" accept="image/*"></label></div>
+      <div class="adm-row" style="grid-column:1/-1"><button class="btn btn--acc btn--sm" type="submit">Добавить в каталог</button><button class="btn btn--ghost btn--sm" type="button" id="aEdit">Сохранить изменения</button></div>
+    </form>
+    <div class="field"><label>Новая категория</label><div class="adm-row"><input id="aNewCat" maxlength="22" placeholder="Например, Трикотаж" style="flex:1;min-width:0;min-height:44px;padding:10px 12px;border-radius:6px;border:1px solid var(--line);background:var(--milk)"><button class="btn btn--dark btn--sm" type="button" id="aAddCat">Создать</button></div></div>
+    <div><div class="field"><label>Категории</label></div><div class="cats-admin" id="aCats"></div></div>
+    <div><div class="field"><label>Работы в каталоге</label></div><div class="adm-list" id="aList"></div></div>
+    <div class="adm-row"><button class="btn btn--ghost btn--sm" type="button" id="aReset">Сбросить демо-данные</button></div>
+  </div>
+  <div class="drawer__ft">Изменения сразу видны в каталоге. Обновите страницу — демо-данные сохранятся в этом браузере.</div>
+</aside>
+
+<script>
+(function(){
+'use strict';
+var WA='https://wa.me/77471551501?text=';
+var $=function(s,r){return (r||document).querySelector(s);},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+var KEY='mera_demo_catalog_v1';
+var ART={
+ suit:'<svg viewBox="0 0 120 170" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M40 26l-18 8L12 66l14 6 6-20v98h56V52l6 20 14-6-10-32-18-8-11 14H51L40 26Z"/><path d="M60 40v110M48 26l12 20 12-20M52 74h16M52 96h16M52 118h16"/></svg>',
+ dress:'<svg viewBox="0 0 120 170" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M42 22l-8 24 10 10-18 88c18 10 50 10 68 0L76 56l10-10-8-24c-10-6-26-6-36 0Z"/><path d="M42 22c4 10 12 14 18 14s14-4 18-14M46 58c8 6 20 6 28 0M52 84l8 34 8-34"/></svg>',
+ coat:'<svg viewBox="0 0 120 170" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M42 24L20 34 10 94l16 6 8-38v86h52V62l8 38 16-6L100 34 78 24 60 40 42 24Z"/><path d="M42 24l18 24 18-24M60 48v98M46 66h8M66 66h8M46 88h8M66 88h8"/></svg>',
+ shirt:'<svg viewBox="0 0 120 170" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M44 24L18 38l8 28 12-8v86h44V58l12 8 8-28-26-14-17 12-17-12Z"/><path d="M44 24l17 16 17-16M60 40v104M53 60h14M53 76h14M53 92h14M53 108h14"/></svg>'
+};
+var TONES=[['#E9DDCA','#D2BFA6','#3B2F26'],['#C9CED4','#E6E9EC','#2F343B'],['#8E3442','#5A1824','#F6E9DD'],['#D9C7B3','#B99C82','#3A2A20'],['#3A3D45','#22242A','#EDE6DA'],['#E5D8E0','#C9B4C2','#3B2C3A']];
+var DEFAULT_CATS=['Костюмы','Платья','Верхняя одежда','Рубашки'];
+var DEFAULT_ITEMS=[
+ {id:'m1',title:'Костюм «Милан»',cat:'Костюмы',price:68000,desc:'Костюмная шерсть Super 130s, полуприлегающий силуэт, ручная обработка борта.',art:'suit',tone:0},
+ {id:'m2',title:'Платье «Силуэт»',cat:'Платья',price:42000,desc:'Шёлк цвета бургунди, мягкая драпировка по косой, длина миди.',art:'dress',tone:2},
+ {id:'m3',title:'Пальто «Шерл»',cat:'Верхняя одежда',price:89000,desc:'Двубортное пальто из шерстяной ткани, тёплая флисовая подкладка.',art:'coat',tone:4},
+ {id:'m4',title:'Рубашка «Аглая»',cat:'Рубашки',price:19500,desc:'Хлопок сатин, скрытая застёжка, идеальная посадка по фигуре.',art:'shirt',tone:1},
+ {id:'m5',title:'Костюм «Астана»',cat:'Костюмы',price:74000,desc:'Лён с шёлком для деловых встреч и торжеств. Свободный крой.',art:'suit',tone:3},
+ {id:'m6',title:'Платье-миди «Линия»',cat:'Платья',price:36500,desc:'Плотный креп, чистые линии, потайная молния по спинке.',art:'dress',tone:0},
+ {id:'m7',title:'Тренч «Графит»',cat:'Верхняя одежда',price:76000,desc:'Классический тренч с поясом, съёмный жилет, водоотталкивающая пропитка.',art:'coat',tone:5},
+ {id:'m8',title:'Блуза «Тюль»',cat:'Рубашки',price:22000,desc:'Лёгкий шёлк, мягкие складки у ворота, свободный силуэт.',art:'shirt',tone:0}
+];
+function defState(){return {cats:DEFAULT_CATS.slice(),items:JSON.parse(JSON.stringify(DEFAULT_ITEMS))};}
+var state=defState(),activeCat='Все',editingId=null,upPhoto=null;
+try{var saved=JSON.parse(localStorage.getItem(KEY));if(saved&&Array.isArray(saved.items)&&Array.isArray(saved.cats))state=saved;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function money(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₸';}
+function find(id){for(var i=0;i<state.items.length;i++)if(state.items[i].id===id)return state.items[i];return null;}
+
+/* render catalog */
+function renderCats(){
+  var cats=['Все'].concat(state.cats);
+  $('#cats').innerHTML=cats.map(function(c){var n=c==='Все'?state.items.length:state.items.filter(function(i){return i.cat===c;}).length;return '<button class="cat'+(c===activeCat?' is-on':'')+'" type="button" role="tab" aria-selected="'+(c===activeCat)+'" data-cat="'+esc(c)+'">'+esc(c)+'<span>'+n+'</span></button>';}).join('');
+  if(activeCat!=='Все'&&state.cats.indexOf(activeCat)<0)activeCat='Все';
+  var sel=$('#aCat');if(sel){sel.innerHTML=state.cats.map(function(c){return '<option>'+esc(c)+'</option>';}).join('');}
+  $('#aCats').innerHTML=state.cats.map(function(c){return '<span>'+esc(c)+'<button type="button" data-delcat="'+esc(c)+'" aria-label="Удалить категорию '+esc(c)+'">✕</button></span>';}).join('');
+}
+function artHTML(it){
+  if(it.photo)return '<img src="'+it.photo+'" alt="'+esc(it.title)+'">';
+  var t=TONES[it.tone%TONES.length];
+  return '<span style="position:absolute;inset:0;background:linear-gradient(160deg,'+t[0]+','+t[1]+');--g:'+t[2]+'"></span><span style="position:relative;z-index:1;color:'+t[2]+';display:grid;place-items:center;width:56%;height:70%">'+ART[it.art||'dress']+'</span>';
+}
+function renderGrid(){
+  var list=activeCat==='Все'?state.items:state.items.filter(function(i){return i.cat===activeCat;});
+  var g=$('#grid');g.classList.toggle('is-admin',drawerOpen);
+  if(!list.length){g.innerHTML='<div class="empty">В этой категории пока нет работ. Добавьте первую в демо-админке.</div>';return;}
+  g.innerHTML=list.map(function(it,i){
+    var t=TONES[it.tone%TONES.length];
+    return '<article class="card" style="animation-delay:'+Math.min(i*40,240)+'ms">'+
+      '<button class="card__art" type="button" data-view="'+it.id+'" aria-label="Открыть '+esc(it.title)+'">'+artHTML(it)+(it.photo?'':'')+'<span class="card__badge">по мерке</span></button>'+
+      '<button class="card__del" type="button" data-del="'+it.id+'" aria-label="Удалить '+esc(it.title)+'">✕</button>'+
+      '<div class="card__meta"><h3>'+esc(it.title)+'</h3><span class="card__price">'+money(it.price)+'</span></div>'+
+      '<p class="card__desc">'+esc(it.desc||'')+'</p></article>';
+  }).join('');
+}
+function renderAdminList(){
+  $('#aList').innerHTML=state.items.map(function(it){return '<div class="adm-item">'+(it.photo?'<img src="'+it.photo+'" alt="">':'<i></i>')+'<div><b>'+esc(it.title)+'</b><span>'+esc(it.cat)+' · '+money(it.price)+'</span></div><button type="button" data-edit="'+it.id+'">Изменить</button><button type="button" data-del="'+it.id+'">Удалить</button></div>';}).join('');
+  var sel=$('#aCat');if(sel&&state.cats.length)sel.value=state.cats.indexOf(editCat)>-1?editCat:state.cats[0];
+}
+var editCat='Костюмы';
+function renderAll(){renderCats();renderGrid();renderAdminList();}
+function catChange(){activeCat='Все';renderAll();}
+$('#cats').addEventListener('click',function(e){var b=e.target.closest('[data-cat]');if(!b)return;activeCat=b.getAttribute('data-cat');renderCats();renderGrid();});
+$('#grid').addEventListener('click',function(e){
+  var d=e.target.closest('[data-del]');if(d){if(confirm('Удалить работу из каталога?')){state.items=state.items.filter(function(x){return x.id!==d.getAttribute('data-del');});save();renderAll();}return;}
+  var v=e.target.closest('[data-view]');if(v)openPV(v.getAttribute('data-view'));
+});
+function openPV(id){
+  var it=find(id);if(!it)return;var t=TONES[it.tone%TONES.length];
+  var art=it.photo?'<img src="'+it.photo+'" alt="'+esc(it.title)+'" style="width:100%;height:100%;object-fit:cover">':ART[it.art||'dress'];
+  var bg=it.photo?'':'background:linear-gradient(160deg,'+t[0]+','+t[1]+');color:'+t[2];
+  $('#pvBox').innerHTML='<button class="x" type="button" data-close aria-label="Закрыть">✕</button><div class="pv"><div class="pv__art" style="'+bg+'">'+art+'</div><div><div class="eyebrow">'+esc(it.cat)+'</div><h3>'+esc(it.title)+'</h3><div class="pv__price">'+money(it.price)+'</div><p>'+esc(it.desc||'')+'</p><p style="font-size:12.5px;color:var(--coffee)">Срок пошива — от 10 до 21 дня в зависимости от модели и ткани.</p><button class="btn btn--acc" type="button" data-book="'+esc(it.title)+'">Записаться на примерку</button></div></div>';
+  openOv('#pv');
+}
+function openOv(sel){var el=$(sel);el.hidden=false;requestAnimationFrame(function(){el.classList.add('is-on');});}
+function closeOv(el){el.classList.remove('is-on');setTimeout(function(){el.hidden=true;},260);}
+$$('.ov').forEach(function(ov){
+  ov.addEventListener('click',function(e){if(e.target===ov||e.target.closest('[data-close]'))closeOv(ov);});
+});
+$('#pv').addEventListener('click',function(e){var b=e.target.closest('[data-book]');if(!b)return;var title=b.getAttribute('data-book');closeOv($('#pv'));var note=$('#bNote');if(note&&!note.value)note.value='Интересует: '+title;var svc=$('#bSvc');if(svc){var map={'Костюмы':'Костюм','Платья':'Платье','Верхняя одежда':'Верхняя одежда'};if(map[findByTitle(title)] )svc.value=map[findByTitle(title)];}document.getElementById('booking').scrollIntoView({behavior:'smooth'});setTimeout(function(){$('#bName').focus({preventScroll:true});},500);});
+function findByTitle(title){var it=null;state.items.forEach(function(x){if(x.title===title)it=x;});return it?it.cat:'';}
+
+/* lightbox */
+var gal=$('#gal');
+gal.addEventListener('click',function(e){
+  var fig=e.target.closest('figure');if(!fig)return;
+  var img=fig.querySelector('img'),sw=fig.querySelector('.swatch');
+  var st=$('#lbStage');st.innerHTML='';
+  if(img){var c=img.cloneNode();c.removeAttribute('loading');st.appendChild(c);}
+  else if(sw){var d=sw.cloneNode(true);d.style.width='100%';d.style.height='100%';d.style.minHeight='min(64vh,620px)';st.appendChild(d);}
+  $('#lbCap').textContent=fig.getAttribute('data-cap')||'';
+  openOv('#lb');
+});
+/* steps accordion */
+$('#stepsBox').addEventListener('click',function(e){var b=e.target.closest('.step');if(!b)return;$$('.step').forEach(function(s){s.classList.toggle('is-on',s===b);});});
+
+/* booking form */
+function pad(n){return n<10?'0'+n:''+n;}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+$('#bDate').min=todayStr();
+$('#bookForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var ok=true;var name=$('#bName').value.trim(),phone=$('#bPhone').value.trim(),date=$('#bDate').value,svc=$('#bSvc').value,note=$('#bNote').value.trim();
+  function mark(el,bad){el.closest('.field').classList.toggle('is-bad',bad);}
+  if(name.length<2){mark($('#bName'),true);ok=false;}else mark($('#bName'),false);
+  var digits=phone.replace(/\D/g,'');
+  if(digits.length<10){mark($('#bPhone'),true);ok=false;}else mark($('#bPhone'),false);
+  if(date&&date<todayStr()){mark($('#bDate'),true);ok=false;}else mark($('#bDate'),false);
+  if(!ok){var bad=$('.field.is-bad input');if(bad)bad.focus();return;}
+  var msg='Здравствуйте! Хочу записаться в ателье «'+(window.__vxBrandName||'МЕРА')+'».\n\n• Имя: '+name+'\n• Телефон: '+phone+'\n• Услуга: '+svc+'\n• Удобная дата: '+(date||'обсудим')+(note?'\n• Комментарий: '+note:'');
+  var url=WA+encodeURIComponent(msg);
+  $('#okText').textContent=msg;$('#okWa').href=url;openOv('#okm');
+  var w=window.open(url,'_blank','noopener');if(!w){/* popup blocked: modal link remains */}
+});
+$('#bookForm').addEventListener('input',function(e){var f=e.target.closest('.field');if(f)f.classList.remove('is-bad');});
+
+/* ===== demo admin ===== */
+var drawerOpen=false;
+function openDrawer(){var d=$('#drawer');drawerOpen=true;d.classList.add('is-on');d.setAttribute('aria-hidden','false');renderGrid();$('#admClose').focus({preventScroll:true});}
+function closeDrawer(){var d=$('#drawer');drawerOpen=false;d.classList.remove('is-on');d.setAttribute('aria-hidden','true');renderGrid();}
+$('#admOpen').addEventListener('click',openDrawer);$('#admOpen2').addEventListener('click',openDrawer);$('#admClose').addEventListener('click',closeDrawer);
+$('#aCat').addEventListener('change',function(){editCat=this.value;});
+$('#aFile').addEventListener('change',function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  if(f.size>1.5*1024*1024){alert('Файл больше 1,5 МБ — выберите фото поменьше.');this.value='';return;}
+  var rd=new FileReader();rd.onload=function(){upPhoto=rd.result;$('#aFileName').textContent=f.name+' ✓';};rd.readAsDataURL(f);
+});
+function fillForm(it){
+  editingId=it?it.id:null;$('#aTitle').value=it?it.title:'';$('#aPrice').value=it?it.price:'';$('#aDesc').value=it?it.desc:'';editCat=it?it.cat:(state.cats[0]||'Костюмы');if($('#aCat'))$('#aCat').value=editCat;upPhoto=it?it.photo||null:null;$('#aFileName').textContent=it&&it.photo?'Фото сохранено ✓':'Выбрать фото (JPG/PNG/WebP)';
+}
+$('#admForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var title=$('#aTitle').value.trim(),price=parseInt($('#aPrice').value,10),desc=$('#aDesc').value.trim(),cat=$('#aCat').value;
+  if(title.length<2){$('#aTitle').focus();$('#aTitle').style.borderColor='#B3261E';return;}$('#aTitle').style.borderColor='';
+  if(editingId){
+    var it=find(editingId);if(it){it.title=title;it.cat=cat;it.price=isNaN(price)?0:Math.max(0,price);it.desc=desc;if(upPhoto)it.photo=upPhoto;}
+    save();renderAll();fillForm(null);
+  }else{
+    var id='u'+Date.now();state.items.push({id:id,title:title,cat:cat,price:isNaN(price)?0:Math.max(0,price),desc:desc,photo:upPhoto||null,art:['suit','dress','coat','shirt'][state.items.length%4],tone:state.items.length%TONES.length});
+    save();renderAll();fillForm(null);
+  }
+  activeCat='Все';renderCats();renderGrid();
+});
+$('#aEdit').addEventListener('click',function(){if(!editingId){alert('Сначала выберите работу в списке кнопкой «Изменить».');return;}$('#admForm').requestSubmit();});
+$('#aAddCat').addEventListener('click',function(){
+  var v=$('#aNewCat').value.trim();if(v.length<2)return;
+  if(state.cats.indexOf(v)<0){state.cats.push(v);save();renderCats();$('#aCat').value=v;editCat=v;}
+  $('#aNewCat').value='';
+});
+$('#aCats').addEventListener('click',function(e){var b=e.target.closest('[data-delcat]');if(!b)return;var c=b.getAttribute('data-delcat');if(!confirm('Удалить категорию «'+c+'»? Работы из неё останутся, но без категории.'))return;state.cats=state.cats.filter(function(x){return x!==c;});state.items.forEach(function(it){if(it.cat===c)it.cat=state.cats[0]||'Без категории';});if(!state.cats.length)state.cats=['Без категории'];if(activeCat===c)activeCat='Все';save();renderAll();});
+$('#aList').addEventListener('click',function(e){
+  var ed=e.target.closest('[data-edit]');if(ed){var it=find(ed.getAttribute('data-edit'));if(it){fillForm(it);$('#drawer').querySelector('.drawer__bd').scrollTop=0;$('#aTitle').focus();}return;}
+  var dl=e.target.closest('[data-del]');if(dl&&confirm('Удалить работу?')){state.items=state.items.filter(function(x){return x.id!==dl.getAttribute('data-del');});save();renderAll();}
+});
+$('#aReset').addEventListener('click',function(){if(!confirm('Сбросить демо-каталог к исходным 8 работам?'))return;state=defState();try{localStorage.removeItem(KEY);}catch(e){}activeCat='Все';fillForm(null);renderAll();});
+$('#bName');/* keep */
+
+/* mobile nav */
+var burger=$('#burger'),mnav=$('#mnav');
+function mnavToggle(on){mnav.classList.toggle('is-on',on);mnav.setAttribute('aria-hidden',String(!on));burger.setAttribute('aria-expanded',String(on));document.body.style.overflow=on?'hidden':'';}
+burger.addEventListener('click',function(){mnavToggle(!mnav.classList.contains('is-on'));});
+mnav.addEventListener('click',function(e){if(e.target.tagName==='A')mnavToggle(false);});
+
+/* sticky header + reveal */
+var hd=$('#hd');
+window.addEventListener('scroll',function(){hd.classList.toggle('is-stuck',window.scrollY>10);},{passive:true});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.08,rootMargin:'0px 0px -6% 0px'});$$('.rv').forEach(function(el){io.observe(el);});}else{$$('.rv').forEach(function(el){el.classList.add('in');});}
+
+/* escape + focus trap-ish */
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape')return;
+  if(!$('#lb').hidden)closeOv($('#lb'));
+  else if(!$('#pv').hidden)closeOv($('#pv'));
+  else if(!$('#okm').hidden)closeOv($('#okm'));
+  else if(drawerOpen)closeDrawer();
+  else if(mnav.classList.contains('is-on'))mnavToggle(false);
+});
+
+/* marquee duplicate content */
+(function(){var m=$('#marq');if(m)m.innerHTML+=m.innerHTML;})();
+
+/* ===== personalization hook (used by VELTRIX portfolio preview) ===== */
+(function(){
+  var root=document.documentElement,q1=function(s){return document.querySelector(s);},orig=(function(){var bn=q1('[data-vx-brand]'),mn=q1('[data-vx-monogram]'),ds=q1('[data-vx-desc]'),ph=q1('[data-vx-phone]');var wa=[];Array.prototype.forEach.call(document.querySelectorAll('[data-vx-wa]'),function(a){wa.push(a.getAttribute('href'));});return {name:bn?bn.textContent.trim():'',mono:mn?mn.textContent.trim().slice(0,3):'',accent:(getComputedStyle(root).getPropertyValue('--acc')||'').trim(),desc:ds?ds.textContent.trim():'',phone:ph?ph.textContent.trim():'',logo:null,wa:wa};})();var curName=orig.name;function swapAttrs(from,to){if(!from||from===to)return;Array.prototype.forEach.call(document.querySelectorAll('[alt],[aria-label],[data-cap],[title]'),function(el){['alt','aria-label','data-cap','title'].forEach(function(a){var v=el.getAttribute(a);if(v&&v.indexOf(from)>=0)el.setAttribute(a,v.split(from).join(to));});});}
+  var WA_BASE='https://wa.me/77471551501';
+  function hexToRgb(h){h=h.replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');var n=parseInt(h,16);if(isNaN(n))return null;return [n>>16&255,n>>8&255,n&255];}
+  function apply(b){
+    if(!b){if(orig){apply(orig);if(orig.wa){var wl=document.querySelectorAll('[data-vx-wa]');for(var wi=0;wi<wl.length&&wi<orig.wa.length;wi++){if(orig.wa[wi])wl[wi].setAttribute('href',orig.wa[wi]);}}}return;}
+    if(!orig)orig={name:b.name||'',mono:b.monogram||'',accent:b.accent||'',desc:b.desc||'',phone:b.phone||'',logo:null};
+    var name=(b.name||orig.name||'МЕРА').trim().slice(0,40);if(name!==curName){swapAttrs(curName,name);curName=name;}window.__vxBrandName=name;
+    if(b.name){$$('[data-vx-brand]').forEach(function(el){el.textContent=name;});document.title=name+' — премиальное швейное ателье';}
+    var mono=(b.monogram||name.slice(0,1)||'М').trim().slice(0,3);
+    $$('[data-vx-monogram]').forEach(function(el){el.textContent=mono;el.classList.toggle('has-logo',!!b.logo);});
+    if(b.logo){$$('[data-vx-monogram]').forEach(function(el){el.textContent='';el.style.background='transparent';var im=document.createElement('img');im.src=b.logo;im.alt=name;el.appendChild(im);});}
+    else{$$('[data-vx-monogram]').forEach(function(el){el.innerHTML=mono;el.style.background='';});}
+    var acc=b.accent||orig.accent||'#7A2230';
+    root.style.setProperty('--acc',acc);root.style.setProperty('--brand',acc);
+    var rgb=hexToRgb(acc);
+    if(rgb){root.style.setProperty('--acc-soft','rgba('+rgb[0]+','+rgb[1]+','+rgb[2]+',.14)');}
+    if(b.desc){$$('[data-vx-desc]').forEach(function(el){el.textContent=b.desc;});var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute('content',b.desc);}
+    if(b.phone){$$('[data-vx-phone]').forEach(function(el){el.textContent=b.phone;});}
+    var digits=(b.phone||'').replace(/\D/g,'');if(digits.length>=10&&digits.length<=15){var wa='https://wa.me/'+digits+'?text='+encodeURIComponent('Здравствуйте! Пишу с сайта '+name+'.');$$('[data-vx-wa]').forEach(function(a){a.href=wa;});}
+  }
+  window.addEventListener('message',function(e){if(e.origin!==location.origin)return;var d=e.data;if(!d||d.type!=='vx:personalize')return;apply(d.brand||null);});
+})();
+
+/* initial */
+renderAll();
+fillForm(null);
+$('#aCat').value=state.cats[0]||'Костюмы';
+})();
+</script>
+<script src="/demo-kk.js"></script><script src="/contrast.js"></script>
+<script src="../vx-demo-ext.js" data-second="--coffee" defer></script>
+</body>
+</html>

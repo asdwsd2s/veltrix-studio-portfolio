@@ -1,0 +1,73 @@
+.skip{position:fixed;left:12px;top:12px;background:white;padding:16px;color:#111;z-index:99;transform:translateY(-150%)}
+.skip:focus{transform:none}
+#home .lead{bottom:10%;display:grid;gap:20px;justify-items:start}
+#home .lead p{font-size:clamp(20px,2vw,36px);max-width:30ch;line-height:1.12;letter-spacing:-.035em;text-shadow:0 1px 12px #0008}
+#home .intro h1{transform:translate(-.03em,-.5em)}
+#home:before{background:linear-gradient(90deg,#090908a8,#10100e44),linear-gradient(#0009,transparent 32%,#0002 55%,#090909dd)}
+#grid .caption-link{display:flex;align-items:center;gap:10px;width:100%;cursor:pointer;min-height:44px}
+#grid .caption-link:hover .open-site{text-decoration:underline}
+.paths{padding:5vw var(--pad) 8vw;border-top:1px solid #c9c6bf}
+.paths h2{font-size:clamp(32px,4.6vw,80px);letter-spacing:-.05em;margin-bottom:36px}
+.paths button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;text-align:left;border-top:1px solid #bdb9b2;padding:24px 0;font-size:clamp(19px,2.4vw,42px);letter-spacing:-.035em}
+.paths small{white-space:nowrap;letter-spacing:0}
+.paths button:hover small{transform:translateX(-8px)}
+#viewer #editor:not([hidden]){display:flex;flex-direction:column;padding:0;overflow:hidden;width:clamp(300px,27vw,360px);max-height:none}
+.fields{flex:1;min-height:0;overflow:auto;padding:20px;overscroll-behavior:contain;scrollbar-gutter:stable}
+#editor .savebar{position:static;padding:12px 18px;min-height:0;flex-shrink:0}
+#editor .savebar output:empty{display:none}
+#viewer .bar #desktop,#viewer .bar #phone{min-height:40px;border:1px solid #888;padding:0 12px;border-radius:24px}
+#viewer #desktop[aria-pressed=true],#viewer #phone[aria-pressed=true]{background:#f5f2eb;color:#171613}
+#viewer:has(#editor:not([hidden])):has(.mobile){width:min(100%,780px)}
+#viewer .workspace{background:#131311}
+#viewer .bar strong{margin-right:auto}
+#demo-price{appearance:textfield}
+#demo-price::-webkit-inner-spin-button{appearance:none}
+.manual .sample-editor{transform:none}
+#contact .brief{max-width:45ch;margin:0 auto 28px;color:white;line-height:1.5;font-size:clamp(16px,1.3vw,22px)}
+#contact hr{margin-top:9vw}
+.copyline{margin-top:20px;font-size:15px;color:#fff}
+.copyline button{min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.copyline output{display:block;min-height:24px}
+#contact:before{background:linear-gradient(#080806ba,#08080870 65%,#08080855)}
+@media(max-width:900px){
+ #home .lead{bottom:15%;gap:14px}
+ #home .lead p{font-size:20px}
+ #viewer .bar{font-size:13px}
+}
+@media(max-width:720px){
+ #home .intro h1{top:15%;transform:none}
+ #home .lead{bottom:13%;display:flex;justify-content:space-between;align-items:center;gap:8px}
+ #home .lead p{font-size:clamp(14px,4vw,19px);max-width:16ch}
+ #home .lead a{padding:14px 11px}
+ #home #metal{top:52%;height:32%}
+ #grid.limited article:nth-child(n+4):nth-child(-n+6){display:block}
+ #viewer .bar{grid-template-columns:auto auto 1fr auto;height:100px;padding:0 8px;gap:4px}
+ #viewer .bar #closeBtn{grid-column:4;grid-row:1}
+ #viewer .bar #full{grid-column:3;grid-row:1}
+ #viewer .bar #desktop{grid-column:1;grid-row:2}
+ #viewer .bar #phone{grid-column:2;grid-row:2}
+ #viewer .bar #brand{grid-column:3/5;grid-row:2;justify-self:end}
+ #viewer .bar #desktop,#viewer .bar #phone,#viewer .bar #brand{font-size:12px;padding:0 7px;min-height:40px}
+ #viewer .workspace{height:calc(100% - 100px)}
+ #viewer #editor:not([hidden]){width:100%}
+ #viewer .fields{padding:14px}
+ .paths{padding-block:40px}
+ .copyline span{white-space:nowrap}
+}
+@media(max-height:700px){
+ #home{min-height:max(540px,100svh)}
+ #home .lead{bottom:15%}
+ #home #metal{top:51%;height:27%}
+ #home .intro h1{font-size:min(19vw,12svh)}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #home{min-height:100svh}
+ #home .intro h1{font-size:11vw}
+ #home .lead{bottom:6%;gap:6px}
+ #home .lead p{font-size:15px}
+ #home #metal{top:45%;height:46%}
+ #home .reel{bottom:3%}
+}
+html[lang=kk] .process article:nth-of-type(2):before{background-image:url(/screens/formakz1440.webp)}
+html[lang=kk] .process article:nth-of-type(3):before{background-image:url(/screens/formakz390.webp),url(/screens/formakz1440.webp)}
+

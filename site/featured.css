@@ -1,0 +1,26 @@
+.selected{display:grid;gap:24px;margin-bottom:clamp(60px,10vw,140px)}
+.case{position:relative;overflow:hidden;isolation:isolate;display:grid;align-items:center}
+.case-copy{padding:clamp(28px,6vw,110px)}
+.case-copy h3{font-size:clamp(66px,12vw,185px);line-height:.95;letter-spacing:-.09em;margin:16px 0}
+.case-copy button{padding:12px 0;border-bottom:1px solid currentColor}
+.case-forma{min-height: min(68vw,760px);align-items:end;color:#fff;background:linear-gradient(90deg,#151310c9,#1110),linear-gradient(0deg,#151310a0,#1110 80%),var(--room,url('/forma/img/p1.webp')) center/cover}
+.case-forma h3{font-family:I,Georgia,serif;font-style:italic;letter-spacing:-.05em}
+.case-tau{grid-template-columns:1.12fr 1fr;background:#292b1f;color:#f2e9dc}
+.case-tau img{width:100%;height:100%;object-fit:cover;max-height:700px}
+.case-basa{grid-template-columns:1fr 1fr;background:#d9dceb;color:#171822}
+.case-basa img{width:min(52%,240px);height:auto;margin:8% auto;border:7px solid #151619;border-radius:20px;box-shadow:14px 22px 35px #1113}
+.catalog-title{margin-bottom:24px;font-size:clamp(28px,4vw,64px)}
+@media(max-width:650px){.selected{gap:14px}.case-forma{min-height:480px;background-position:58% center}.case-tau{grid-template-columns:1fr}.case-tau img{aspect-ratio:4/3}.case-basa{grid-template-columns:1fr}.case-basa img{margin:0 auto 32px}}
+
+.variants{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.variants button{min-width:44px;padding:11px 15px;border:1px solid currentColor;border-radius:32px}
+.variants button[aria-pressed=true]{background:#171822;color:white;border-color:#171822}
+#rooms button[aria-pressed=true]{background:#fff;color:#171822;border-color:white}
+#room-link{display:inline-block;padding:12px 0;border-bottom:1px solid}
+#sample-menu details{padding:15px 0}
+#sample-menu summary{font-size:clamp(16px,1.4vw,22px)}
+#sample-menu p{font-size:15px;color:#ddd}
+.case-tau{align-items:stretch}
+.case-tau img{max-height:none;min-height:0}
+.case-tau .case-copy{align-self:center}
+.case-basa .case-copy>button{background:#171822;color:white;padding:15px 20px;border-radius:32px}

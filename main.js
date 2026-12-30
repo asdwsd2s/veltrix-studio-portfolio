@@ -26,47 +26,9 @@ const WA='https://wa.me/77471551501'
 const coverId=a=>a.id+(L==='kz'?'kz':'')
 const screen=a=>'/screens/'+coverId(a)+'1440.webp'
 const label=(id,s)=>$(id).setAttribute('aria-label',s)
-label('prev',t('Предыдущий проект','Алдыңғы жоба'));label('next',t('Следующий проект','Келесі жоба'));label('closeBtn',t('Закрыть','Жабу'))
-let slide=0
-const slides=['denta','basa','forma','vecher','mera','tau']
+label('closeBtn',t('Закрыть','Жабу'))
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const hero=$('home'),reel=document.querySelector('.reel')
-let visible=false
-const duration=10500
-const slideBar=document.createElement('div')
-slideBar.className='slide-bar'
-reel.append(slideBar)
-const clock=slideBar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration,fill:'both'})
-clock.onfinish=()=>show(1)
-function show(d){
- slide=(slide+d+slides.length)%slides.length
- const id=slides[slide],a=all.find(b=>b.id===id)
- $('currentShot').src=screen(a)
- for(const item of document.querySelectorAll('[data-example]'))item.classList.toggle('featured-example',item.dataset.example===id)
- $('caption').innerHTML='<small>'+a.kind[L]+'</small>'+a.name+' ↗'
- $('featured').onclick=e=>openDemo(a,null,e.currentTarget)
-
- clock.currentTime=0
- sync()
- if(!reduced.matches){
- 
- $('currentShot').animate([{opacity:.45},{opacity:1}],{duration:400})
- $('caption').animate([{transform:'translateY(8px)',opacity:0},{opacity:1,transform:'none'}],{duration:450})
- }
-}
-function sync(){
- if(!reduced.matches&&visible&&!document.hidden&&!$('viewer').open)clock.play()
- else clock.pause()
-}
-new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(reel)
-new MutationObserver(sync).observe($('viewer'),{attributes:true,attributeFilter:['open']})
-document.addEventListener('visibilitychange',sync)
-reduced.addEventListener('change',sync)
-show(0);sync()
-$('prev').onclick=()=>show(-1);$('next').onclick=()=>show(1)
-let start
-reel.ontouchstart=e=>start=e.touches[0].clientX
-reel.ontouchend=e=>{const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>50)show(dx<0?1:-1)}
+const hero=$('home')
 
 $('admin').href='/admin-demo/?lang='+L
 

@@ -4,7 +4,6 @@ $('desktop').onclick=()=>{
  if(innerWidth<=900)setEditor(false)
  adaptDevice()
 }
-for(const el of document.querySelectorAll('[data-example]'))el.onclick=()=>openDemo(all.find(a=>a.id===el.dataset.example),null,el)
 $('copyContact').onclick=async()=>{
  const out=document.querySelector('.copyline output')
  try{await navigator.clipboard.writeText('+77471551501');out.textContent=t('Скопировано','Көшірілді')}

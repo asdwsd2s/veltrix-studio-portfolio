@@ -105,7 +105,7 @@ function updateDock(){
  dock.hidden=hero.getBoundingClientRect().bottom>90
  if(dock.hidden){menuOpen(false);return}
  let id='works'
- for(const target of ['works','features','steps','contact'])if($(target).getBoundingClientRect().top<innerHeight*.38)id=target
+ for(const target of ['works','tools','steps','contact'])if($(target).getBoundingClientRect().top<innerHeight*.38)id=target
  if(innerHeight+scrollY>=document.documentElement.scrollHeight-3)id='contact'
  for(const a of links.children)if(a.hash==='#'+id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')
 }

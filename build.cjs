@@ -39,7 +39,7 @@ for(const kz of [false,true]){
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#141210">
+<meta name="theme-color" content="#fff6e9">
 <link rel="apple-touch-icon" href="/touch.png">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>`
  const page=html.replace(/<title>[\s\S]*?(?=<link rel="icon")/,head)

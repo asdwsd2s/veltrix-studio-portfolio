@@ -28,36 +28,23 @@ const screen=a=>'/screens/'+coverId(a)+'1440.webp'
 const label=(id,s)=>$(id).setAttribute('aria-label',s)
 label('prev',t('Предыдущий проект','Алдыңғы жоба'));label('next',t('Следующий проект','Келесі жоба'));label('closeBtn',t('Закрыть','Жабу'))
 let slide=0
-const slides=[['forma','forma/img/hero.webp'],['vecher','beauty/vecher/img/look-02.jpg'],['mera','mera/img/hero.webp'],['tau','tau/img/dish.webp']]
+const slides=['forma','vecher','mera','tau']
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const hero=$('home'),photo=$('portrait'),lens=$('lens')
+const hero=$('home'),reel=document.querySelector('.reel')
 let playing=!reduced.matches,visible=true
 const duration=10500
 const slideBar=document.createElement('div')
 slideBar.className='slide-bar'
-hero.append(slideBar)
+reel.append(slideBar)
 const clock=slideBar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration,fill:'both'})
 clock.onfinish=()=>show(1)
 function show(d){
  slide=(slide+d+slides.length)%slides.length
- const [id,path]=slides[slide],a=all.find(b=>b.id===id)
- const old=photo.cloneNode()
- old.style.transform=getComputedStyle(photo).transform
- old.removeAttribute('id');old.className='previous'
- if(!reduced.matches&&d){
- hero.querySelector('.previous')?.remove()
- photo.before(old)
- old.style.zIndex='-1'
- old.animate([{opacity:1},{opacity:0}],{duration:1100}).finished.then(()=>old.remove())
- }
- photo.getAnimations().forEach(x=>x.cancel());if(id==='forma')photo.srcset='/forma-small.webp 720w, /forma/img/hero.webp 1600w';else photo.removeAttribute('srcset');photo.src='/'+path
- hero.dataset.project=id
- if(!reduced.matches)photo.animate([{transform:'scale(1.075)'},{transform:'scale(1)'}],{duration:duration,easing:'linear',id:'zoom'})
-
+ const id=slides[slide],a=all.find(b=>b.id===id)
  $('currentShot').src=screen(a)
  $('caption').innerHTML='<small>'+a.kind[L]+'</small>'+a.name+' ↗'
  $('featured').onclick=e=>openDemo(a,null,e.currentTarget)
- lens.onclick=()=>{if(matchMedia('(hover:hover) and (pointer:fine)').matches) openDemo(a,null,$('featured'))}
+
 
  clock.currentTime=0
  sync()
@@ -68,28 +55,24 @@ function show(d){
 }
 function sync(){
 
- for(const animation of photo.getAnimations())if(animation.id==='zoom'){
- if(playing&&visible&&!document.hidden&&!$('viewer').open)animation.play()
- else animation.pause()
- }
  $('play').textContent=playing?'Ⅱ':'▷'
  label('play',playing?t('Пауза','Кідірту'):t('Продолжить','Жалғастыру'))
  if(playing&&visible&&!document.hidden&&!$('viewer').open)clock.play()
  else clock.pause()
 }
 $('play').onclick=()=>{playing=!playing;sync()}
-new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(hero)
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(reel)
 new MutationObserver(sync).observe($('viewer'),{attributes:true,attributeFilter:['open']})
 document.addEventListener('visibilitychange',sync)
 reduced.onchange=()=>{playing=!reduced.matches;sync()}
 show(0);sync()
 $('prev').onclick=()=>show(-1);$('next').onclick=()=>show(1)
 let start
-hero.ontouchstart=e=>start=e.touches[0].clientX
-hero.ontouchend=e=>{const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>50)show(dx<0?1:-1)}
+reel.ontouchstart=e=>start=e.touches[0].clientX
+reel.ontouchend=e=>{const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>50)show(dx<0?1:-1)}
 
 $('admin').href='/admin-demo/?lang='+L
-const art={forma:'forma/img/p2.webp',par:'beauty/par/img/interior.jpg',detail:'detail/img/hero.webp',mera:'mera/img/fabric.webp',tau:'tau/img/table.webp',basa:'basa/img/look.webp',vecher:'beauty/vecher/img/look-02.jpg',denta:'denta/img/patient.webp',atelier:'atelier/img/hero.jpg',pauza:'beauty/pauza/img/hero.jpg',glyanets:'beauty/glyanets/img/interior.jpg',pryad:'beauty/pryad/img/hero.jpg',vzglyad:'beauty/vzglyad/img/hero-cover.jpg',kozha:'beauty/kozha/img/hero.jpg'}
+
 let expanded=false
 $('more').onclick=()=>{
  if(expanded){
@@ -115,19 +98,11 @@ function render(cat){
   shot.querySelector('source').media='not all'
   card.classList.add('opening-work')
  }
- if(art[a.id]){
- const backdrop=new Image()
- backdrop.alt='';backdrop.className='scene';backdrop.loading='lazy';backdrop.src='/'+art[a.id]
- shot.prepend(backdrop)
- }
  shot.setAttribute('aria-label',t('Открыть сайт ','Сайтты ашу ')+a.name)
  card.querySelector('p').append(' · '+a.chips[L][0])
  const heading=card.querySelector('h3')
- const link=document.createElement('span');link.className='caption-link'
+ const link=document.createElement('button');link.className='caption-link'
  link.textContent=a.name;link.onclick=()=>shot.click();heading.replaceChildren(link)
- const mini=document.createElement('img')
- mini.className='mini';mini.alt='';mini.loading='lazy';mini.src='/screens/'+coverId(a)+'390.webp'
- card.querySelector('.shot').append(mini)
  shot.onclick=e=>openDemo(a,null,e.currentTarget)
  const cta=document.createElement('span')
  cta.className='open-site';cta.textContent=t('Открыть сайт ↗','Сайтты ашу ↗');link.append(cta)

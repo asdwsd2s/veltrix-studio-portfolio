@@ -226,26 +226,6 @@ window.addEventListener('scroll',queueTour,{passive:true})
 window.addEventListener('resize',queueTour)
 observeCards()
 
-if(!reduced.matches){
- gsap.registerPlugin(ScrollTrigger)
- gsap.fromTo('.peaks',{scale:1.13,yPercent:-5},{scale:1.02,yPercent:0,ease:'none',scrollTrigger:{trigger:'#contact',start:'top bottom',end:'bottom bottom',scrub:.7}})
- const wide=gsap.matchMedia()
- wide.add('(min-width:901px)',()=>{
-  const move=gsap.timeline({scrollTrigger:{trigger:'#home',start:'top top',end:'bottom top',scrub:.28}})
-  move.to('#metal',{y:()=>innerHeight*.27,scale:1.08,duration:.68,ease:'power1.inOut'},0)
-   .to('#home .reel',{autoAlpha:0,duration:.16},.29)
-   .to('#home .intro h1',{yPercent:-32,duration:.54,ease:'power2.in'},0)
-   .to('#metal',{clipPath:'inset(0 0 100% 0)',duration:.25},.75)
- })
- gsap.from('.portfolio-heading h2',{clipPath:'inset(0 100% 0 0)',scrollTrigger:{trigger:'#works',start:'top 92%',end:'top 66%',scrub:.32}})
- gsap.from('.studio-scene',{clipPath:'inset(0 0 0 24%)',scrollTrigger:{trigger:'#tools',start:'top 90%',end:'top 34%',scrub:.35}})
- gsap.fromTo('.opening-work .shot',{clipPath:'inset(8% 14%)'},{clipPath:'inset(0% 0%)',scrollTrigger:{trigger:'#works',start:'top 85%',end:'top 10%',scrub:.45}})
- if(!navigator.connection?.saveData&&!matchMedia('(max-width:900px)').matches&&!(navigator.deviceMemory<4)){
- const ready=()=>{if(!document.hidden)import('/stage.js').catch(()=>{})};if(document.readyState==='complete')ready();else window.addEventListener('load',ready,{once:true})
- }
-}
-
-
 function adaptDevice(){
  const small=innerWidth<=900
  if(small&&!frame.dataset.narrow&&modal.open)frame.classList.add('mobile')

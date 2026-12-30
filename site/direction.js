@@ -29,15 +29,5 @@
   new MutationObserver(syncScene).observe(document.querySelector('dialog'),{attributes:true,attributeFilter:['open']})
   media.addEventListener('change',syncScene)
   if(media.matches)return
-  const title=document.querySelector('.wordmark')
-  title.setAttribute('aria-label',title.textContent)
-  const letters=Array.from(title.textContent,character=>{
-    const letter=document.createElement('span')
-    letter.setAttribute('aria-hidden','true')
-    letter.textContent=character
-    return letter
-  })
-  title.replaceChildren(...letters)
-  gsap.from(letters,{yPercent:108,rotation:6,stagger:.02,duration:.48,ease:'power4.out',clearProps:'transform'})
-  gsap.from('#home h1 em',{clipPath:'inset(0 100% 0 0)',delay:.14,duration:.55,ease:'power3.out'})
+  gsap.from('.intro',{opacity:0,y:12,duration:.85,ease:'power2.out'})
 })()

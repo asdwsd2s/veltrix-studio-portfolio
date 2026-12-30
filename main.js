@@ -28,10 +28,10 @@ const screen=a=>'/screens/'+coverId(a)+'1440.webp'
 const label=(id,s)=>$(id).setAttribute('aria-label',s)
 label('prev',t('Предыдущий проект','Алдыңғы жоба'));label('next',t('Следующий проект','Келесі жоба'));label('closeBtn',t('Закрыть','Жабу'))
 let slide=0
-const slides=['forma','vecher','mera','tau']
+const slides=['denta','basa','forma','vecher','mera','tau']
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const hero=$('home'),reel=document.querySelector('.reel')
-let playing=!reduced.matches,visible=true
+let visible=false
 const duration=10500
 const slideBar=document.createElement('div')
 slideBar.className='slide-bar'
@@ -42,29 +42,26 @@ function show(d){
  slide=(slide+d+slides.length)%slides.length
  const id=slides[slide],a=all.find(b=>b.id===id)
  $('currentShot').src=screen(a)
+ for(const item of document.querySelectorAll('[data-example]'))item.classList.toggle('featured-example',item.dataset.example===id)
  $('caption').innerHTML='<small>'+a.kind[L]+'</small>'+a.name+' ↗'
  $('featured').onclick=e=>openDemo(a,null,e.currentTarget)
-
 
  clock.currentTime=0
  sync()
  if(!reduced.matches){
  
+ $('currentShot').animate([{opacity:.45},{opacity:1}],{duration:400})
  $('caption').animate([{transform:'translateY(8px)',opacity:0},{opacity:1,transform:'none'}],{duration:450})
  }
 }
 function sync(){
-
- $('play').textContent=playing?'Ⅱ':'▷'
- label('play',playing?t('Пауза','Кідірту'):t('Продолжить','Жалғастыру'))
- if(playing&&visible&&!document.hidden&&!$('viewer').open)clock.play()
+ if(!reduced.matches&&visible&&!document.hidden&&!$('viewer').open)clock.play()
  else clock.pause()
 }
-$('play').onclick=()=>{playing=!playing;sync()}
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(reel)
 new MutationObserver(sync).observe($('viewer'),{attributes:true,attributeFilter:['open']})
 document.addEventListener('visibilitychange',sync)
-reduced.onchange=()=>{playing=!reduced.matches;sync()}
+reduced.addEventListener('change',sync)
 show(0);sync()
 $('prev').onclick=()=>show(-1);$('next').onclick=()=>show(1)
 let start
@@ -92,21 +89,18 @@ function render(cat){
  for(const a of all.filter(a=>!cat||a.cat===cat)){
  const card=document.createElement('article')
  card.dataset.project=a.id
- card.innerHTML=`<button class="shot"><picture><source media="not all" srcset="/screens/${coverId(a)}390.webp"><img loading="lazy" width="1080" height="675" src="${screen(a)}" alt="${t('Открыть','Ашу')} · ${a.name}"></picture></button><h3>${a.name} ↗</h3><p>${a.kind[L]}</p>`
+ card.innerHTML=`<button class="shot"><picture><img loading="lazy" width="1080" height="675" src="${screen(a)}" alt="${t('Открыть','Ашу')} · ${a.name}"></picture></button><h3>${a.name} ↗</h3><p>${a.kind[L]}</p>`
  const shot=card.querySelector('.shot')
- if(a.id==='forma'){
-  shot.querySelector('source').media='not all'
-  card.classList.add('opening-work')
- }
+
  shot.setAttribute('aria-label',t('Открыть сайт ','Сайтты ашу ')+a.name)
- card.querySelector('p').append(' · '+a.chips[L][0])
+
  const heading=card.querySelector('h3')
  const link=document.createElement('button');link.className='caption-link'
  link.textContent=a.name;link.onclick=()=>shot.click();heading.replaceChildren(link)
  shot.onclick=e=>openDemo(a,null,e.currentTarget)
  const cta=document.createElement('span')
- cta.className='open-site';cta.textContent=t('Открыть сайт ↗','Сайтты ашу ↗');link.append(cta)
- if(!cat&&['par','aurora','sahar'].includes(a.id))card.classList.add('wide')
+ cta.className='open-site';cta.textContent='↗';link.append(cta)
+
  $('grid').append(card)
  }
  for(const card of $('grid').children){

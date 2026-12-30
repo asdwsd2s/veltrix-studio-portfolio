@@ -6,7 +6,6 @@ window.exhibit=function(id,box,imgs){
  const ux={forma:[22,66],tau:[26,65],basa:[13,73],mera:[87,17],denta:[44,68],detail:[86,47]}
  const [x,y]=ux[id]
  tl.to(hero,{opacity:1,duration:.24},0)
- .fromTo(box,{transformPerspective:1200,rotationY:-5,rotationX:2},{rotationY:0,rotationX:0,duration:1.28},0)
  .to(hero,{yPercent:-16,duration:.86},.95)
  .fromTo(listing,{opacity:1,yPercent:100},{opacity:1,yPercent:0,immediateRender:false,duration:.86},.95)
  if(panel){
@@ -23,7 +22,7 @@ window.exhibit=function(id,box,imgs){
  const menu=action.cloneNode()
  box.appendChild(menu)
  tl.set(menu,{clipPath:'inset(29% 27% 28% 27%)'},2.58)
- .to(listing,{filter:'brightness(.32)',duration:.42},2.48)
+ .to(listing,{filter:'brightness(.78)',duration:.42},2.48)
  .fromTo(menu,{scale:.82,yPercent:8},{scale:1,yPercent:0,opacity:1,duration:.57,immediateRender:false},2.58)
  .to(action,{opacity:1,duration:.32},3.06)
  .to(menu,{opacity:0,duration:.18},3.42)
@@ -32,6 +31,5 @@ window.exhibit=function(id,box,imgs){
  }
  tl.to([listing,action],{opacity:0,duration:.6},5.65)
  .to(hero,{opacity:0,duration:.6,yPercent:0},5.65)
- .to(box,{rotationX:0,rotationY:0,clearProps:'transform',duration:.24},6.01)
  return tl
 }

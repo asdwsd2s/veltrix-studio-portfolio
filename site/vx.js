@@ -105,43 +105,14 @@ function updateDock(){
  dock.hidden=hero.getBoundingClientRect().bottom>90
  if(dock.hidden){menuOpen(false);return}
  let id='works'
- for(const target of ['works','tools','steps','contact'])if($(target).getBoundingClientRect().top<innerHeight*.38)id=target
+ for(const target of ['works','features','steps','contact'])if($(target).getBoundingClientRect().top<innerHeight*.38)id=target
  if(innerHeight+scrollY>=document.documentElement.scrollHeight-3)id='contact'
  for(const a of links.children)if(a.hash==='#'+id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')
 }
 addEventListener('scroll',updateDock,{passive:true});updateDock()
-const clips=new Map()
-const reveals=new IntersectionObserver(entries=>{
- for(const e of entries)if(e.isIntersecting){
- reveals.unobserve(e.target);e.target.dataset.seen="1"
- if(!reduced.matches)e.target.animate([{clipPath:'inset(0 0 14% 0)',translate:'0 3%'},{clipPath:'inset(0)',translate:'0 0'}],{duration:780,easing:'cubic-bezier(.22,.7,.25,1)'})
- }
-})
-const near=new Set(),pending=new WeakSet()
+// Each visible work owns a loop. Pausing preserves its position across scroll and dialog changes.
+const clips=new Map(), visibleCards=new Set(), pending=new WeakSet()
 const featuredTours=new Set(['forma','tau','basa','mera','detail','denta'])
-let activeTour=null,queued=false,requested=null,stopped=null
-function tourLabel(card,status){
- const button=card?.querySelector('.tour-play')
- if(!button)return
- const title=status==='playing'?t('Пауза','Кідірту'):status==='loading'?t('Загрузка','Жүктелуде'):status==='error'?t('Повторить','Қайталау'):t('Смотреть превью','Алдын ала көру')
- button.textContent=status==='playing'?'Ⅱ':status==='loading'?'…':status==='error'?'↻':'▶'
- button.setAttribute('aria-label',title+' · '+card.querySelector('h3').innerText.split('\n')[0])
-}
-function attachPlay(card){
- if(card.querySelector('.tour-play'))return
- const button=document.createElement('button')
- button.type='button';button.className='tour-play'
- card.append(button);tourLabel(card,'play')
- button.onclick=()=>{
-  if(activeTour===card&&clips.has(card)){
-   requested=null;stopped=card;clips.get(card).pause()
-   activeTour=null;tourLabel(card,'play');return
-  }
-  stopped=null;requested=card;near.add(card)
-  if(activeTour===card&&!pending.has(card))activeTour=null
-  chooseTour()
- }
-}
 function readyImage(img){
  return new Promise((resolve,reject)=>{
   if(img.complete)return img.naturalWidth?resolve():reject()
@@ -159,7 +130,7 @@ async function prepareTour(card){
   return img
  })
  try{await Promise.all(imgs.map(readyImage))}catch{
-  pending.delete(card);tourLabel(card,'error');card.classList.remove('showcase');return
+  pending.delete(card);return
  }
  if(!card.isConnected)return
  box.append(...imgs)
@@ -174,56 +145,50 @@ async function prepareTour(card){
     .to(imgs[0],{scale:1.08,duration:2.4,ease:'none'},1.6)
     .to(imgs[0],{yPercent:100,opacity:0,duration:.85,ease:'power2.inOut'},4)
  }
- tl.repeat(-1).repeatDelay(.9)
+ tl.repeat(-1).timeScale(0.78 + (all.findIndex(work=>work.id===id) % 3) * 0.06)
  window.__timelines[key]=tl
  clips.set(card,tl)
- if(activeTour===card){tl.play();tourLabel(card,'playing')}
+ pending.delete(card)
+ syncCard(card)
 }
-function chooseTour(){
- queued=false
- let next=null,distance=Infinity
- if(!document.hidden&&!modal.open){
- for(const card of near){
-  const r=card.querySelector('.shot').getBoundingClientRect()
-  const visible=Math.min(innerHeight,r.bottom)-Math.max(60,r.top)
-  if(!r.width||visible<Math.min(r.height,innerHeight-60)*.25)continue
-  if(card===requested){next=card;break}
-  if(reduced.matches||navigator.connection?.saveData)continue
-  const score=Math.abs((r.top+r.bottom-innerHeight-60)/2)
-  if(score<distance){next=card;distance=score}
+function syncCard(card){
+ const clip=clips.get(card)
+ const play=visibleCards.has(card)&&card.isConnected&&!document.hidden&&!modal.open&&!reduced.matches
+ if(!play){
+  if(reduced.matches)clip?.pause(0)
+  else clip?.pause()
+  card.classList.remove('showcase')
+  return
  }
- }
- if(next===stopped)next=null
- if(next===activeTour)return
- if(activeTour){clips.get(activeTour)?.pause(0);activeTour.classList.remove('showcase');tourLabel(activeTour,'play')}
- activeTour=next
- if(!next)return
- next.classList.add('showcase')
- if(clips.has(next)){clips.get(next).play();tourLabel(next,'playing')}
- else {tourLabel(next,'loading');prepareTour(next)}
+ if(!clip){prepareTour(card);return}
+ card.classList.add('showcase')
+ clip.play()
 }
-function queueTour(){if(!queued){queued=true;requestAnimationFrame(chooseTour)}}
+function syncGallery(){for(const card of visibleCards)syncCard(card)}
 const observer=new IntersectionObserver(entries=>{
- for(const {target,isIntersecting} of entries)if(isIntersecting)near.add(target);else{
- near.delete(target)
- if(requested===target)requested=null
- if(stopped===target){stopped=null;target.classList.remove('showcase')}
+ for(const {target,isIntersecting} of entries){
+  const card=target.parentElement
+  if(!card?.isConnected)continue
+  if(isIntersecting)visibleCards.add(card)
+  else visibleCards.delete(card)
+  syncCard(card)
  }
- queueTour()
 })
 function observeCards(){
- observer.disconnect();near.clear();reveals.disconnect()
- for(const el of document.querySelectorAll('#grid article:not(.opening-work) .shot:not([data-seen])'))reveals.observe(el)
- for(const [el,tl] of clips)if(!el.isConnected){tl.kill();clips.delete(el);delete window.__timelines['tour-'+el.dataset.project]}
- for(const el of $('grid').children){attachPlay(el);observer.observe(el)}
- queueTour()
+ observer.disconnect()
+ visibleCards.clear()
+ for(const [card,clip] of clips){
+  if(card.isConnected)continue
+  clip.kill()
+  clips.delete(card)
+  delete window.__timelines['tour-'+card.dataset.project]
+ }
+ for(const shot of $('grid').querySelectorAll('.shot'))observer.observe(shot)
 }
 new MutationObserver(observeCards).observe($('grid'),{childList:true})
-new MutationObserver(chooseTour).observe(modal,{attributes:true,attributeFilter:['open']})
-document.addEventListener('visibilitychange',chooseTour)
-reduced.addEventListener('change',chooseTour)
-window.addEventListener('scroll',queueTour,{passive:true})
-window.addEventListener('resize',queueTour)
+new MutationObserver(syncGallery).observe(modal,{attributes:true,attributeFilter:['open']})
+document.addEventListener('visibilitychange',syncGallery)
+reduced.addEventListener('change',syncGallery)
 observeCards()
 
 function adaptDevice(){
